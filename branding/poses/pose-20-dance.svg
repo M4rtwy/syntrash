@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="300" height="360" role="img" aria-label="Syntrash raccoon: dance">
+<title>Syntrash raccoon: dance</title>
+<style>
+.char{transform-origin:150px 330px}
+.idle{animation:breathe 3s ease-in-out infinite}
+.sleep{animation:breathe 4.5s ease-in-out infinite}
+.bounce{animation:bounce .7s ease-in-out infinite}
+.jump{animation:jump .8s ease-in-out infinite}
+.sway{animation:sway 2.2s ease-in-out infinite}
+.shake{animation:shake .12s linear infinite}
+.droop{animation:droop 3s ease-in-out infinite}
+.dance{animation:dance .6s ease-in-out infinite}
+.peek{animation:peek 2.6s ease-in-out infinite}
+.head{transform-origin:150px 165px}
+.nod{animation:nod 3.4s ease-in-out infinite}
+.think{animation:think 3s ease-in-out infinite}
+.read{animation:read 4s ease-in-out infinite}
+.droop-h{animation:headdroop 3s ease-in-out infinite}
+.sleep-h{animation:nod 5s ease-in-out infinite}
+.tail{transform-origin:200px 268px;animation:wag 1.3s ease-in-out infinite}
+.blink{transform-origin:128px 148px;animation:blink 4.2s infinite}
+.swing{animation:swing var(--t) ease-in-out infinite}
+.rise{animation:rise 2.4s ease-out infinite}
+.fall{animation:fall 2.2s linear infinite}
+.pulse{animation:pulse .8s ease-in-out infinite}
+.pop{animation:pop 1.6s ease-in-out infinite}
+.flame{animation:flame .45s ease-in-out infinite}
+.twinkle{animation:twinkle 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tear{animation:tear 1.6s ease-in infinite}
+.steam{animation:rise 2s ease-out infinite}
+.search{animation:search 2s ease-in-out infinite}
+.crawl{animation:crawl 4s linear infinite}
+.lid{animation:lid 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.022)}}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1.03,.96)}50%{transform:translateY(-16px) scale(.98,1.03)}}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1.05,.94)}45%{transform:translateY(-50px) scale(.97,1.04)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes shake{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes droop{0%,100%{transform:translateY(2px) scale(1.02,.97)}50%{transform:translateY(6px) scale(1.03,.95)}}
+@keyframes dance{0%,100%{transform:translate(-7px,0) rotate(-6deg)}50%{transform:translate(7px,-10px) rotate(6deg)}}
+@keyframes peek{0%,100%{transform:translateY(34px)}35%,70%{transform:translateY(0)}}
+@keyframes nod{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes think{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(4deg) translateY(-2px)}}
+@keyframes read{0%,100%{transform:rotate(0) translateY(4px)}50%{transform:rotate(2deg) translateY(6px)}}
+@keyframes headdroop{0%,100%{transform:rotate(-4deg) translateY(4px)}50%{transform:rotate(-6deg) translateY(8px)}}
+@keyframes wag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes swing{0%,100%{transform:rotate(calc(var(--s)*(var(--a) - var(--d))*1deg))}50%{transform:rotate(calc(var(--s)*(var(--a) + var(--d))*1deg))}}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}25%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+@keyframes fall{0%{opacity:0;transform:translateY(-10px) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(240px) rotate(300deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes flame{0%,100%{transform:scale(1,1)}50%{transform:scale(.94,1.08)}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+@keyframes tear{0%{opacity:0;transform:translate(var(--x),var(--y))}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 28px))}}
+@keyframes search{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes crawl{0%{transform:translate(70px,330px)}100%{transform:translate(230px,330px)}}
+@keyframes lid{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+</style>
+<g transform="translate(0 20)">
+<g class="char dance"><g class="tail"><clipPath id="tailclip"><path d="M198 272 C262 286 292 232 268 182 C260 166 242 170 248 188 C262 224 244 252 198 250Z"/></clipPath><path d="M198 272 C262 286 292 232 268 182 C260 166 242 170 248 188 C262 224 244 252 198 250Z" fill="#D5D9E2"/><g clip-path="url(#tailclip)" stroke="#12121C" stroke-width="13" fill="none"><path d="M219 232 L231 288"/><path d="M233 214 L283 240"/><path d="M233 206 L286 178" /><circle cx="252" cy="176" r="14" fill="#12121C" stroke="none"/></g></g><g class="body"><path d="M100 168 C84 230 96 300 150 302 C204 300 216 230 200 168 C180 158 120 158 100 168Z" fill="#D5D9E2"/><ellipse cx="150" cy="242" rx="35" ry="52" fill="#F6F7FA"/></g><ellipse cx="120" cy="305" rx="25" ry="12" fill="#12121C"/><ellipse cx="180" cy="305" rx="25" ry="12" fill="#12121C"/><g class="swing" style="--s:1;--a:130.0;--d:22;--t:0.5s;transform-origin:104px 200px"><line x1="104" y1="200" x2="104" y2="240" stroke="#D5D9E2" stroke-width="21" stroke-linecap="round"/><g transform="rotate(30.0 104 240)"><line x1="104" y1="240" x2="104" y2="280" stroke="#D5D9E2" stroke-width="19" stroke-linecap="round"/><circle cx="104" cy="283" r="12" fill="#12121C"/><path d="M99 289 v5 M104 290 v6 M109 289 v5" stroke="#12121C" stroke-width="4" stroke-linecap="round"/></g></g><g class="swing" style="--s:-1;--a:130.0;--d:22;--t:0.5s;transform-origin:196px 200px"><line x1="196" y1="200" x2="196" y2="240" stroke="#D5D9E2" stroke-width="21" stroke-linecap="round"/><g transform="rotate(-30.0 196 240)"><line x1="196" y1="240" x2="196" y2="280" stroke="#D5D9E2" stroke-width="19" stroke-linecap="round"/><circle cx="196" cy="283" r="12" fill="#12121C"/><path d="M191 289 v5 M196 290 v6 M201 289 v5" stroke="#12121C" stroke-width="4" stroke-linecap="round"/></g></g><g class="head nod" transform="rotate(0 150 165)"><g transform="translate(150 120) scale(.62) translate(-128 -150)"><path d="M44 120 L48 46 Q50 34 62 40 L116 80 Q80 84 44 120Z" fill="#D5D9E2"/><path d="M58 100 L60 62 L94 82 Q74 86 58 100Z" fill="#12121C"/>
+<g transform="translate(256 0) scale(-1 1)"><path d="M44 120 L48 56 L55 50 L50 43 Q52 36 62 40 L116 80 Q80 84 44 120Z" fill="#D5D9E2"/><path d="M58 100 L60 62 L94 82 Q74 86 58 100Z" fill="#12121C"/></g>
+<path d="M128 84 C175 84 212 108 218 146 L238 160 L214 172 L224 194 L196 190 C182 208 156 222 128 222 C100 222 74 208 60 190 L32 194 L42 172 L18 160 L38 146 C44 108 81 84 128 84Z" fill="#D5D9E2"/>
+<path d="M128 86 L119 112 L128 128 L137 112Z" fill="#A3ABBD"/>
+<path d="M44 140 C66 114 102 118 128 134 C154 118 190 114 212 140 C206 172 170 182 148 162 C138 154 118 154 108 162 C86 182 50 172 44 140Z" fill="#12121C"/>
+<ellipse cx="128" cy="188" rx="32" ry="24" fill="#F6F7FA"/>
+<path d="M113 168 Q128 160 143 168 Q141 181 128 185 Q115 181 113 168Z" fill="#12121C"/>
+<path d="M108 190 Q128 214 148 190Z" fill="#12121C"/><path d="M114 190 H142 V196 H114Z" fill="#F6F7FA"/>
+<g class="blink"><path d="M82 153 Q96 134 110 153" fill="none" stroke="#F6F7FA" stroke-width="6.5" stroke-linecap="round"/><path d="M146 153 Q160 134 174 153" fill="none" stroke="#F6F7FA" stroke-width="6.5" stroke-linecap="round"/></g>
+<path d="M78 118 L112 114" stroke="#D5D9E2" stroke-width="6" stroke-linecap="round"/>
+<path d="M144 114 L178 118" stroke="#D5D9E2" stroke-width="6" stroke-linecap="round"/></g></g></g>
+<g class="rise" style="animation-delay:0s"><circle cx="40" cy="90" r="7" fill="#5AB8FF"/><path d="M46 90 V64 q10 2 12 12" stroke="#5AB8FF" stroke-width="4" fill="none" stroke-linecap="round"/></g><g class="rise" style="animation-delay:0.7s"><circle cx="256" cy="70" r="7" fill="#5AB8FF"/><path d="M262 70 V44 q10 2 12 12" stroke="#5AB8FF" stroke-width="4" fill="none" stroke-linecap="round"/></g><g class="rise" style="animation-delay:1.4s"><circle cx="60" cy="40" r="7" fill="#5AB8FF"/><path d="M66 40 V14 q10 2 12 12" stroke="#5AB8FF" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+</g>
+</svg>
