@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Syntrash typography</title>
+<style>
+@font-face{font-family:'Fredoka';src:url(fonts/Fredoka.ttf);font-weight:300 700;font-stretch:75% 125%}
+@font-face{font-family:'Nunito';src:url(fonts/Nunito.ttf);font-weight:200 1000}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/JetBrainsMono.ttf);font-weight:100 800}
+</style>
+<style>
+:root{--ink:#12121c;--card:#1d1d2c;--fur:#d5d9e2;--lime:#a6f434;--white:#f6f7fa;--pink:#ff7aa8;--blue:#5ab8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--white);font-family:'Nunito',system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:40px 32px 60px}
+h1{font:700 14px/1 'Nunito';letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:var(--card);border-radius:22px;padding:26px 26px 22px}
+.tag{font:700 12px 'Nunito';letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-bottom:14px}
+.name{font-size:15px;opacity:.7;margin-top:14px}
+.big{font:700 64px/1 'Fredoka'}
+.h{font:600 34px/1.15 'Fredoka'}
+.b{font:500 18px/1.55 'Nunito'}
+.m{font-variant-ligatures:none;font:500 17px/1.6 'JetBrains Mono',monospace}
+.abc{font-size:20px;margin-top:12px;opacity:.85;word-break:break-all}
+.lesson{margin-top:20px;background:var(--card);border-radius:26px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:720px){.lesson{grid-template-columns:1fr}}
+.q{font:600 28px/1.25 'Fredoka';margin:0 0 18px}
+pre{font-variant-ligatures:none;margin:0 0 18px;background:#12121c;border-radius:16px;padding:18px 20px;font:500 17px/1.6 'JetBrains Mono',monospace;color:var(--fur)}
+.k{color:var(--pink)}.s{color:var(--lime)}.c{color:#7a7f94}.t{color:var(--blue)}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px;padding:14px 18px;border-radius:16px;border:2px solid #34344a;background:transparent;color:var(--white);font:700 18px 'Nunito'}
+.opt.on{border-color:var(--lime);background:rgba(166,244,52,.1)}
+.btn{display:inline-block;margin-top:6px;padding:14px 34px;border-radius:16px;background:var(--lime);color:var(--ink);font:700 19px 'Fredoka';letter-spacing:.04em;box-shadow:0 5px 0 #6fae1c}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.chip{background:#2a2a3e;border-radius:999px;padding:8px 16px;font:700 16px 'Fredoka'}
+.chip b{color:var(--lime)}
+</style>
+<main>
+<h1>Syntrash · typography</h1>
+<div class="grid">
+  <div class="card"><div class="tag">Headings</div>
+    <div class="big">Fredoka</div>
+    <div class="abc" style="font-family:Fredoka;font-weight:600">Aa Bb Cc Ąą Ćć Ęę Łł Ńń Óó Śś Źź Żż 0123456789</div>
+    <div class="name">Fredoka · 500 / 600 / 700 · titles, buttons, numbers, streak</div></div>
+  <div class="card"><div class="tag">Body text</div>
+    <div class="big" style="font-family:Nunito;font-weight:800">Nunito</div>
+    <div class="abc" style="font-family:Nunito;font-weight:700">Aa Bb Cc Ąą Ćć Ęę Łł Ńń Óó Śś Źź Żż 0123456789</div>
+    <div class="name">Nunito · 500 / 700 / 800 · explanations, answers, menus</div></div>
+  <div class="card"><div class="tag">Code</div>
+    <div class="big" style="font:700 46px/1.2 'JetBrains Mono'">JetBrains<br>Mono</div>
+    <div class="abc" style="font-family:'JetBrains Mono';font-weight:500;font-size:17px">{ } &lt;/&gt; =&gt; !== ; Ąą Łł 0123456789</div>
+    <div class="name">JetBrains Mono · 500 / 700 · every line of code in lessons</div></div>
+</div>
+
+<div class="lesson">
+  <div>
+    <p class="q">Which tag makes the biggest heading?</p>
+    <pre><span class="c">&lt;!-- pick the right one --&gt;</span>
+<span class="t">&lt;h1&gt;</span>Hello, <span class="s">trash</span>!<span class="t">&lt;/h1&gt;</span>
+<span class="k">const</span> streak = <span class="s">7</span>;</pre>
+    <div class="chips"><span class="chip">🔥 <b>7</b> day streak</span><span class="chip">⭐ <b>240</b> XP</span><span class="chip">❤️ <b>4</b></span></div>
+  </div>
+  <div>
+    <button class="opt">&lt;head&gt;</button>
+    <button class="opt on">&lt;h1&gt;</button>
+    <button class="opt">&lt;header&gt;</button>
+    <div class="btn">CHECK</div>
+  </div>
+</div>
+</main>
+</html>
