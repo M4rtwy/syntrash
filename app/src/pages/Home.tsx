@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { LanguageSwitch } from "../components/LanguageSwitch";
+import { useI18n } from "../i18n/i18n";
 import { LessonPath } from "../components/LessonPath";
 import { SidePanel } from "../components/SidePanel";
 import { Sidebar, TabBar, type NavKey } from "../components/Sidebar";
@@ -11,6 +13,7 @@ export default function Home() {
   const { progress } = useProgress();
   const { user, logOut } = useAuth();
   const navigate = useNavigate();
+  const { t } = useI18n();
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -20,7 +23,7 @@ export default function Home() {
   }, [toast]);
 
   const onNavigate = (key: NavKey) => {
-    if (key !== "learn") setToast("That page is not built yet. The raccoon is working on it.");
+    if (key !== "learn") setToast(t("toast.notBuilt"));
   };
 
   return (
@@ -38,17 +41,12 @@ export default function Home() {
       <main className="main">
         <div className="main__stats">
           <StatPills progress={progress} />
+          <LanguageSwitch className="lang--main" />
         </div>
         <LessonPath
           completed={progress.completed}
           onLesson={(title, state) =>
-            setToast(
-              state === "locked"
-                ? "Finish the earlier lessons first."
-                : state === "done"
-                  ? `"${title}" is done. Replaying is coming soon.`
-                  : `"${title}" starts here. Lessons are coming soon.`,
-            )
+            setToast(t(state === "locked" ? "toast.locked" : state === "done" ? "toast.done" : "toast.start", { title }))
           }
         />
       </main>

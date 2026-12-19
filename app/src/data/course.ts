@@ -1,32 +1,30 @@
 export type Unit = {
   id: number;
-  section: string;
-  title: string;
   accent: "lime" | "blue" | "pink";
+  /** Translation key of the unit title. */
+  titleKey: string;
+  /** Translation keys of the lessons (the last one is the unit chest). */
   lessons: string[];
 };
 
 export const units: Unit[] = [
   {
     id: 1,
-    section: "SECTION 1, UNIT 1",
-    title: "Meet HTML",
     accent: "lime",
-    lessons: ["Your first tag", "Headings", "Paragraphs", "Lists", "Links", "Unit chest"],
+    titleKey: "unit.html",
+    lessons: ["lesson.html.firstTag", "lesson.html.headings", "lesson.html.paragraphs", "lesson.html.lists", "lesson.html.links", "lesson.chest"],
   },
   {
     id: 2,
-    section: "SECTION 1, UNIT 2",
-    title: "Style it with CSS",
     accent: "blue",
-    lessons: ["Selectors", "Colors", "Fonts", "The box model", "Spacing", "Unit chest"],
+    titleKey: "unit.css",
+    lessons: ["lesson.css.selectors", "lesson.css.colors", "lesson.css.fonts", "lesson.css.box", "lesson.css.spacing", "lesson.chest"],
   },
   {
     id: 3,
-    section: "SECTION 1, UNIT 3",
-    title: "Meet PHP",
     accent: "pink",
-    lessons: ["Hello, PHP", "Variables", "Conditions", "Loops", "Functions", "Unit chest"],
+    titleKey: "unit.php",
+    lessons: ["lesson.php.hello", "lesson.php.variables", "lesson.php.conditions", "lesson.php.loops", "lesson.php.functions", "lesson.chest"],
   },
 ];
 

@@ -48,7 +48,7 @@
   padding: 28px 32px 120px;
   min-width: 0;
 }
-.main__stats { display: none; margin: 0 auto 16px; max-width: 640px; }
+.main__stats { display: none; margin: 0 auto 16px; max-width: 640px; align-items: center; }
 
 /* ---------- lesson path ---------- */
 .path { max-width: 640px; margin: 0 auto; }
@@ -223,7 +223,7 @@
 @media (max-width: 1180px) {
   .shell { grid-template-columns: 280px minmax(0, 1fr); }
   .rail { display: none; }
-  .main__stats { display: block; }
+  .main__stats { display: flex; }
 }
 
 @media (max-width: 980px) {
@@ -274,3 +274,6 @@
 }
 .sidebar__logout:hover { border-color: var(--muted); }
 @media (max-width: 980px) { .sidebar__user { display: none; } }
+
+/* the language switch moves from the sidebar to the top of the page when the right rail is hidden */
+@media (max-width: 1180px) { .sidebar__user .lang { display: none; } }

@@ -1,12 +1,15 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { brand, pose } from "../assets";
+import { LanguageSwitch } from "../components/LanguageSwitch";
+import { useI18n } from "../i18n/i18n";
 import { useAuth } from "../state/auth";
 
 type Props = { mode: "login" | "signup" };
 
 export default function AuthPage({ mode }: Props) {
   const { user, signUp, logIn } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
   const [name, setName] = useState("");
@@ -21,9 +24,9 @@ export default function AuthPage({ mode }: Props) {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (name.trim().length < 3) return setError("Pick a username with at least 3 characters.");
-    if (isSignup && !/^\S+@\S+\.\S+$/.test(email)) return setError("That email does not look right.");
-    if (password.length < 6) return setError("Use a password with at least 6 characters.");
+    if (name.trim().length < 3) return setError(t("auth.err.name"));
+    if (isSignup && !/^\S+@\S+\.\S+$/.test(email)) return setError(t("auth.err.email"));
+    if (password.length < 6) return setError(t("auth.err.password"));
     setError(null);
     (isSignup ? signUp : logIn)(name);
     navigate(to, { replace: true });
@@ -32,30 +35,27 @@ export default function AuthPage({ mode }: Props) {
   return (
     <div className="auth">
       <div className="auth__panel">
-        <Link to="/" className="auth__logo" aria-label="Syntrash home">
+        <LanguageSwitch className="lang--auth" />
+        <Link to="/" className="auth__logo" aria-label={t("auth.homeAria")}>
           <img src={brand("syntrash-logo-on-dark")} alt="Syntrash" />
         </Link>
 
-        <h1 className="auth__title">{isSignup ? "Save your progress" : "Welcome back"}</h1>
-        <p className="auth__sub">
-          {isSignup
-            ? "Create a free profile so your streak survives a new laptop."
-            : "Log in to pick up where you left off. Your streak is waiting."}
-        </p>
+        <h1 className="auth__title">{t(isSignup ? "auth.signup.title" : "auth.login.title")}</h1>
+        <p className="auth__sub">{t(isSignup ? "auth.signup.sub" : "auth.login.sub")}</p>
 
         <form className="auth__form" onSubmit={submit} noValidate>
           <label className="field">
-            <span>{isSignup ? "Username" : "Username or email"}</span>
+            <span>{t(isSignup ? "auth.username" : "auth.usernameOrEmail")}</span>
             <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="username" placeholder="trashpanda_42" />
           </label>
           {isSignup && (
             <label className="field">
-              <span>Email</span>
+              <span>{t("auth.email")}</span>
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com" />
             </label>
           )}
           <label className="field">
-            <span>Password</span>
+            <span>{t("auth.password")}</span>
             <input
               type="password"
               value={password}
@@ -70,28 +70,28 @@ export default function AuthPage({ mode }: Props) {
             </p>
           )}
           <button className="btn btn--block" type="submit">
-            {isSignup ? "Create account" : "Log in"}
+            {t(isSignup ? "auth.createAccount" : "auth.logIn")}
           </button>
         </form>
 
         <p className="auth__switch">
           {isSignup ? (
             <>
-              Already have an account? <Link to="/login">Log in</Link>
+              {t("auth.haveAccount")} <Link to="/login">{t("auth.logIn")}</Link>
             </>
           ) : (
             <>
-              New here? <Link to="/signup">Create a free account</Link>
+              {t("auth.new")} <Link to="/signup">{t("auth.createFree")}</Link>
             </>
           )}
         </p>
-        <p className="auth__note">Demo mode: there is no server yet, so your profile is kept only in this browser.</p>
+        <p className="auth__note">{t("auth.note")}</p>
       </div>
 
       <div className="auth__art" aria-hidden="true">
         <div className="auth__glow" />
         <img src={pose(isSignup ? "pose-14-coding" : "pose-10-wave")} alt="" />
-        <p className="bubble">{isSignup ? "No spam. I eat spam." : "Back already? I did not miss you. Much."}</p>
+        <p className="bubble">{t(isSignup ? "auth.bubble.signup" : "auth.bubble.login")}</p>
       </div>
     </div>
   );

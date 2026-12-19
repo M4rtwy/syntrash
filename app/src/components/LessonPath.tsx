@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { icon, pose } from "../assets";
 import { pathOffsets, units } from "../data/course";
+import { useI18n } from "../i18n/i18n";
 
 type NodeState = "done" | "current" | "locked";
 
@@ -15,36 +16,39 @@ const nodeIcon = (state: NodeState, isChest: boolean) => {
 };
 
 export function LessonPath({ completed, onLesson }: Props) {
+  const { t } = useI18n();
   let index = 0;
   return (
     <div className="path">
       {units.map((unit) => (
-        <section key={unit.id} className="unit" aria-label={unit.title}>
+        <section key={unit.id} className="unit" aria-label={t(unit.titleKey)}>
           <header className={`unit__banner unit__banner--${unit.accent}`}>
             <div>
-              <p className="unit__section">{unit.section}</p>
-              <h2 className="unit__title">{unit.title}</h2>
+              <p className="unit__section">{t("unit.section", { s: 1, n: unit.id })}</p>
+              <h2 className="unit__title">{t(unit.titleKey)}</h2>
             </div>
-            <button className="unit__guide">Guide</button>
+            <button className="unit__guide">{t("unit.guide")}</button>
           </header>
           <ol className="unit__nodes">
-            {unit.lessons.map((title, i) => {
+            {unit.lessons.map((key, i) => {
               const n = index++;
+              const title = t(key);
               const isChest = i === unit.lessons.length - 1;
               const state: NodeState = n < completed ? "done" : n === completed ? "current" : "locked";
               const x = pathOffsets[n % pathOffsets.length];
+              const aria = t(`node.aria.${state === "current" ? "start" : state}`, { title });
               return (
-                <li key={title} className={`node${x < 0 ? " node--flip" : ""}`} style={{ "--x": `${x}px` } as CSSProperties}>
+                <li key={`${unit.id}-${key}`} className={`node${x < 0 ? " node--flip" : ""}`} style={{ "--x": `${x}px` } as CSSProperties}>
                   <button
                     className={`node__btn node__btn--${state}${isChest ? " node__btn--chest" : ""}`}
-                    aria-label={`${title}, ${state === "done" ? "done" : state === "current" ? "start" : "locked"}`}
+                    aria-label={aria}
                     onClick={() => onLesson(title, state)}
                   >
                     <img src={icon(nodeIcon(state, isChest))} alt="" />
                   </button>
                   {state === "current" && (
                     <>
-                      <span className="node__start">Start</span>
+                      <span className="node__start">{t("node.start")}</span>
                       <img className="node__mascot" src={pose("pose-10-wave")} alt="" />
                     </>
                   )}

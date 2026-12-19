@@ -12,6 +12,7 @@ Open http://localhost:5173.
 - `src/pages/Landing.tsx`: the public home page that tells people what Syntrash is
 - `src/pages/AuthPage.tsx`: log in and sign up
 - `src/pages/Home.tsx`: the lesson path (`/learn`), only for logged in users
+- `src/i18n/`: English and Polish texts (`en.ts`, `pl.ts`) and the language switch. The language is detected from the browser and remembered. To add a language, add a dictionary and list it in `i18n.tsx`.
 - `src/state/auth.tsx`: demo auth kept in `localStorage`, to be replaced by a real backend
 - `src/data/course.ts`: units and lessons
 - `src/state/useProgress.ts`: streak, gems, hearts and progress, kept in `localStorage`

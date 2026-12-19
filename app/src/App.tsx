@@ -3,11 +3,13 @@ import { RequireAuth } from "./components/RequireAuth";
 import AuthPage from "./pages/AuthPage";
 import Home from "./pages/Home";
 import Landing from "./pages/Landing";
+import { I18nProvider } from "./i18n/i18n";
 import { AuthProvider } from "./state/auth";
 
 export default function App() {
   return (
-    <AuthProvider>
+    <I18nProvider>
+      <AuthProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Landing />} />
@@ -24,6 +26,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
-    </AuthProvider>
+      </AuthProvider>
+    </I18nProvider>
   );
 }

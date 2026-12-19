@@ -121,3 +121,27 @@ a.btn { text-decoration: none; }
   font-weight: 700;
   font-size: 19px;
 }
+
+/* ---------- language switch ---------- */
+.lang {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--card);
+}
+.lang__btn {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.lang__btn--active { background: var(--lime); color: var(--ink); }
+.lang--auth { align-self: flex-end; margin-bottom: 8px; }
+.lang--main { margin-left: auto; }

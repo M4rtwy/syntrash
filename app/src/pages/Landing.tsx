@@ -1,62 +1,66 @@
 import { Link } from "react-router-dom";
 import { brand, icon, pose } from "../assets";
+import { LanguageSwitch } from "../components/LanguageSwitch";
+import { useI18n } from "../i18n/i18n";
 import { useAuth } from "../state/auth";
 
 const steps = [
-  { icon: "book", title: "Pick a course and a level", text: "Start from zero or take a quick placement quiz. Nobody begins at the wrong spot." },
-  { icon: "timer", title: "Learn in five minutes", text: "Short lessons with quizzes, code blocks and real code. One small win at a time." },
-  { icon: "fire-burning", title: "Keep the streak alive", text: "Come back every day, earn XP and gems, and climb the weekly leagues." },
+  { icon: "book", key: "step.1" },
+  { icon: "timer", key: "step.2" },
+  { icon: "fire-burning", key: "step.3" },
 ];
 
 const lessonTypes = [
-  { icon: "quiz-bubble", title: "Quizzes", text: "Pick the right answer. Quick and friendly." },
-  { icon: "puzzle", title: "Code blocks", text: "Snap pieces of code into the right order." },
-  { icon: "brackets", title: "Fill the gap", text: "A word is missing. Guess it, then see it work." },
-  { icon: "bug", title: "Find the bug", text: "Spot the broken line before the raccoon does." },
-  { icon: "terminal", title: "Real code", text: "Write HTML, CSS and PHP, checked by tests." },
+  { icon: "quiz-bubble", key: "type.quiz" },
+  { icon: "puzzle", key: "type.blocks" },
+  { icon: "brackets", key: "type.gap" },
+  { icon: "bug", key: "type.bug" },
+  { icon: "terminal", key: "type.code" },
 ];
 
 const courses = [
-  { sym: "</>", name: "HTML", color: "var(--orange)", status: "Available" },
-  { sym: "{ }", name: "CSS", color: "var(--blue)", status: "Available" },
-  { sym: "php", name: "PHP", color: "var(--pink)", status: "Available" },
-  { sym: "JS", name: "JavaScript", color: "var(--yellow)", status: "Coming soon" },
-  { sym: "Rs", name: "Rust", color: "var(--red)", status: "Coming soon" },
+  { sym: "</>", name: "HTML", color: "var(--orange)", available: true },
+  { sym: "{ }", name: "CSS", color: "var(--blue)", available: true },
+  { sym: "php", name: "PHP", color: "var(--pink)", available: true },
+  { sym: "JS", name: "JavaScript", color: "var(--yellow)", available: false },
+  { sym: "Rs", name: "Rust", color: "var(--red)", available: false },
 ];
 
 const perks = [
-  { icon: "fire-frozen", title: "Streaks and freezes", text: "Miss a day? A streak freeze keeps your fire alive." },
-  { icon: "medal-gold", title: "Weekly leagues", text: "Climb from Bronze to Diamond against other learners." },
-  { icon: "heart-full", title: "Hearts, not stress", text: "Mistakes cost a heart. Practice earns them back." },
-  { icon: "chest-closed", title: "Quests and rewards", text: "Daily and monthly quests pay out gems and XP." },
+  { icon: "fire-frozen", key: "perk.freeze" },
+  { icon: "medal-gold", key: "perk.leagues" },
+  { icon: "heart-full", key: "perk.hearts" },
+  { icon: "chest-closed", key: "perk.quests" },
 ];
 
 export default function Landing() {
   const { user } = useAuth();
+  const { t } = useI18n();
 
   return (
     <div className="landing">
       <header className="lnav">
-        <Link to="/" className="lnav__logo" aria-label="Syntrash home">
+        <Link to="/" className="lnav__logo" aria-label={t("auth.homeAria")}>
           <img src={brand("syntrash-logo-on-dark")} alt="Syntrash" />
         </Link>
         <nav className="lnav__links" aria-label="Sections">
-          <a href="#how">How it works</a>
-          <a href="#courses">Courses</a>
-          <a href="#rewards">Rewards</a>
+          <a href="#how">{t("nav.how")}</a>
+          <a href="#courses">{t("nav.courses")}</a>
+          <a href="#rewards">{t("nav.rewards")}</a>
         </nav>
         <div className="lnav__cta">
+          <LanguageSwitch />
           {user ? (
             <Link className="btn btn--small" to="/learn">
-              Continue learning
+              {t("nav.continue")}
             </Link>
           ) : (
             <>
               <Link className="btn btn--small btn--ghost" to="/login">
-                Log in
+                {t("nav.login")}
               </Link>
               <Link className="btn btn--small" to="/signup">
-                Get started
+                {t("nav.getStarted")}
               </Link>
             </>
           )}
@@ -67,31 +71,29 @@ export default function Landing() {
         <section className="hero">
           <div className="hero__text">
             <h1>
-              Learn to code.
+              {t("hero.line1")}
               <br />
-              <span className="lime">Trash</span> the boredom.
+              <span className="lime">{t("hero.hl")}</span> {t("hero.line2")}
             </h1>
-            <p className="hero__sub">
-              Short, free lessons in HTML, CSS, PHP and more. With a raccoon who has opinions.
-            </p>
+            <p className="hero__sub">{t("hero.sub")}</p>
             <div className="hero__buttons">
               {user ? (
                 <Link className="btn btn--wide" to="/learn">
-                  Continue learning
+                  {t("nav.continue")}
                 </Link>
               ) : (
                 <>
                   <Link className="btn btn--wide" to="/signup">
-                    Get started
+                    {t("nav.getStarted")}
                   </Link>
                   <Link className="btn btn--wide btn--secondary" to="/login">
-                    I already have an account
+                    {t("hero.have")}
                   </Link>
                 </>
               )}
             </div>
-            <p className="hero__hint">Free forever. You need an account to start a lesson, so your streak is safe.</p>
-            <ul className="chips" aria-label="Courses">
+            <p className="hero__hint">{t("hero.hint")}</p>
+            <ul className="chips" aria-label={t("nav.courses")}>
               {courses.map((c) => (
                 <li key={c.name} style={{ color: c.color }}>
                   {c.name}
@@ -103,7 +105,7 @@ export default function Landing() {
           <div className="hero__art" aria-hidden="true">
             <div className="hero__glow" />
             <img className="hero__raccoon" src={pose("pose-01-idle")} alt="" />
-            <p className="bubble hero__bubble">Oh. Another human. Fine, come in.</p>
+            <p className="bubble hero__bubble">{t("hero.bubble")}</p>
             <img className="float float--fire" src={icon("fire-burning")} alt="" />
             <img className="float float--gem" src={icon("gem")} alt="" />
             <img className="float float--heart" src={icon("heart-full")} alt="" />
@@ -112,45 +114,45 @@ export default function Landing() {
         </section>
 
         <section className="section" id="how">
-          <h2 className="section__title">How it works</h2>
-          <p className="section__sub">Five minutes a day beats five hours once a month.</p>
+          <h2 className="section__title">{t("how.title")}</h2>
+          <p className="section__sub">{t("how.sub")}</p>
           <ol className="steps">
             {steps.map((s, i) => (
-              <li key={s.title} className="card step">
+              <li key={s.key} className="card step">
                 <span className="step__num">{i + 1}</span>
                 <img src={icon(s.icon)} alt="" width={72} height={72} />
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <h3>{t(`${s.key}.title`)}</h3>
+                <p>{t(`${s.key}.text`)}</p>
               </li>
             ))}
           </ol>
         </section>
 
         <section className="section">
-          <h2 className="section__title">Five ways to practice</h2>
-          <p className="section__sub">Every lesson mixes them, so it never gets dull.</p>
+          <h2 className="section__title">{t("types.title")}</h2>
+          <p className="section__sub">{t("types.sub")}</p>
           <ul className="types">
-            {lessonTypes.map((t) => (
-              <li key={t.title} className="card type">
-                <img src={icon(t.icon)} alt="" width={72} height={72} />
-                <h3>{t.title}</h3>
-                <p>{t.text}</p>
+            {lessonTypes.map((x) => (
+              <li key={x.key} className="card type">
+                <img src={icon(x.icon)} alt="" width={72} height={72} />
+                <h3>{t(`${x.key}.title`)}</h3>
+                <p>{t(`${x.key}.text`)}</p>
               </li>
             ))}
           </ul>
         </section>
 
         <section className="section" id="courses">
-          <h2 className="section__title">Courses</h2>
-          <p className="section__sub">Start with the web. More languages are on the way.</p>
+          <h2 className="section__title">{t("courses.title")}</h2>
+          <p className="section__sub">{t("courses.sub")}</p>
           <ul className="courses">
             {courses.map((c) => (
-              <li key={c.name} className={`card course${c.status !== "Available" ? " course--soon" : ""}`}>
-                <span className="course__badge" style={{ background: c.status === "Available" ? c.color : undefined }}>
+              <li key={c.name} className={`card course${c.available ? "" : " course--soon"}`}>
+                <span className="course__badge" style={{ background: c.available ? c.color : undefined }}>
                   {c.sym}
                 </span>
                 <h3>{c.name}</h3>
-                <p>{c.status}</p>
+                <p>{t(c.available ? "status.available" : "status.soon")}</p>
               </li>
             ))}
           </ul>
@@ -161,15 +163,15 @@ export default function Landing() {
             <img src={pose("pose-17-winner")} alt="" />
           </div>
           <div className="rewards__text">
-            <h2 className="section__title">Learning that sticks</h2>
-            <p className="section__sub">Little rewards that make you come back tomorrow.</p>
+            <h2 className="section__title">{t("rewards.title")}</h2>
+            <p className="section__sub">{t("rewards.sub")}</p>
             <ul className="perks">
               {perks.map((p) => (
-                <li key={p.title}>
+                <li key={p.key}>
                   <img src={icon(p.icon)} alt="" width={64} height={64} />
                   <div>
-                    <h3>{p.title}</h3>
-                    <p>{p.text}</p>
+                    <h3>{t(`${p.key}.title`)}</h3>
+                    <p>{t(`${p.key}.text`)}</p>
                   </div>
                 </li>
               ))}
@@ -179,27 +181,27 @@ export default function Landing() {
 
         <section className="section free">
           <div className="free__box">
-            <h2>Free. For real.</h2>
+            <h2>{t("free.title")}</h2>
             <ul>
-              <li>No ads between you and a lesson</li>
-              <li>No paywall in front of a course</li>
-              <li>No credit card, ever</li>
+              <li>{t("free.1")}</li>
+              <li>{t("free.2")}</li>
+              <li>{t("free.3")}</li>
             </ul>
           </div>
         </section>
 
         <section className="final">
           <img src={pose("pose-03-celebrate")} alt="" />
-          <h2>Ready to trash some boredom?</h2>
+          <h2>{t("final.title")}</h2>
           <Link className="btn btn--wide" to={user ? "/learn" : "/signup"}>
-            {user ? "Continue learning" : "Get started"}
+            {user ? t("nav.continue") : t("nav.getStarted")}
           </Link>
         </section>
       </main>
 
       <footer className="lfooter">
         <img src={brand("syntrash-mark")} alt="" width={40} height={40} />
-        <p>Syntrash. Made with the help of AI (Claude Code). Fonts: Fredoka, Nunito and JetBrains Mono (OFL).</p>
+        <p>{t("footer.text")}</p>
       </footer>
     </div>
   );
