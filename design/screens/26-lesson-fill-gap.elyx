@@ -1,0 +1,211 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+use "fonts/JetBrainsMono.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/poses/pose-09-idea.svg" as a_pose_09_idea
+
+lessonFillGap = frame {
+  doc: "Fill in the gap. The faded chip is already placed.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n873, n874, n875, n876, n877, n884, n889, n890, bottomBar],
+
+  n873 = text {
+    left: 60px,
+    top: 14px,
+    fill: C.colors.muted,
+    contents: "×",
+    font-size: 48,
+    font-family: "Fredoka",
+    font-style: "Medium"
+  }
+
+  n874 = frame : ui.progressBar {
+    left: 140px,
+    top: 39px,
+    width: 1000px,
+
+    progressFill {
+      width: 62%
+    }
+  }
+
+  n875 = frame : ui.statPill {
+    left: 1228px,
+    top: 24px,
+    fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+    pillValue {
+      fill[0].color: C.colors.red,
+      contents: "5"
+    }
+
+    pillIcon {
+      contents: a_heart_full
+    }
+  }
+
+  n876 = text {
+    left: 360px,
+    top: 118px,
+    fill: C.colors.white,
+    contents: "Fill in the gap",
+    font-size: 36,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n877 = text {
+    left: 360px,
+    top: 172px,
+    fill: C.colors.fur,
+    contents: "Pick the value that makes the text lime.",
+    font-size: 21,
+    font-family: "Nunito",
+    font-style: "Bold"
+  }
+
+  n884 = frame {
+    left: 360px,
+    top: 250px,
+    width: 720px,
+    layout: {stack: {direction: .column, item-gap: 14px}},
+    fill: rgb(5.098%, 5.098%, 8.6275%),
+    border: {color: C.colors.line, width: 2px},
+    corner-radius: 16px,
+    padding: 32px,
+    children: [n883, n882],
+
+    n883 = text {
+      fill: C.colors.muted,
+      contents: "<!-- inline style -->",
+      font-size: 20,
+      font-family: "JetBrains Mono",
+      font-style: "Medium"
+    }
+
+    n882 = frame {
+      layout: {stack: {align-items: .center, item-gap: 6px}},
+      children: [n880, n879, n881],
+
+      n880 = text {
+        fill: C.colors.white,
+        contents: "<h1 style=\"color:",
+        font-size: 22,
+        font-family: "JetBrains Mono",
+        font-style: "Medium"
+      }
+
+      n879 = frame {
+        width: 130px,
+        height: 44px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: rgb(18.8235%, 23.1373%, 17.6471%),
+        border: {color: C.colors.lime, width: 2px},
+        corner-radius: 10px,
+        children: n878,
+
+        n878 = text {
+          fill: C.colors.lime,
+          contents: "lime",
+          font-size: 22,
+          font-family: "JetBrains Mono",
+          font-style: "Bold"
+        }
+      }
+
+      n881 = text {
+        fill: C.colors.white,
+        contents: ";\">Hi</h1>",
+        font-size: 22,
+        font-family: "JetBrains Mono",
+        font-style: "Medium"
+      }
+    }
+  }
+
+  n889 = frame {
+    left: 360px,
+    top: 470px,
+    layout: {stack: {item-gap: 14px}},
+    children: [n885, n886, n887, n888],
+
+    n885 = frame : ui.codeChip {
+      codeChipText {
+        contents: "red"
+      }
+    }
+
+    n886 = frame : ui.codeChip {
+      opacity: 0.35,
+
+      codeChipText {
+        contents: "lime"
+      }
+    }
+
+    n887 = frame : ui.codeChip {
+      codeChipText {
+        contents: "bold"
+      }
+    }
+
+    n888 = frame : ui.codeChip {
+      codeChipText {
+        contents: "20px"
+      }
+    }
+  }
+
+  n890 = asset {
+    left: 1100px,
+    top: 380px,
+    width: 220px,
+    height: 264px,
+    contents: a_pose_09_idea
+  }
+
+  bottomBar = frame {
+    left: 0px,
+    top: 760px,
+    width: 1440px,
+    height: 140px,
+    fill: C.colors.card,
+    children: [n891, n892, n893],
+
+    n891 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n892 = frame : ui.btnSecondary {
+      left: 220px,
+      top: 46px,
+      width: 180px,
+
+      btnSecondaryLabel {
+        contents: "SKIP"
+      }
+    }
+
+    n893 = frame : ui.btnPrimary {
+      left: 1000px,
+      top: 44px,
+      width: 220px,
+
+      btnPrimaryLabel {
+        contents: "CHECK"
+      }
+    }
+  }
+}

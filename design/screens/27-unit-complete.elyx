@@ -1,0 +1,223 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/chest-open.svg" as a_chest_open
+import "assets/icons/crown.svg" as a_crown
+import "assets/icons/gems-pile.svg" as a_gems_pile
+import "assets/poses/pose-17-winner.svg" as a_pose_17_winner
+import "assets/icons/stars-3.svg" as a_stars_3
+
+unitComplete = frame {
+  doc: "A whole unit is finished. Stars per lesson and a chest.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n896, n897, n898, n899, n912, n913, n914, n915, n918],
+
+  n896 = frame {
+    left: 520px,
+    top: 20px,
+    width: 400px,
+    height: 400px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, rgb(100%, 82.3529%, 24.7059%, 33%)),
+          stop(100%, rgb(100%, 82.3529%, 24.7059%, 0%))
+        ]
+      }
+    },
+    corner-radius: 200px
+  }
+
+  n897 = asset {
+    left: 610px,
+    top: 70px,
+    width: 220px,
+    height: 220px,
+    contents: a_crown
+  }
+
+  n898 = text {
+    left: 0px,
+    top: 330px,
+    width: 1440px,
+    fill: C.colors.yellow,
+    contents: "Unit 1 complete!",
+    font-size: 64,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n899 = text {
+    left: 0px,
+    top: 414px,
+    width: 1440px,
+    fill: C.colors.fur,
+    contents: "You know your tags. The raccoon is cautiously impressed.",
+    font-size: 22,
+    font-family: "Nunito",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n912 = frame {
+    left: 310px,
+    top: 490px,
+    layout: {stack: {item-gap: 16px}},
+    children: [n902, n905, n908, n911],
+
+    n902 = frame {
+      width: 200px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 18px,
+      padding: 18px,
+      children: [n900, n901],
+
+      n900 = asset {
+        width: 110px,
+        height: 110px,
+        contents: a_stars_3
+      }
+
+      n901 = text {
+        fill: C.colors.white,
+        contents: "Meet HTML",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n905 = frame {
+      width: 200px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 18px,
+      padding: 18px,
+      children: [n903, n904],
+
+      n903 = asset {
+        width: 110px,
+        height: 110px,
+        contents: a_stars_3
+      }
+
+      n904 = text {
+        fill: C.colors.white,
+        contents: "Headings",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n908 = frame {
+      width: 200px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 18px,
+      padding: 18px,
+      children: [n906, n907],
+
+      n906 = asset {
+        width: 110px,
+        height: 110px,
+        contents: a_stars_3
+      }
+
+      n907 = text {
+        fill: C.colors.white,
+        contents: "Lists",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n911 = frame {
+      width: 200px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 18px,
+      padding: 18px,
+      children: [n909, n910],
+
+      n909 = asset {
+        width: 110px,
+        height: 110px,
+        contents: a_stars_3
+      }
+
+      n910 = text {
+        fill: C.colors.white,
+        contents: "Links",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+  }
+
+  n913 = asset {
+    left: 1120px,
+    top: 280px,
+    width: 130px,
+    height: 130px,
+    contents: a_chest_open
+  }
+
+  n914 = asset {
+    left: 160px,
+    top: 300px,
+    width: 100px,
+    height: 100px,
+    contents: a_gems_pile
+  }
+
+  n915 = asset {
+    left: 60px,
+    top: 540px,
+    width: 190px,
+    height: 228px,
+    contents: a_pose_17_winner
+  }
+
+  n918 = frame {
+    left: 0px,
+    top: 760px,
+    width: 1440px,
+    height: 140px,
+    fill: C.colors.card,
+    children: [n916, n917],
+
+    n916 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n917 = frame : ui.btnPrimary {
+      left: 520px,
+      top: 44px,
+      width: 400px,
+
+      btnPrimaryLabel {
+        contents: "CLAIM 50 GEMS"
+      }
+    }
+  }
+}

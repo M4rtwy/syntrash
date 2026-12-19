@@ -1,0 +1,529 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/home.svg" as a_home
+import "assets/icons/book.svg" as a_book
+import "assets/icons/chest-closed.svg" as a_chest_closed
+import "assets/icons/gear.svg" as a_gear
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/icons/league-shield.svg" as a_league_shield
+import "assets/icons/raccoon-face.svg" as a_raccoon_face
+import "assets/brand/syntrash-logo-on-dark.svg" as a_syntrash_logo_on_dark
+
+settings = frame {
+  doc: "Settings with the daily goal and toggles.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [sidebar, n776, n777, n778, n821, n822, sidePanel],
+
+  sidebar = frame {
+    left: 0px,
+    top: 0px,
+    width: 280px,
+    height: 900px,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    padding: [28px, 24px],
+    children: [n768, n769, n770, n771, n772, n773, n774],
+
+    n768 = asset {
+      width: 220px,
+      height: 65px,
+      contents: a_syntrash_logo_on_dark
+    }
+
+    n769 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_home
+      }
+
+      navLabel {
+        contents: "LEARN"
+      }
+    }
+
+    n770 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_book
+      }
+
+      navLabel {
+        contents: "PRACTICE"
+      }
+    }
+
+    n771 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_league_shield
+      }
+
+      navLabel {
+        contents: "LEAGUES"
+      }
+    }
+
+    n772 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_chest_closed
+      }
+
+      navLabel {
+        contents: "QUESTS"
+      }
+    }
+
+    n773 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_raccoon_face
+      }
+
+      navLabel {
+        contents: "PROFILE"
+      }
+    }
+
+    n774 = frame : ui.navItem {
+      width: 232px,
+      border[0].color: C.colors.lime,
+      fill[0].color: rgb(65.098%, 95.6863%, 20.3922%, 13%),
+
+      navLabel {
+        fill[0].color: C.colors.lime,
+        contents: "MORE"
+      }
+
+      navIcon {
+        contents: a_gear
+      }
+    }
+  }
+
+  n776 = frame {
+    left: 280px,
+    top: 0px,
+    width: 2px,
+    height: 900px,
+    fill: C.colors.line
+  }
+
+  n777 = text {
+    left: 330px,
+    top: 48px,
+    fill: C.colors.white,
+    contents: "Settings",
+    font-size: 46,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n778 = text {
+    left: 330px,
+    top: 110px,
+    fill: C.colors.fur,
+    contents: "Make Syntrash yours.",
+    font-size: 20,
+    font-family: "Nunito",
+    font-style: "Bold"
+  }
+
+  n821 = frame {
+    left: 330px,
+    top: 190px,
+    layout: {stack: {direction: .column}},
+    children: [n791, n816, n797, n817, n803, n818, n809, n819, n815],
+
+    n791 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center}},
+      padding: [16px, 0px],
+      children: [n790, n787],
+
+      n790 = frame {
+        width: 520px,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [n788, n789],
+
+        n788 = text {
+          fill: C.colors.white,
+          contents: "Daily goal",
+          font-size: 21,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n789 = text {
+          fill: C.colors.muted,
+          contents: "How long you want to learn each day",
+          font-size: 16,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+
+      n787 = frame {
+        layout: {stack: {item-gap: 10px}},
+        children: [n780, n782, n784, n786],
+
+        n780 = frame {
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          fill: C.colors.card,
+          border: {color: C.colors.line, width: 2px},
+          corner-radius: 14px,
+          padding: [10px, 18px],
+          children: n779,
+
+          n779 = text {
+            fill: C.colors.fur,
+            contents: "5 min",
+            font-size: 18,
+            font-family: "Fredoka",
+            font-style: "SemiBold"
+          }
+        }
+
+        n782 = frame {
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          fill: rgb(18.8235%, 23.1373%, 17.6471%),
+          border: {color: C.colors.lime, width: 2px},
+          corner-radius: 14px,
+          padding: [10px, 18px],
+          children: n781,
+
+          n781 = text {
+            fill: C.colors.lime,
+            contents: "10 min",
+            font-size: 18,
+            font-family: "Fredoka",
+            font-style: "SemiBold"
+          }
+        }
+
+        n784 = frame {
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          fill: C.colors.card,
+          border: {color: C.colors.line, width: 2px},
+          corner-radius: 14px,
+          padding: [10px, 18px],
+          children: n783,
+
+          n783 = text {
+            fill: C.colors.fur,
+            contents: "15 min",
+            font-size: 18,
+            font-family: "Fredoka",
+            font-style: "SemiBold"
+          }
+        }
+
+        n786 = frame {
+          layout: {stack: {justify-content: .center, align-items: .center}},
+          fill: C.colors.card,
+          border: {color: C.colors.line, width: 2px},
+          corner-radius: 14px,
+          padding: [10px, 18px],
+          children: n785,
+
+          n785 = text {
+            fill: C.colors.fur,
+            contents: "20 min",
+            font-size: 18,
+            font-family: "Fredoka",
+            font-style: "SemiBold"
+          }
+        }
+      }
+    }
+
+    n816 = frame {
+      left: 0px,
+      top: 0px,
+      width: 640px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n797 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center}},
+      padding: [16px, 0px],
+      children: [n796, n793],
+
+      n796 = frame {
+        width: 520px,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [n794, n795],
+
+        n794 = text {
+          fill: C.colors.white,
+          contents: "Sound effects",
+          font-size: 21,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n795 = text {
+          fill: C.colors.muted,
+          contents: "Pings, pops and the occasional raccoon sigh",
+          font-size: 16,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+
+      n793 = frame {
+        width: 58px,
+        height: 32px,
+        fill: C.colors.lime,
+        border: {color: C.colors.lime-deep, width: 2px},
+        corner-radius: 16px,
+        children: n792,
+
+        n792 = frame {
+          left: 30px,
+          top: 4px,
+          width: 24px,
+          height: 24px,
+          fill: C.colors.white,
+          corner-radius: 12px
+        }
+      }
+    }
+
+    n817 = frame {
+      left: 0px,
+      top: 0px,
+      width: 640px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n803 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center}},
+      padding: [16px, 0px],
+      children: [n802, n799],
+
+      n802 = frame {
+        width: 520px,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [n800, n801],
+
+        n800 = text {
+          fill: C.colors.white,
+          contents: "Daily reminder",
+          font-size: 21,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n801 = text {
+          fill: C.colors.muted,
+          contents: "A polite nudge at 18:00",
+          font-size: 16,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+
+      n799 = frame {
+        width: 58px,
+        height: 32px,
+        fill: C.colors.lime,
+        border: {color: C.colors.lime-deep, width: 2px},
+        corner-radius: 16px,
+        children: n798,
+
+        n798 = frame {
+          left: 30px,
+          top: 4px,
+          width: 24px,
+          height: 24px,
+          fill: C.colors.white,
+          corner-radius: 12px
+        }
+      }
+    }
+
+    n818 = frame {
+      left: 0px,
+      top: 0px,
+      width: 640px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n809 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center}},
+      padding: [16px, 0px],
+      children: [n808, n805],
+
+      n808 = frame {
+        width: 520px,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [n806, n807],
+
+        n806 = text {
+          fill: C.colors.white,
+          contents: "Dark mode",
+          font-size: 21,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n807 = text {
+          fill: C.colors.muted,
+          contents: "The only mode that fits a raccoon",
+          font-size: 16,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+
+      n805 = frame {
+        width: 58px,
+        height: 32px,
+        fill: C.colors.lime,
+        border: {color: C.colors.lime-deep, width: 2px},
+        corner-radius: 16px,
+        children: n804,
+
+        n804 = frame {
+          left: 30px,
+          top: 4px,
+          width: 24px,
+          height: 24px,
+          fill: C.colors.white,
+          corner-radius: 12px
+        }
+      }
+    }
+
+    n819 = frame {
+      left: 0px,
+      top: 0px,
+      width: 640px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n815 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center}},
+      padding: [16px, 0px],
+      children: [n814, n811],
+
+      n814 = frame {
+        width: 520px,
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [n812, n813],
+
+        n812 = text {
+          fill: C.colors.white,
+          contents: "Show code with ligatures",
+          font-size: 21,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n813 = text {
+          fill: C.colors.muted,
+          contents: "Turns != into a fancy symbol",
+          font-size: 16,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+
+      n811 = frame {
+        width: 58px,
+        height: 32px,
+        fill: C.colors.card-hi,
+        border: {color: C.colors.line, width: 2px},
+        corner-radius: 16px,
+        children: n810,
+
+        n810 = frame {
+          left: 4px,
+          top: 4px,
+          width: 24px,
+          height: 24px,
+          fill: C.colors.white,
+          corner-radius: 12px
+        }
+      }
+    }
+  }
+
+  n822 = frame : ui.btnSecondary {
+    left: 330px,
+    top: 770px,
+    width: 240px,
+
+    btnSecondaryLabel {
+      contents: "LOG OUT"
+    }
+  }
+
+  sidePanel = frame {
+    left: 1060px,
+    top: 0px,
+    width: 380px,
+    layout: {stack: {direction: .column, item-gap: 18px}},
+    padding: [28px, 20px],
+    children: n826,
+
+    n826 = frame {
+      left: 0px,
+      top: 0px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      children: [n823, n824, n825],
+
+      n823 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 54.1176%, 12.1569%, 13%)
+      }
+
+      n824 = frame : ui.statPill {
+        fill[0].color: rgb(35.2941%, 72.1569%, 100%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.blue,
+          contents: "240"
+        }
+
+        pillIcon {
+          contents: a_gem
+        }
+      }
+
+      n825 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.red,
+          contents: "5"
+        }
+
+        pillIcon {
+          contents: a_heart_full
+        }
+      }
+    }
+  }
+}

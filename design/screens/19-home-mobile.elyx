@@ -3,11 +3,11 @@ use "fonts/Nunito.ttf"
 
 import "tokens/colors.elyx" as C
 import "components/ui.elyx" as ui
-import "assets/icons/heart-full.svg" as a_heart_full
-import "assets/icons/gem.svg" as a_gem
 import "assets/icons/home.svg" as a_home
 import "assets/icons/book.svg" as a_book
 import "assets/icons/chest-closed.svg" as a_chest_closed
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/heart-full.svg" as a_heart_full
 import "assets/icons/league-shield.svg" as a_league_shield
 import "assets/icons/node-current.svg" as a_node_current
 import "assets/icons/node-done.svg" as a_node_done

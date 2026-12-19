@@ -1,0 +1,507 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/fire-burning.svg" as a_fire_burning
+import "assets/icons/home.svg" as a_home
+import "assets/icons/book.svg" as a_book
+import "assets/icons/chest-closed.svg" as a_chest_closed
+import "assets/icons/chest-open.svg" as a_chest_open
+import "assets/icons/gear.svg" as a_gear
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/icons/league-shield.svg" as a_league_shield
+import "assets/icons/raccoon-face.svg" as a_raccoon_face
+import "assets/brand/syntrash-logo-on-dark.svg" as a_syntrash_logo_on_dark
+import "assets/icons/target.svg" as a_target
+import "assets/icons/xp-bolt.svg" as a_xp_bolt
+
+quests = frame {
+  doc: "Monthly quest on top, daily quests below.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [sidebar, n721, n722, n723, n730, n731, n756, sidePanel],
+
+  sidebar = frame {
+    left: 0px,
+    top: 0px,
+    width: 280px,
+    height: 900px,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    padding: [28px, 24px],
+    children: [n713, n714, n715, n716, n717, n718, n719],
+
+    n713 = asset {
+      width: 220px,
+      height: 65px,
+      contents: a_syntrash_logo_on_dark
+    }
+
+    n714 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_home
+      }
+
+      navLabel {
+        contents: "LEARN"
+      }
+    }
+
+    n715 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_book
+      }
+
+      navLabel {
+        contents: "PRACTICE"
+      }
+    }
+
+    n716 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_league_shield
+      }
+
+      navLabel {
+        contents: "LEAGUES"
+      }
+    }
+
+    n717 = frame : ui.navItem {
+      width: 232px,
+      border[0].color: C.colors.lime,
+      fill[0].color: rgb(65.098%, 95.6863%, 20.3922%, 13%),
+
+      navLabel {
+        fill[0].color: C.colors.lime,
+        contents: "QUESTS"
+      }
+
+      navIcon {
+        contents: a_chest_closed
+      }
+    }
+
+    n718 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_raccoon_face
+      }
+
+      navLabel {
+        contents: "PROFILE"
+      }
+    }
+
+    n719 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_gear
+      }
+
+      navLabel {
+        contents: "MORE"
+      }
+    }
+  }
+
+  n721 = frame {
+    left: 280px,
+    top: 0px,
+    width: 2px,
+    height: 900px,
+    fill: C.colors.line
+  }
+
+  n722 = text {
+    left: 330px,
+    top: 48px,
+    fill: C.colors.white,
+    contents: "Quests",
+    font-size: 46,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n723 = text {
+    left: 330px,
+    top: 110px,
+    fill: C.colors.fur,
+    contents: "Small tasks, tiny rewards, big raccoon pride.",
+    font-size: 20,
+    font-family: "Nunito",
+    font-style: "Bold"
+  }
+
+  n730 = frame {
+    left: 330px,
+    top: 190px,
+    width: 640px,
+    layout: {stack: {align-items: .center, item-gap: 22px}},
+    fill: C.colors.lime,
+    shadow: {
+      drop-shadow: {
+        color: C.colors.lime-deep,
+        offset: point(0px, 6px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 24px,
+    padding: 28px,
+    children: [n724, n729],
+
+    n724 = asset {
+      width: 120px,
+      height: 120px,
+      contents: a_chest_open
+    }
+
+    n729 = frame {
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [n725, n726, n727, n728],
+
+      n725 = text {
+        fill: rgb(7.0588%, 7.0588%, 10.9804%, 60%),
+        contents: "DECEMBER QUEST",
+        font-size: 15,
+        font-family: "Fredoka",
+        font-style: "SemiBold",
+        letter-spacing: 8%
+      }
+
+      n726 = text {
+        fill: C.colors.ink,
+        contents: "Bug Hunter",
+        font-size: 36,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n727 = text {
+        fill: C.colors.ink,
+        contents: "Finish 30 lessons this month",
+        font-size: 19,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n728 = frame : ui.progressBar {
+        width: 380px,
+        fill[0].color: rgb(7.0588%, 7.0588%, 10.9804%, 20%),
+
+        progressFill {
+          fill[0].color: C.colors.ink,
+          width: 47%
+        }
+      }
+    }
+  }
+
+  n731 = text {
+    left: 330px,
+    top: 400px,
+    fill: C.colors.white,
+    contents: "Daily quests",
+    font-size: 28,
+    font-family: "Fredoka",
+    font-style: "SemiBold"
+  }
+
+  n756 = frame {
+    left: 330px,
+    top: 452px,
+    layout: {stack: {direction: .column, item-gap: 14px}},
+    children: [n739, n747, n755],
+
+    n739 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center, item-gap: 18px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [18px, 22px],
+      children: [n732, n737, n738],
+
+      n732 = asset {
+        width: 56px,
+        height: 56px,
+        contents: a_xp_bolt
+      }
+
+      n737 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [n733, n736],
+
+        n733 = text {
+          fill: C.colors.white,
+          contents: "Earn 30 XP",
+          font-size: 22,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n736 = frame {
+          layout: {stack: {align-items: .center, item-gap: 10px}},
+          children: [n734, n735],
+
+          n734 = frame : ui.progressBar {
+            width: 380px,
+            height: 16px,
+
+            progressFill {
+              width: 50%,
+              height: 16px
+            }
+          }
+
+          n735 = text {
+            fill: C.colors.muted,
+            contents: "15/30",
+            font-size: 16,
+            font-family: "Nunito",
+            font-style: "Bold"
+          }
+        }
+      }
+
+      n738 = asset {
+        width: 52px,
+        height: 52px,
+        contents: a_gem
+      }
+    }
+
+    n747 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center, item-gap: 18px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [18px, 22px],
+      children: [n740, n745, n746],
+
+      n740 = asset {
+        width: 56px,
+        height: 56px,
+        contents: a_fire_burning
+      }
+
+      n745 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [n741, n744],
+
+        n741 = text {
+          fill: C.colors.white,
+          contents: "Keep your streak",
+          font-size: 22,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n744 = frame {
+          layout: {stack: {align-items: .center, item-gap: 10px}},
+          children: [n742, n743],
+
+          n742 = frame : ui.progressBar {
+            width: 380px,
+            height: 16px,
+
+            progressFill {
+              width: 100%,
+              height: 16px
+            }
+          }
+
+          n743 = text {
+            fill: C.colors.muted,
+            contents: "1/1",
+            font-size: 16,
+            font-family: "Nunito",
+            font-style: "Bold"
+          }
+        }
+      }
+
+      n746 = asset {
+        width: 52px,
+        height: 52px,
+        contents: a_gem
+      }
+    }
+
+    n755 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center, item-gap: 18px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [18px, 22px],
+      children: [n748, n753, n754],
+
+      n748 = asset {
+        width: 56px,
+        height: 56px,
+        contents: a_target
+      }
+
+      n753 = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [n749, n752],
+
+        n749 = text {
+          fill: C.colors.white,
+          contents: "Get 3 perfect answers",
+          font-size: 22,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n752 = frame {
+          layout: {stack: {align-items: .center, item-gap: 10px}},
+          children: [n750, n751],
+
+          n750 = frame : ui.progressBar {
+            width: 380px,
+            height: 16px,
+
+            progressFill {
+              width: 33%,
+              height: 16px
+            }
+          }
+
+          n751 = text {
+            fill: C.colors.muted,
+            contents: "1/3",
+            font-size: 16,
+            font-family: "Nunito",
+            font-style: "Bold"
+          }
+        }
+      }
+
+      n754 = asset {
+        width: 52px,
+        height: 52px,
+        contents: a_gem
+      }
+    }
+  }
+
+  sidePanel = frame {
+    left: 1060px,
+    top: 0px,
+    width: 380px,
+    layout: {stack: {direction: .column, item-gap: 18px}},
+    padding: [28px, 20px],
+    children: [n765, n761],
+
+    n765 = frame {
+      left: 0px,
+      top: 0px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      children: [n762, n763, n764],
+
+      n762 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 54.1176%, 12.1569%, 13%)
+      }
+
+      n763 = frame : ui.statPill {
+        fill[0].color: rgb(35.2941%, 72.1569%, 100%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.blue,
+          contents: "240"
+        }
+
+        pillIcon {
+          contents: a_gem
+        }
+      }
+
+      n764 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.red,
+          contents: "5"
+        }
+
+        pillIcon {
+          contents: a_heart_full
+        }
+      }
+    }
+
+    n761 = frame {
+      width: 340px,
+      layout: {stack: {direction: .column, item-gap: 14px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 20px,
+      padding: 20px,
+      children: [n760, n759],
+
+      n760 = text {
+        fill: C.colors.white,
+        contents: "Raccoon says",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n759 = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [n757, n758],
+
+        n757 = asset {
+          width: 56px,
+          height: 56px,
+          contents: a_raccoon_face
+        }
+
+        n758 = text {
+          fill: C.colors.fur,
+          contents: "Quests reset at midnight.\nI do not.",
+          font-size: 18,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,439 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+use "fonts/JetBrainsMono.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/home.svg" as a_home
+import "assets/icons/book.svg" as a_book
+import "assets/icons/brackets.svg" as a_brackets
+import "assets/icons/chest-closed.svg" as a_chest_closed
+import "assets/icons/gear.svg" as a_gear
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/icons/heart-plus.svg" as a_heart_plus
+import "assets/icons/league-shield.svg" as a_league_shield
+import "assets/poses/pose-16-coffee.svg" as a_pose_16_coffee
+import "assets/icons/raccoon-face.svg" as a_raccoon_face
+import "assets/brand/syntrash-logo-on-dark.svg" as a_syntrash_logo_on_dark
+import "assets/icons/timer.svg" as a_timer
+
+practice = frame {
+  doc: "Practice hub with the user's weak spots.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [sidebar, n837, n838, n839, n855, n856, n865, n866, sidePanel],
+
+  sidebar = frame {
+    left: 0px,
+    top: 0px,
+    width: 280px,
+    height: 900px,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    padding: [28px, 24px],
+    children: [n829, n830, n831, n832, n833, n834, n835],
+
+    n829 = asset {
+      width: 220px,
+      height: 65px,
+      contents: a_syntrash_logo_on_dark
+    }
+
+    n830 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_home
+      }
+
+      navLabel {
+        contents: "LEARN"
+      }
+    }
+
+    n831 = frame : ui.navItem {
+      width: 232px,
+      border[0].color: C.colors.lime,
+      fill[0].color: rgb(65.098%, 95.6863%, 20.3922%, 13%),
+
+      navLabel {
+        fill[0].color: C.colors.lime,
+        contents: "PRACTICE"
+      }
+
+      navIcon {
+        contents: a_book
+      }
+    }
+
+    n832 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_league_shield
+      }
+
+      navLabel {
+        contents: "LEAGUES"
+      }
+    }
+
+    n833 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_chest_closed
+      }
+
+      navLabel {
+        contents: "QUESTS"
+      }
+    }
+
+    n834 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_raccoon_face
+      }
+
+      navLabel {
+        contents: "PROFILE"
+      }
+    }
+
+    n835 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_gear
+      }
+
+      navLabel {
+        contents: "MORE"
+      }
+    }
+  }
+
+  n837 = frame {
+    left: 280px,
+    top: 0px,
+    width: 2px,
+    height: 900px,
+    fill: C.colors.line
+  }
+
+  n838 = text {
+    left: 330px,
+    top: 48px,
+    fill: C.colors.white,
+    contents: "Practice",
+    font-size: 46,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n839 = text {
+    left: 330px,
+    top: 110px,
+    fill: C.colors.fur,
+    contents: "Fix old mistakes before they fix you.",
+    font-size: 20,
+    font-family: "Nunito",
+    font-style: "Bold"
+  }
+
+  n855 = frame {
+    left: 330px,
+    top: 190px,
+    layout: {stack: {item-gap: 18px}},
+    children: [n844, n849, n854],
+
+    n844 = frame {
+      width: 300px,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 20px,
+      padding: 22px,
+      children: [n840, n841, n842, n843],
+
+      n840 = asset {
+        width: 80px,
+        height: 80px,
+        contents: a_heart_plus
+      }
+
+      n841 = text {
+        fill: C.colors.white,
+        contents: "Mistakes",
+        font-size: 24,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n842 = text {
+        width: 100%,
+        fill: C.colors.muted,
+        contents: "Redo the questions you missed. Earns hearts.",
+        font-size: 17,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n843 = frame : ui.btnSecondary {
+        width: 150px,
+
+        btnSecondaryLabel {
+          contents: "START"
+        }
+      }
+    }
+
+    n849 = frame {
+      width: 300px,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 20px,
+      padding: 22px,
+      children: [n845, n846, n847, n848],
+
+      n845 = asset {
+        width: 80px,
+        height: 80px,
+        contents: a_timer
+      }
+
+      n846 = text {
+        fill: C.colors.white,
+        contents: "Speed round",
+        font-size: 24,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n847 = text {
+        width: 100%,
+        fill: C.colors.muted,
+        contents: "20 quick questions against the clock.",
+        font-size: 17,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n848 = frame : ui.btnSecondary {
+        width: 150px,
+
+        btnSecondaryLabel {
+          contents: "START"
+        }
+      }
+    }
+
+    n854 = frame {
+      width: 300px,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 20px,
+      padding: 22px,
+      children: [n850, n851, n852, n853],
+
+      n850 = asset {
+        width: 80px,
+        height: 80px,
+        contents: a_brackets
+      }
+
+      n851 = text {
+        fill: C.colors.white,
+        contents: "Code sprint",
+        font-size: 24,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n852 = text {
+        width: 100%,
+        fill: C.colors.muted,
+        contents: "Fill gaps in short snippets, fast.",
+        font-size: 17,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n853 = frame : ui.btnSecondary {
+        width: 150px,
+
+        btnSecondaryLabel {
+          contents: "START"
+        }
+      }
+    }
+  }
+
+  n856 = text {
+    left: 330px,
+    top: 520px,
+    fill: C.colors.white,
+    contents: "Weak spots",
+    font-size: 28,
+    font-family: "Fredoka",
+    font-style: "SemiBold"
+  }
+
+  n865 = frame {
+    left: 330px,
+    top: 574px,
+    layout: {stack: {item-gap: 12px}},
+    children: [n858, n860, n862, n864],
+
+    n858 = frame {
+      layout: {stack: {align-items: .center}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 999px,
+      padding: [10px, 18px],
+      children: n857,
+
+      n857 = text {
+        fill: C.colors.orange,
+        contents: "<ul> and <li>",
+        font-size: 18,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n860 = frame {
+      layout: {stack: {align-items: .center}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 999px,
+      padding: [10px, 18px],
+      children: n859,
+
+      n859 = text {
+        fill: C.colors.blue,
+        contents: "CSS selectors",
+        font-size: 18,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n862 = frame {
+      layout: {stack: {align-items: .center}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 999px,
+      padding: [10px, 18px],
+      children: n861,
+
+      n861 = text {
+        fill: C.colors.pink,
+        contents: "margin vs padding",
+        font-size: 18,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n864 = frame {
+      layout: {stack: {align-items: .center}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 999px,
+      padding: [10px, 18px],
+      children: n863,
+
+      n863 = text {
+        fill: C.colors.yellow,
+        contents: "<form>",
+        font-size: 18,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+  }
+
+  n866 = asset {
+    left: 780px,
+    top: 640px,
+    width: 190px,
+    height: 228px,
+    contents: a_pose_16_coffee
+  }
+
+  sidePanel = frame {
+    left: 1060px,
+    top: 0px,
+    width: 380px,
+    layout: {stack: {direction: .column, item-gap: 18px}},
+    padding: [28px, 20px],
+    children: n870,
+
+    n870 = frame {
+      left: 0px,
+      top: 0px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      children: [n867, n868, n869],
+
+      n867 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 54.1176%, 12.1569%, 13%)
+      }
+
+      n868 = frame : ui.statPill {
+        fill[0].color: rgb(35.2941%, 72.1569%, 100%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.blue,
+          contents: "240"
+        }
+
+        pillIcon {
+          contents: a_gem
+        }
+      }
+
+      n869 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.red,
+          contents: "5"
+        }
+
+        pillIcon {
+          contents: a_heart_full
+        }
+      }
+    }
+  }
+}

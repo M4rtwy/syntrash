@@ -3,12 +3,12 @@ use "fonts/Nunito.ttf"
 
 import "tokens/colors.elyx" as C
 import "components/ui.elyx" as ui
-import "assets/icons/xp-bolt.svg" as a_xp_bolt
 import "assets/icons/gems-pile.svg" as a_gems_pile
 import "assets/poses/pose-03-celebrate.svg" as a_pose_03_celebrate
 import "assets/icons/sparkle.svg" as a_sparkle
 import "assets/icons/target.svg" as a_target
 import "assets/icons/timer.svg" as a_timer
+import "assets/icons/xp-bolt.svg" as a_xp_bolt
 
 lessonComplete = frame {
   doc: "End of lesson summary.",

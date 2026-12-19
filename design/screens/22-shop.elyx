@@ -1,0 +1,611 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/home.svg" as a_home
+import "assets/icons/book.svg" as a_book
+import "assets/icons/chest-closed.svg" as a_chest_closed
+import "assets/icons/gear.svg" as a_gear
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/icons/league-shield.svg" as a_league_shield
+import "assets/icons/potion-heart.svg" as a_potion_heart
+import "assets/icons/potion-xp.svg" as a_potion_xp
+import "assets/icons/raccoon-face.svg" as a_raccoon_face
+import "assets/icons/streak-freeze.svg" as a_streak_freeze
+import "assets/brand/syntrash-logo-on-dark.svg" as a_syntrash_logo_on_dark
+
+shop = frame {
+  doc: "Shop. Gems buy streak freezes, heart refills and power-ups.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [sidebar, n660, n661, n662, n684, n685, n698, sidePanel],
+
+  sidebar = frame {
+    left: 0px,
+    top: 0px,
+    width: 280px,
+    height: 900px,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    padding: [28px, 24px],
+    children: [n652, n653, n654, n655, n656, n657, n658],
+
+    n652 = asset {
+      width: 220px,
+      height: 65px,
+      contents: a_syntrash_logo_on_dark
+    }
+
+    n653 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_home
+      }
+
+      navLabel {
+        contents: "LEARN"
+      }
+    }
+
+    n654 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_book
+      }
+
+      navLabel {
+        contents: "PRACTICE"
+      }
+    }
+
+    n655 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_league_shield
+      }
+
+      navLabel {
+        contents: "LEAGUES"
+      }
+    }
+
+    n656 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_chest_closed
+      }
+
+      navLabel {
+        contents: "QUESTS"
+      }
+    }
+
+    n657 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_raccoon_face
+      }
+
+      navLabel {
+        contents: "PROFILE"
+      }
+    }
+
+    n658 = frame : ui.navItem {
+      width: 232px,
+      border[0].color: C.colors.lime,
+      fill[0].color: rgb(65.098%, 95.6863%, 20.3922%, 13%),
+
+      navLabel {
+        fill[0].color: C.colors.lime,
+        contents: "MORE"
+      }
+
+      navIcon {
+        contents: a_gear
+      }
+    }
+  }
+
+  n660 = frame {
+    left: 280px,
+    top: 0px,
+    width: 2px,
+    height: 900px,
+    fill: C.colors.line
+  }
+
+  n661 = text {
+    left: 330px,
+    top: 48px,
+    fill: C.colors.white,
+    contents: "Shop",
+    font-size: 46,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n662 = text {
+    left: 330px,
+    top: 110px,
+    fill: C.colors.fur,
+    contents: "Spend gems on things that keep the streak alive.",
+    font-size: 20,
+    font-family: "Nunito",
+    font-style: "Bold"
+  }
+
+  n684 = frame {
+    left: 330px,
+    top: 190px,
+    layout: {stack: {item-gap: 16px}},
+    children: [n669, n676, n683],
+
+    n669 = frame {
+      width: 216px,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 10px}
+      },
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 20px,
+      padding: 18px,
+      children: [n663, n664, n665, n668],
+
+      n663 = asset {
+        width: 96px,
+        height: 96px,
+        contents: a_streak_freeze
+      }
+
+      n664 = text {
+        width: 100%,
+        fill: C.colors.white,
+        contents: "Streak freeze",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold",
+        align: .center
+      }
+
+      n665 = text {
+        width: 100%,
+        fill: C.colors.muted,
+        contents: "Covers one missed day",
+        font-size: 15,
+        font-family: "Nunito",
+        font-style: "Bold",
+        align: .center
+      }
+
+      n668 = frame {
+        width: 170px,
+        layout: {
+          stack: {justify-content: .center, align-items: .center, item-gap: 8px}
+        },
+        fill: C.colors.card-hi,
+        border: {color: C.colors.blue, width: 2px},
+        shadow: {
+          drop-shadow: {
+            color: C.colors.blue,
+            offset: point(0px, 4px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 14px,
+        padding: [12px, 18px],
+        children: [n666, n667],
+
+        n666 = asset {
+          width: 28px,
+          height: 28px,
+          contents: a_gem
+        }
+
+        n667 = text {
+          fill: C.colors.blue,
+          contents: "200",
+          font-size: 20,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n676 = frame {
+      width: 216px,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 10px}
+      },
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 20px,
+      padding: 18px,
+      children: [n670, n671, n672, n675],
+
+      n670 = asset {
+        width: 96px,
+        height: 96px,
+        contents: a_potion_heart
+      }
+
+      n671 = text {
+        width: 100%,
+        fill: C.colors.white,
+        contents: "Heart refill",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold",
+        align: .center
+      }
+
+      n672 = text {
+        width: 100%,
+        fill: C.colors.muted,
+        contents: "Back to 5 hearts",
+        font-size: 15,
+        font-family: "Nunito",
+        font-style: "Bold",
+        align: .center
+      }
+
+      n675 = frame {
+        width: 170px,
+        layout: {
+          stack: {justify-content: .center, align-items: .center, item-gap: 8px}
+        },
+        fill: C.colors.card-hi,
+        border: {color: C.colors.blue, width: 2px},
+        shadow: {
+          drop-shadow: {
+            color: C.colors.blue,
+            offset: point(0px, 4px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 14px,
+        padding: [12px, 18px],
+        children: [n673, n674],
+
+        n673 = asset {
+          width: 28px,
+          height: 28px,
+          contents: a_gem
+        }
+
+        n674 = text {
+          fill: C.colors.blue,
+          contents: "350",
+          font-size: 20,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n683 = frame {
+      width: 216px,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 10px}
+      },
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 20px,
+      padding: 18px,
+      children: [n677, n678, n679, n682],
+
+      n677 = asset {
+        width: 96px,
+        height: 96px,
+        contents: a_potion_xp
+      }
+
+      n678 = text {
+        width: 100%,
+        fill: C.colors.white,
+        contents: "Double XP",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold",
+        align: .center
+      }
+
+      n679 = text {
+        width: 100%,
+        fill: C.colors.muted,
+        contents: "15 minutes of 2x",
+        font-size: 15,
+        font-family: "Nunito",
+        font-style: "Bold",
+        align: .center
+      }
+
+      n682 = frame {
+        width: 170px,
+        layout: {
+          stack: {justify-content: .center, align-items: .center, item-gap: 8px}
+        },
+        fill: C.colors.card-hi,
+        border: {color: C.colors.blue, width: 2px},
+        shadow: {
+          drop-shadow: {
+            color: C.colors.blue,
+            offset: point(0px, 4px),
+            blur-radius: 0px
+          }
+        },
+        corner-radius: 14px,
+        padding: [12px, 18px],
+        children: [n680, n681],
+
+        n680 = asset {
+          width: 28px,
+          height: 28px,
+          contents: a_gem
+        }
+
+        n681 = text {
+          fill: C.colors.blue,
+          contents: "100",
+          font-size: 20,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+    }
+  }
+
+  n685 = text {
+    left: 330px,
+    top: 520px,
+    fill: C.colors.white,
+    contents: "Raccoon outfits",
+    font-size: 28,
+    font-family: "Fredoka",
+    font-style: "SemiBold"
+  }
+
+  n698 = frame {
+    left: 330px,
+    top: 574px,
+    layout: {stack: {item-gap: 16px}},
+    children: [n689, n693, n697],
+
+    n689 = frame {
+      width: 216px,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 10px}
+      },
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 20px,
+      padding: 18px,
+      children: [n686, n687, n688],
+
+      n686 = asset {
+        width: 90px,
+        height: 90px,
+        contents: a_raccoon_face
+      }
+
+      n687 = text {
+        fill: C.colors.white,
+        contents: "Hoodie",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n688 = text {
+        fill: C.colors.muted,
+        contents: "Owned",
+        font-size: 15,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+
+    n693 = frame {
+      width: 216px,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 10px}
+      },
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 20px,
+      padding: 18px,
+      children: [n690, n691, n692],
+
+      n690 = asset {
+        width: 90px,
+        height: 90px,
+        opacity: 0.5,
+        contents: a_raccoon_face
+      }
+
+      n691 = text {
+        fill: C.colors.muted,
+        contents: "Wizard hat",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n692 = text {
+        fill: C.colors.muted,
+        contents: "Coming soon",
+        font-size: 15,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+
+    n697 = frame {
+      width: 216px,
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 10px}
+      },
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 20px,
+      padding: 18px,
+      children: [n694, n695, n696],
+
+      n694 = asset {
+        width: 90px,
+        height: 90px,
+        opacity: 0.5,
+        contents: a_raccoon_face
+      }
+
+      n695 = text {
+        fill: C.colors.muted,
+        contents: "Chef",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n696 = text {
+        fill: C.colors.muted,
+        contents: "Coming soon",
+        font-size: 15,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+  }
+
+  sidePanel = frame {
+    left: 1060px,
+    top: 0px,
+    width: 380px,
+    layout: {stack: {direction: .column, item-gap: 18px}},
+    padding: [28px, 20px],
+    children: [n710, n706],
+
+    n710 = frame {
+      left: 0px,
+      top: 0px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      children: [n707, n708, n709],
+
+      n707 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 54.1176%, 12.1569%, 13%)
+      }
+
+      n708 = frame : ui.statPill {
+        fill[0].color: rgb(35.2941%, 72.1569%, 100%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.blue,
+          contents: "240"
+        }
+
+        pillIcon {
+          contents: a_gem
+        }
+      }
+
+      n709 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.red,
+          contents: "5"
+        }
+
+        pillIcon {
+          contents: a_heart_full
+        }
+      }
+    }
+
+    n706 = frame {
+      width: 340px,
+      layout: {stack: {direction: .column, item-gap: 14px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 20px,
+      padding: 20px,
+      children: [n705, n701, n704],
+
+      n705 = text {
+        fill: C.colors.white,
+        contents: "Inventory",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n701 = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [n699, n700],
+
+        n699 = asset {
+          width: 48px,
+          height: 48px,
+          contents: a_streak_freeze
+        }
+
+        n700 = text {
+          fill: C.colors.fur,
+          contents: "1 streak freeze",
+          font-size: 19,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+
+      n704 = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [n702, n703],
+
+        n702 = asset {
+          width: 48px,
+          height: 48px,
+          contents: a_potion_xp
+        }
+
+        n703 = text {
+          fill: C.colors.muted,
+          contents: "No power-ups active",
+          font-size: 19,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+  }
+}

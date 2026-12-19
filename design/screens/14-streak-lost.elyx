@@ -3,10 +3,10 @@ use "fonts/Nunito.ttf"
 
 import "tokens/colors.elyx" as C
 import "components/ui.elyx" as ui
-import "assets/icons/gem.svg" as a_gem
 import "assets/icons/day-done.svg" as a_day_done
 import "assets/icons/day-missed.svg" as a_day_missed
 import "assets/icons/fire-broken.svg" as a_fire_broken
+import "assets/icons/gem.svg" as a_gem
 import "assets/poses/pose-05-sad.svg" as a_pose_05_sad
 
 streakLost = frame {

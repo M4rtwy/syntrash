@@ -5,11 +5,11 @@ use "fonts/JetBrainsMono.ttf"
 import "tokens/colors.elyx" as C
 import "components/ui.elyx" as ui
 import "assets/icons/fire-burning.svg" as a_fire_burning
-import "assets/icons/heart-full.svg" as a_heart_full
 import "assets/icons/gem.svg" as a_gem
-import "assets/icons/xp-bolt.svg" as a_xp_bolt
+import "assets/icons/heart-full.svg" as a_heart_full
 import "assets/poses/pose-01-idle.svg" as a_pose_01_idle
 import "assets/brand/syntrash-logo-on-dark.svg" as a_syntrash_logo_on_dark
+import "assets/icons/xp-bolt.svg" as a_xp_bolt
 
 welcome = frame {
   doc: "First screen. Sets the tone: friendly, a bit sarcastic.",

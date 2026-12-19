@@ -4,9 +4,6 @@ use "fonts/Nunito.ttf"
 import "tokens/colors.elyx" as C
 import "components/ui.elyx" as ui
 import "assets/icons/fire-burning.svg" as a_fire_burning
-import "assets/icons/heart-full.svg" as a_heart_full
-import "assets/icons/gem.svg" as a_gem
-import "assets/icons/xp-bolt.svg" as a_xp_bolt
 import "assets/icons/home.svg" as a_home
 import "assets/icons/book.svg" as a_book
 import "assets/icons/calendar-check.svg" as a_calendar_check
@@ -15,6 +12,8 @@ import "assets/icons/crown.svg" as a_crown
 import "assets/icons/fire-big.svg" as a_fire_big
 import "assets/icons/friends.svg" as a_friends
 import "assets/icons/gear.svg" as a_gear
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/heart-full.svg" as a_heart_full
 import "assets/icons/league-shield.svg" as a_league_shield
 import "assets/icons/medal-bronze.svg" as a_medal_bronze
 import "assets/icons/medal-gold.svg" as a_medal_gold
@@ -22,6 +21,7 @@ import "assets/icons/medal-silver.svg" as a_medal_silver
 import "assets/icons/raccoon-face.svg" as a_raccoon_face
 import "assets/brand/syntrash-logo-on-dark.svg" as a_syntrash_logo_on_dark
 import "assets/icons/trophy.svg" as a_trophy
+import "assets/icons/xp-bolt.svg" as a_xp_bolt
 
 profile = frame {
   doc: "Profile with stats and achievements.",

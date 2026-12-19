@@ -4,8 +4,8 @@ use "fonts/JetBrainsMono.ttf"
 
 import "tokens/colors.elyx" as C
 import "components/ui.elyx" as ui
-import "assets/icons/heart-full.svg" as a_heart_full
 import "assets/icons/bug.svg" as a_bug
+import "assets/icons/heart-full.svg" as a_heart_full
 import "assets/icons/hint.svg" as a_hint
 import "assets/poses/pose-18-bug-hunt.svg" as a_pose_18_bug_hunt
 
