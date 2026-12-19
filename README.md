@@ -1,8 +1,10 @@
 # Syntrash
 
-Duolingo for programming. Short, gamified lessons that teach you to code, guided by a sarcastic, chaotic raccoon.
+**Learn to code. Trash the boredom.**
 
-**Status:** early concept. Branding (logo, colors, typography) is being designed.
+Syntrash is a free, Duolingo-style app that teaches you to code in short daily lessons, guided by a sarcastic raccoon. See [branding/description.md](branding/description.md) for the full description and tone of voice.
+
+**Status:** branding and app design are done (logo, mascot poses, icons, fonts, 36 screens in `design/`). Next: building the web app.
 
 ## Plan
 
@@ -16,3 +18,7 @@ Duolingo for programming. Short, gamified lessons that teach you to code, guided
 ## License
 
 TBD
+
+## How it is made
+
+The branding and design were made with the help of AI (Claude Code).
