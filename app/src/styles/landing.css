@@ -208,3 +208,6 @@
   .types, .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lfooter { flex-direction: column; text-align: center; }
 }
+
+.lfooter a { color: var(--lime); font-weight: 800; text-decoration: none; }
+.lfooter a:hover { text-decoration: underline; }

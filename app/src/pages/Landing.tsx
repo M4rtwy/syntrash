@@ -201,7 +201,13 @@ export default function Landing() {
 
       <footer className="lfooter">
         <img src={brand("syntrash-mark")} alt="" width={40} height={40} />
-        <p>{t("footer.text")}</p>
+        <p>
+          <a href="https://github.com/M4rtwy/syntrash" target="_blank" rel="noopener noreferrer">
+            {t("footer.github")}
+          </a>
+          {" · "}
+          {t("footer.text")}
+        </p>
       </footer>
     </div>
   );
