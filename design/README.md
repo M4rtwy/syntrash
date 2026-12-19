@@ -4,7 +4,7 @@ Open this folder as a project in the Elyx app. `elyx.json` marks the project roo
 
 - `tokens/`: colors and lengths
 - `components/ui.elyx`: buttons, stat pills, nav items, answer options, progress bar, cards, code block and chips
-- `screens/`: 21 screens (18 desktop, 3 mobile), one per file
+- `screens/`: 36 screens (32 desktop, 4 mobile), one per file
 - `assets/`: static copies of the logo, icons and mascot poses (animations are kept in `branding/`)
 - `fonts/`: Fredoka, Nunito, JetBrains Mono (OFL)
 

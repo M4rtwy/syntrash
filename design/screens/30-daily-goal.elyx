@@ -1,0 +1,251 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/poses/pose-06-angry.svg" as a_pose_06_angry
+
+dailyGoal = frame {
+  doc: "Onboarding step 3. Pick a daily goal.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n1029, n1030, n1031, n1048, n1049, n1051, n1052],
+
+  n1029 = frame : ui.progressBar {
+    left: 320px,
+    top: 40px,
+    width: 800px,
+
+    progressFill {
+      width: 80%
+    }
+  }
+
+  n1030 = text {
+    left: 0px,
+    top: 118px,
+    width: 1440px,
+    fill: C.colors.white,
+    contents: "What's your daily goal?",
+    font-size: 46,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n1031 = text {
+    left: 0px,
+    top: 184px,
+    width: 1440px,
+    fill: C.colors.fur,
+    contents: "You can change it any time. We won't tell the raccoon.",
+    font-size: 21,
+    font-family: "Nunito",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n1048 = frame {
+    left: 360px,
+    top: 260px,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [n1035, n1039, n1043, n1047],
+
+    n1035 = frame {
+      width: 720px,
+      layout: {stack: {align-items: .center}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [22px, 28px],
+      children: [n1033, n1034],
+
+      n1033 = frame {
+        width: 560px,
+        layout: {stack: {align-items: .center}},
+        children: n1032,
+
+        n1032 = text {
+          fill: C.colors.white,
+          contents: "5 min / day",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+      }
+
+      n1034 = text {
+        fill: C.colors.muted,
+        contents: "Casual",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n1039 = frame {
+      width: 720px,
+      layout: {stack: {align-items: .center}},
+      fill: rgb(18.8235%, 23.1373%, 17.6471%),
+      border: {color: C.colors.lime, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.lime-deep,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [22px, 28px],
+      children: [n1037, n1038],
+
+      n1037 = frame {
+        width: 560px,
+        layout: {stack: {align-items: .center}},
+        children: n1036,
+
+        n1036 = text {
+          fill: C.colors.white,
+          contents: "10 min / day",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+      }
+
+      n1038 = text {
+        fill: C.colors.lime,
+        contents: "Regular",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n1043 = frame {
+      width: 720px,
+      layout: {stack: {align-items: .center}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [22px, 28px],
+      children: [n1041, n1042],
+
+      n1041 = frame {
+        width: 560px,
+        layout: {stack: {align-items: .center}},
+        children: n1040,
+
+        n1040 = text {
+          fill: C.colors.white,
+          contents: "15 min / day",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+      }
+
+      n1042 = text {
+        fill: C.colors.muted,
+        contents: "Serious",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n1047 = frame {
+      width: 720px,
+      layout: {stack: {align-items: .center}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [22px, 28px],
+      children: [n1045, n1046],
+
+      n1045 = frame {
+        width: 560px,
+        layout: {stack: {align-items: .center}},
+        children: n1044,
+
+        n1044 = text {
+          fill: C.colors.white,
+          contents: "20 min / day",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+      }
+
+      n1046 = text {
+        fill: C.colors.muted,
+        contents: "Insane",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+  }
+
+  n1049 = asset {
+    left: 90px,
+    top: 430px,
+    width: 190px,
+    height: 228px,
+    contents: a_pose_06_angry
+  }
+
+  n1051 = frame {
+    left: 110px,
+    top: 380px,
+    layout: {stack: {direction: .column}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    corner-radius: 18px,
+    padding: [12px, 16px],
+    children: n1050,
+
+    n1050 = text {
+      fill: C.colors.white,
+      contents: "Insane? Bold.\nI respect it.",
+      font-size: 17,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n1052 = frame : ui.btnPrimary {
+    left: 540px,
+    top: 790px,
+    width: 360px,
+
+    btnPrimaryLabel {
+      contents: "CONTINUE"
+    }
+  }
+}

@@ -1,0 +1,190 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+use "fonts/JetBrainsMono.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/bug.svg" as a_bug
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/icons/hint.svg" as a_hint
+import "assets/poses/pose-15-reading.svg" as a_pose_15_reading
+
+guidebook = frame {
+  doc: "Short guide shown before the first lesson of a unit.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n1170, n1173, n1172, n1174, n1175, n1176, n1183, n1184, n1187],
+
+  n1170 = text {
+    left: 60px,
+    top: 14px,
+    fill: C.colors.muted,
+    contents: "×",
+    font-size: 48,
+    font-family: "Fredoka",
+    font-style: "Medium"
+  }
+
+  n1173 = frame : ui.progressBar {
+    left: 140px,
+    top: 39px,
+    width: 1000px,
+
+    progressFill {
+      width: 0%
+    }
+  }
+
+  n1172 = frame : ui.statPill {
+    left: 1228px,
+    top: 24px,
+    fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+    pillValue {
+      fill[0].color: C.colors.red,
+      contents: "5"
+    }
+
+    pillIcon {
+      contents: a_heart_full
+    }
+  }
+
+  n1174 = text {
+    left: 360px,
+    top: 120px,
+    fill: C.colors.lime,
+    contents: "Meet HTML",
+    font-size: 48,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n1175 = text {
+    left: 360px,
+    top: 196px,
+    fill: C.colors.fur,
+    contents: "HTML is the skeleton of every web page.\nTags wrap content and tell the browser what it is.",
+    font-size: 23,
+    font-family: "Nunito",
+    font-style: "Bold",
+    line-height: 1.5
+  }
+
+  n1176 = frame : ui.codeBlock {
+    left: 360px,
+    top: 310px,
+    width: 720px,
+
+    codeText {
+      subrange[0].range: [0, 4],
+      subrange[0].fill[0].color: C.colors.blue,
+      subrange[1].range: [4, 17],
+      subrange[1].fill[0].color: C.colors.white,
+      subrange[2].range: [17, 22],
+      subrange[2].fill[0].color: C.colors.blue,
+      subrange[3].range: [23, 26],
+      subrange[3].fill[0].color: C.colors.blue,
+      subrange[4].range: [26, 38],
+      subrange[4].fill[0].color: C.colors.lime,
+      subrange[5].range: [38, 42],
+      subrange[5].fill[0].color: C.colors.blue,
+      contents: "<h1>My first page</h1>\n<p>Hello, trash!</p>",
+      font-size: 24
+    }
+  }
+
+  n1183 = frame {
+    left: 360px,
+    top: 520px,
+    layout: {stack: {direction: .column, item-gap: 14px}},
+    children: [n1179, n1182],
+
+    n1179 = frame {
+      width: 720px,
+      layout: {stack: {align-items: .center, item-gap: 14px}},
+      fill: rgb(23.9216%, 21.1765%, 18.4314%),
+      corner-radius: 16px,
+      padding: [14px, 18px],
+      children: [n1177, n1178],
+
+      n1177 = asset {
+        width: 40px,
+        height: 40px,
+        contents: a_hint
+      }
+
+      n1178 = text {
+        width: 600px,
+        fill: C.colors.white,
+        contents: "Most tags come in pairs: an opening and a closing tag.",
+        font-size: 19,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+
+    n1182 = frame {
+      width: 720px,
+      layout: {stack: {align-items: .center, item-gap: 14px}},
+      fill: rgb(23.9216%, 14.1176%, 20%),
+      corner-radius: 16px,
+      padding: [14px, 18px],
+      children: [n1180, n1181],
+
+      n1180 = asset {
+        width: 40px,
+        height: 40px,
+        contents: a_bug
+      }
+
+      n1181 = text {
+        width: 600px,
+        fill: C.colors.white,
+        contents: "Forget the closing tag and the page gets weird fast.",
+        font-size: 19,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+  }
+
+  n1184 = asset {
+    left: 1100px,
+    top: 300px,
+    width: 220px,
+    height: 264px,
+    contents: a_pose_15_reading
+  }
+
+  n1187 = frame {
+    left: 0px,
+    top: 760px,
+    width: 1440px,
+    height: 140px,
+    fill: C.colors.card,
+    children: [n1185, n1186],
+
+    n1185 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n1186 = frame : ui.btnPrimary {
+      left: 520px,
+      top: 44px,
+      width: 400px,
+
+      btnPrimaryLabel {
+        contents: "START LESSON"
+      }
+    }
+  }
+}

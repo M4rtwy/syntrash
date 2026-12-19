@@ -1,0 +1,243 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/poses/pose-14-coding.svg" as a_pose_14_coding
+import "assets/brand/syntrash-logo-on-dark.svg" as a_syntrash_logo_on_dark
+
+signUp = frame {
+  doc: "Create a free profile to save progress.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [
+    n1024,
+    n1004,
+    n1005,
+    n1006,
+    n1020,
+    n1021,
+    n1022,
+    n1023,
+    n1025,
+    n1027
+  ],
+
+  n1024 = frame {
+    left: 790px,
+    top: 110px,
+    width: 560px,
+    height: 560px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, rgb(65.098%, 95.6863%, 20.3922%, 20%)),
+          stop(100%, rgb(65.098%, 95.6863%, 20.3922%, 0%))
+        ]
+      }
+    },
+    corner-radius: 280px
+  }
+
+  n1004 = asset {
+    left: 80px,
+    top: 56px,
+    width: 300px,
+    height: 88px,
+    contents: a_syntrash_logo_on_dark
+  }
+
+  n1005 = text {
+    left: 80px,
+    top: 220px,
+    width: 640px,
+    fill: C.colors.white,
+    contents: "Save your progress",
+    font-size: 56,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n1006 = text {
+    left: 80px,
+    top: 296px,
+    fill: C.colors.fur,
+    contents: "Create a free profile so your streak\nsurvives a new laptop.",
+    font-size: 22,
+    font-family: "Nunito",
+    font-style: "Bold",
+    line-height: 1.5
+  }
+
+  n1020 = frame {
+    left: 80px,
+    top: 400px,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [n1010, n1014, n1018, n1019],
+
+    n1010 = frame {
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [n1009, n1008],
+
+      n1009 = text {
+        fill: C.colors.fur,
+        contents: "USERNAME",
+        font-size: 15,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+
+      n1008 = frame {
+        width: 480px,
+        layout: {stack: {align-items: .center}},
+        fill: C.colors.card,
+        border: {color: C.colors.blue, width: 2px},
+        corner-radius: 14px,
+        padding: [16px, 18px],
+        children: n1007,
+
+        n1007 = text {
+          fill: C.colors.white,
+          contents: "trashpanda_42",
+          font-size: 19,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n1014 = frame {
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [n1013, n1012],
+
+      n1013 = text {
+        fill: C.colors.fur,
+        contents: "EMAIL",
+        font-size: 15,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+
+      n1012 = frame {
+        width: 480px,
+        layout: {stack: {align-items: .center}},
+        fill: C.colors.card,
+        border: {color: C.colors.line, width: 2px},
+        corner-radius: 14px,
+        padding: [16px, 18px],
+        children: n1011,
+
+        n1011 = text {
+          fill: C.colors.muted,
+          contents: "you@example.com",
+          font-size: 19,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n1018 = frame {
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [n1017, n1016],
+
+      n1017 = text {
+        fill: C.colors.fur,
+        contents: "PASSWORD",
+        font-size: 15,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+
+      n1016 = frame {
+        width: 480px,
+        layout: {stack: {align-items: .center}},
+        fill: C.colors.card,
+        border: {color: C.colors.line, width: 2px},
+        corner-radius: 14px,
+        padding: [16px, 18px],
+        children: n1015,
+
+        n1015 = text {
+          fill: C.colors.muted,
+          contents: "••••••••••",
+          font-size: 19,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n1019 = frame : ui.btnPrimary {
+      width: 480px,
+
+      btnPrimaryLabel {
+        contents: "CREATE ACCOUNT"
+      }
+    }
+  }
+
+  n1021 = text {
+    left: 80px,
+    top: 790px,
+    fill: C.colors.muted,
+    contents: "or continue with",
+    font-size: 16,
+    font-family: "Nunito",
+    font-style: "Bold"
+  }
+
+  n1022 = frame : ui.btnSecondary {
+    left: 80px,
+    top: 820px,
+    width: 230px,
+
+    btnSecondaryLabel {
+      contents: "GITHUB"
+    }
+  }
+
+  n1023 = frame : ui.btnSecondary {
+    left: 330px,
+    top: 820px,
+    width: 230px,
+
+    btnSecondaryLabel {
+      contents: "GOOGLE"
+    }
+  }
+
+  n1025 = asset {
+    left: 820px,
+    top: 180px,
+    width: 500px,
+    height: 600px,
+    contents: a_pose_14_coding
+  }
+
+  n1027 = frame {
+    left: 1010px,
+    top: 110px,
+    layout: {stack: {direction: .column}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    corner-radius: 20px,
+    padding: [14px, 18px],
+    children: n1026,
+
+    n1026 = text {
+      fill: C.colors.white,
+      contents: "No spam. I eat spam.",
+      font-size: 19,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+}

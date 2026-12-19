@@ -1,0 +1,409 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "assets/icons/fire-burning.svg" as a_fire_burning
+import "assets/icons/home.svg" as a_home
+import "assets/icons/book.svg" as a_book
+import "assets/icons/chest-closed.svg" as a_chest_closed
+import "assets/icons/crown.svg" as a_crown
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/league-shield.svg" as a_league_shield
+import "assets/icons/medal-bronze.svg" as a_medal_bronze
+import "assets/icons/medal-gold.svg" as a_medal_gold
+import "assets/icons/medal-silver.svg" as a_medal_silver
+import "assets/icons/raccoon-face.svg" as a_raccoon_face
+import "assets/icons/trophy.svg" as a_trophy
+import "assets/icons/xp-bolt.svg" as a_xp_bolt
+
+profileMobile = frame {
+  doc: "Mobile profile.",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  height: 844px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n1317, n1318, n1319, n1340, n1348, tabBar],
+
+  n1317 = frame {
+    left: 125px,
+    top: 30px,
+    width: 140px,
+    height: 140px,
+    fill: C.colors.lime,
+    corner-radius: 70px,
+    overflow: .clip,
+    children: n1316,
+
+    n1316 = asset {
+      left: 12px,
+      top: 16px,
+      width: 116px,
+      height: 116px,
+      contents: a_raccoon_face
+    }
+  }
+
+  n1318 = text {
+    left: 0px,
+    top: 186px,
+    width: 390px,
+    fill: C.colors.white,
+    contents: "trashpanda_42",
+    font-size: 30,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n1319 = text {
+    left: 0px,
+    top: 230px,
+    width: 390px,
+    fill: C.colors.fur,
+    contents: "Joined December 2026",
+    font-size: 16,
+    font-family: "Nunito",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n1340 = frame {
+    left: 16px,
+    top: 280px,
+    width: 358px,
+    layout: {
+      grid: {columns: [1fr, 1fr], rows: .auto, column-gap: 12px, row-gap: 12px}
+    },
+    children: [n1324, n1329, n1334, n1339],
+
+    n1324 = frame {
+      width: 170px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 16px,
+      padding: 14px,
+      children: [n1320, n1323],
+
+      n1320 = asset {
+        width: 40px,
+        height: 40px,
+        contents: a_fire_burning
+      }
+
+      n1323 = frame {
+        layout: {stack: {direction: .column}},
+        children: [n1321, n1322],
+
+        n1321 = text {
+          fill: C.colors.white,
+          contents: "7",
+          font-size: 22,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+
+        n1322 = text {
+          fill: C.colors.muted,
+          contents: "Day streak",
+          font-size: 14,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n1329 = frame {
+      width: 170px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 16px,
+      padding: 14px,
+      children: [n1325, n1328],
+
+      n1325 = asset {
+        width: 40px,
+        height: 40px,
+        contents: a_xp_bolt
+      }
+
+      n1328 = frame {
+        layout: {stack: {direction: .column}},
+        children: [n1326, n1327],
+
+        n1326 = text {
+          fill: C.colors.white,
+          contents: "1,240",
+          font-size: 22,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+
+        n1327 = text {
+          fill: C.colors.muted,
+          contents: "Total XP",
+          font-size: 14,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n1334 = frame {
+      width: 170px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 16px,
+      padding: 14px,
+      children: [n1330, n1333],
+
+      n1330 = asset {
+        width: 40px,
+        height: 40px,
+        contents: a_medal_gold
+      }
+
+      n1333 = frame {
+        layout: {stack: {direction: .column}},
+        children: [n1331, n1332],
+
+        n1331 = text {
+          fill: C.colors.white,
+          contents: "Gold",
+          font-size: 22,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+
+        n1332 = text {
+          fill: C.colors.muted,
+          contents: "League",
+          font-size: 14,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n1339 = frame {
+      width: 170px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 16px,
+      padding: 14px,
+      children: [n1335, n1338],
+
+      n1335 = asset {
+        width: 40px,
+        height: 40px,
+        contents: a_gem
+      }
+
+      n1338 = frame {
+        layout: {stack: {direction: .column}},
+        children: [n1336, n1337],
+
+        n1336 = text {
+          fill: C.colors.white,
+          contents: "240",
+          font-size: 22,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+
+        n1337 = text {
+          fill: C.colors.muted,
+          contents: "Gems",
+          font-size: 14,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+  }
+
+  n1348 = frame {
+    left: 16px,
+    top: 500px,
+    layout: {stack: {direction: .column, item-gap: 10px}},
+    children: [n1341, n1347],
+
+    n1341 = text {
+      fill: C.colors.white,
+      contents: "Achievements",
+      font-size: 22,
+      font-family: "Fredoka",
+      font-style: "SemiBold"
+    }
+
+    n1347 = frame {
+      layout: {stack: {item-gap: 12px}},
+      children: [n1342, n1343, n1344, n1345, n1346],
+
+      n1342 = asset {
+        width: 56px,
+        height: 56px,
+        contents: a_medal_bronze
+      }
+
+      n1343 = asset {
+        width: 56px,
+        height: 56px,
+        contents: a_medal_silver
+      }
+
+      n1344 = asset {
+        width: 56px,
+        height: 56px,
+        contents: a_medal_gold
+      }
+
+      n1345 = asset {
+        width: 56px,
+        height: 56px,
+        contents: a_trophy
+      }
+
+      n1346 = asset {
+        width: 56px,
+        height: 56px,
+        contents: a_crown
+      }
+    }
+  }
+
+  tabBar = frame {
+    left: 0px,
+    top: 764px,
+    width: 390px,
+    height: 80px,
+    layout: {
+      stack: {justify-content: .center, align-items: .center, item-gap: 4px}
+    },
+    fill: C.colors.card,
+    children: [n1364, n1351, n1354, n1357, n1360, n1363],
+
+    n1364 = frame {
+      left: 0px,
+      top: -10px,
+      width: 390px,
+      height: 2px,
+      ignore-stack: .true,
+      fill: C.colors.line
+    }
+
+    n1351 = frame {
+      width: 70px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 2px}},
+      children: [n1349, n1350],
+
+      n1349 = asset {
+        width: 38px,
+        height: 38px,
+        opacity: 0.55,
+        contents: a_home
+      }
+
+      n1350 = text {
+        fill: C.colors.muted,
+        contents: "LEARN",
+        font-size: 11,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+    }
+
+    n1354 = frame {
+      width: 70px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 2px}},
+      children: [n1352, n1353],
+
+      n1352 = asset {
+        width: 38px,
+        height: 38px,
+        opacity: 0.55,
+        contents: a_book
+      }
+
+      n1353 = text {
+        fill: C.colors.muted,
+        contents: "PRACTICE",
+        font-size: 11,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+    }
+
+    n1357 = frame {
+      width: 70px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 2px}},
+      children: [n1355, n1356],
+
+      n1355 = asset {
+        width: 38px,
+        height: 38px,
+        opacity: 0.55,
+        contents: a_league_shield
+      }
+
+      n1356 = text {
+        fill: C.colors.muted,
+        contents: "LEAGUES",
+        font-size: 11,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+    }
+
+    n1360 = frame {
+      width: 70px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 2px}},
+      children: [n1358, n1359],
+
+      n1358 = asset {
+        width: 38px,
+        height: 38px,
+        opacity: 0.55,
+        contents: a_chest_closed
+      }
+
+      n1359 = text {
+        fill: C.colors.muted,
+        contents: "QUESTS",
+        font-size: 11,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+    }
+
+    n1363 = frame {
+      width: 70px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 2px}},
+      children: [n1361, n1362],
+
+      n1361 = asset {
+        width: 38px,
+        height: 38px,
+        contents: a_raccoon_face
+      }
+
+      n1362 = text {
+        fill: C.colors.lime,
+        contents: "ME",
+        font-size: 11,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+    }
+  }
+}
