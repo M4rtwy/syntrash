@@ -1,0 +1,94 @@
+.pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 10px;
+  border-radius: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+}
+.pill--fire { color: var(--orange); background: rgb(255 138 31 / 0.14); }
+.pill--gem { color: var(--blue); background: rgb(90 184 255 / 0.14); }
+.pill--heart { color: var(--red); background: rgb(255 77 94 / 0.14); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  border: 0;
+  border-radius: 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--lime-deep);
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--lime-deep); }
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+}
+.card__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+}
+.card__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.card__row p {
+  margin: 0;
+  color: var(--fur);
+  font-size: 18px;
+}
+
+.bar {
+  height: 18px;
+  border-radius: 9px;
+  background: var(--card-hi);
+  overflow: hidden;
+}
+.bar--small { height: 14px; }
+.bar__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lime);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 110px;
+  transform: translateX(-50%);
+  max-width: min(92vw, 520px);
+  padding: 14px 22px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: var(--card-hi);
+  font-weight: 700;
+  text-align: center;
+  animation: toast-in 0.25s ease-out;
+  z-index: 20;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
