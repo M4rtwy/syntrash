@@ -12,6 +12,8 @@
 .hips{transform-origin:150px 300px;animation:hips 1.2s ease-in-out infinite}
 .footL{animation:footL 1.2s ease-in-out infinite}
 .footR{animation:footR 1.2s ease-in-out infinite}
+.codeln{transform-box:fill-box;transform-origin:left center;animation:grow 2.4s ease-out infinite}
+.cur{animation:cur 1s steps(2) infinite}
 .typeL{animation:typeL .3s ease-in-out infinite}
 .typeR{animation:typeR .3s ease-in-out infinite}
 .peek{animation:peek 2.6s ease-in-out infinite}
@@ -44,6 +46,8 @@
 @keyframes hips{0%,100%{transform:translate(-8px,3px) rotate(-6deg)}25%,75%{transform:translate(0,-6px) rotate(0)}50%{transform:translate(8px,3px) rotate(6deg)}}
 @keyframes footL{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes footR{0%,100%{transform:translateY(-9px)}50%{transform:translateY(0)}}
+@keyframes grow{0%{transform:scaleX(.15)}60%,100%{transform:scaleX(1)}}
+@keyframes cur{0%{opacity:1}50%{opacity:0}}
 @keyframes typeL{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @keyframes typeR{0%,100%{transform:translateY(5px)}50%{transform:translateY(0)}}
 @keyframes peek{0%,100%{transform:translateY(34px)}35%,70%{transform:translateY(0)}}
@@ -66,7 +70,7 @@
 @keyframes lid{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
 </style>
 <g transform="translate(0 20)">
-<g class="char idle"><g class="tail"><clipPath id="tailclip"><path d="M198 272 C262 286 292 232 268 182 C260 166 242 170 248 188 C262 224 244 252 198 250Z"/></clipPath><path d="M198 272 C262 286 292 232 268 182 C260 166 242 170 248 188 C262 224 244 252 198 250Z" fill="#D5D9E2"/><g clip-path="url(#tailclip)" stroke="#12121C" stroke-width="13" fill="none"><path d="M219 232 L231 288"/><path d="M233 214 L283 240"/><path d="M233 206 L286 178" /><circle cx="252" cy="176" r="14" fill="#12121C" stroke="none"/></g></g><g class="body"><path d="M100 168 C84 230 96 300 150 302 C204 300 216 230 200 168 C180 158 120 158 100 168Z" fill="#D5D9E2"/><ellipse cx="150" cy="242" rx="35" ry="52" fill="#F6F7FA"/></g><ellipse cx="120" cy="305" rx="25" ry="12" fill="#12121C"/><ellipse cx="180" cy="305" rx="25" ry="12" fill="#12121C"/><g class="head read" transform="rotate(0 150 165)"><g transform="translate(150 120) scale(.62) translate(-128 -150)"><path d="M44 120 L48 46 Q50 34 62 40 L116 80 Q80 84 44 120Z" fill="#D5D9E2"/><path d="M58 100 L60 62 L94 82 Q74 86 58 100Z" fill="#12121C"/>
+<g transform="translate(0 0)"><g class="char idle"><g class="tail"><clipPath id="tailclip"><path d="M198 272 C262 286 292 232 268 182 C260 166 242 170 248 188 C262 224 244 252 198 250Z"/></clipPath><path d="M198 272 C262 286 292 232 268 182 C260 166 242 170 248 188 C262 224 244 252 198 250Z" fill="#D5D9E2"/><g clip-path="url(#tailclip)" stroke="#12121C" stroke-width="13" fill="none"><path d="M219 232 L231 288"/><path d="M233 214 L283 240"/><path d="M233 206 L286 178" /><circle cx="252" cy="176" r="14" fill="#12121C" stroke="none"/></g></g><g class="body"><path d="M100 168 C84 230 96 300 150 302 C204 300 216 230 200 168 C180 158 120 158 100 168Z" fill="#D5D9E2"/><ellipse cx="150" cy="242" rx="35" ry="52" fill="#F6F7FA"/></g><ellipse cx="120" cy="305" rx="25" ry="12" fill="#12121C"/><ellipse cx="180" cy="305" rx="25" ry="12" fill="#12121C"/><g class="head read" transform="rotate(0 150 165)"><g transform="translate(150 120) scale(.62) translate(-128 -150)"><path d="M44 120 L48 46 Q50 34 62 40 L116 80 Q80 84 44 120Z" fill="#D5D9E2"/><path d="M58 100 L60 62 L94 82 Q74 86 58 100Z" fill="#12121C"/>
 <g transform="translate(256 0) scale(-1 1)"><path d="M44 120 L48 56 L55 50 L50 43 Q52 36 62 40 L116 80 Q80 84 44 120Z" fill="#D5D9E2"/><path d="M58 100 L60 62 L94 82 Q74 86 58 100Z" fill="#12121C"/></g>
 <path d="M128 84 C175 84 212 108 218 146 L238 160 L214 172 L224 194 L196 190 C182 208 156 222 128 222 C100 222 74 208 60 190 L32 194 L42 172 L18 160 L38 146 C44 108 81 84 128 84Z" fill="#D5D9E2"/>
 <path d="M128 86 L119 112 L128 128 L137 112Z" fill="#A3ABBD"/>
@@ -77,6 +81,6 @@
 <g class="blink"><ellipse cx="96" cy="148" rx="16" ry="18" fill="#F6F7FA"/><circle cx="96" cy="157" r="7.5" fill="#12121C"/><circle cx="98" cy="155" r="2" fill="#F6F7FA"/><ellipse cx="160" cy="148" rx="16" ry="18" fill="#F6F7FA"/><circle cx="160" cy="157" r="7.5" fill="#12121C"/><circle cx="162" cy="155" r="2" fill="#F6F7FA"/></g>
 <path d="M78 128 L112 130" stroke="#D5D9E2" stroke-width="6" stroke-linecap="round"/>
 <path d="M144 124 L180 112" stroke="#D5D9E2" stroke-width="6" stroke-linecap="round"/></g></g><g transform="rotate(44.4 104 200)"><line x1="104" y1="200" x2="104" y2="240" stroke="#D5D9E2" stroke-width="21" stroke-linecap="round"/><g transform="rotate(-77.7 104 240)"><line x1="104" y1="240" x2="104" y2="280" stroke="#D5D9E2" stroke-width="19" stroke-linecap="round"/><circle cx="104" cy="283" r="12" fill="#12121C"/><path d="M99 289 v5 M104 290 v6 M109 289 v5" stroke="#12121C" stroke-width="4" stroke-linecap="round"/></g></g><g transform="rotate(-44.4 196 200)"><line x1="196" y1="200" x2="196" y2="240" stroke="#D5D9E2" stroke-width="21" stroke-linecap="round"/><g transform="rotate(77.7 196 240)"><line x1="196" y1="240" x2="196" y2="280" stroke="#D5D9E2" stroke-width="19" stroke-linecap="round"/><circle cx="196" cy="283" r="12" fill="#12121C"/><path d="M191 289 v5 M196 290 v6 M201 289 v5" stroke="#12121C" stroke-width="4" stroke-linecap="round"/></g></g></g><g class="char idle"><g><path d="M150 246 L88 236 L84 292 L150 300Z" fill="#F6F7FA"/><path d="M150 246 L212 236 L216 292 L150 300Z" fill="#E8EAF0"/><path d="M150 246 V300" stroke="#A3ABBD" stroke-width="3"/><path d="M98 250 L140 257 M98 262 L140 269 M98 274 L140 281 M160 257 L202 250 M160 269 L202 262" stroke="#A3ABBD" stroke-width="3" stroke-linecap="round"/><path d="M84 292 L150 300 L216 292" fill="none" stroke="#A6F434" stroke-width="5" stroke-linejoin="round"/></g></g>
-
+</g>
 </g>
 </svg>
