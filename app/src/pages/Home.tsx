@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { LessonPath } from "../components/LessonPath";
 import { SidePanel } from "../components/SidePanel";
 import { Sidebar, TabBar, type NavKey } from "../components/Sidebar";
 import { StatPills } from "../components/StatPills";
+import { useAuth } from "../state/auth";
 import { useProgress } from "../state/useProgress";
 
 export default function Home() {
   const { progress } = useProgress();
+  const { user, logOut } = useAuth();
+  const navigate = useNavigate();
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -21,7 +25,15 @@ export default function Home() {
 
   return (
     <div className="shell">
-      <Sidebar active="learn" onNavigate={onNavigate} />
+      <Sidebar
+        active="learn"
+        onNavigate={onNavigate}
+        userName={user?.name}
+        onLogOut={() => {
+          logOut();
+          navigate("/");
+        }}
+      />
 
       <main className="main">
         <div className="main__stats">

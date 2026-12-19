@@ -12,8 +12,9 @@ const items: { key: NavKey; label: string; icon: string }[] = [
 ];
 
 type Props = { active: NavKey; onNavigate: (key: NavKey) => void };
+type SidebarProps = Props & { userName?: string; onLogOut?: () => void };
 
-export function Sidebar({ active, onNavigate }: Props) {
+export function Sidebar({ active, onNavigate, userName, onLogOut }: SidebarProps) {
   return (
     <aside className="sidebar">
       <img className="sidebar__logo" src={brand("syntrash-logo-on-dark")} alt="Syntrash" />
@@ -30,6 +31,14 @@ export function Sidebar({ active, onNavigate }: Props) {
           </button>
         ))}
       </nav>
+      {userName && (
+        <div className="sidebar__user">
+          <span className="sidebar__name">{userName}</span>
+          <button className="sidebar__logout" onClick={onLogOut}>
+            Log out
+          </button>
+        </div>
+      )}
     </aside>
   );
 }

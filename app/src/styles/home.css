@@ -247,3 +247,30 @@
   .node__start { font-size: 15px; padding: 6px 12px; }
   .pill { font-size: 18px; }
 }
+
+/* ---------- logged-in user in the sidebar ---------- */
+.sidebar__user {
+  margin-top: auto;
+  padding: 14px 8px 0;
+  border-top: 2px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sidebar__name { font-family: var(--font-display); font-weight: 600; font-size: 18px; word-break: break-all; }
+.sidebar__logout {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--fur);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sidebar__logout:hover { border-color: var(--muted); }
+@media (max-width: 980px) { .sidebar__user { display: none; } }
