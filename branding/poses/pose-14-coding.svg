@@ -9,7 +9,11 @@
 .sway{animation:sway 2.2s ease-in-out infinite}
 .shake{animation:shake .12s linear infinite}
 .droop{animation:droop 3s ease-in-out infinite}
-.dance{animation:dance .6s ease-in-out infinite}
+.hips{transform-origin:150px 300px;animation:hips 1.2s ease-in-out infinite}
+.footL{animation:footL 1.2s ease-in-out infinite}
+.footR{animation:footR 1.2s ease-in-out infinite}
+.typeL{animation:typeL .3s ease-in-out infinite}
+.typeR{animation:typeR .3s ease-in-out infinite}
 .peek{animation:peek 2.6s ease-in-out infinite}
 .head{transform-origin:150px 165px}
 .nod{animation:nod 3.4s ease-in-out infinite}
@@ -37,7 +41,11 @@
 @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @keyframes shake{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
 @keyframes droop{0%,100%{transform:translateY(2px) scale(1.02,.97)}50%{transform:translateY(6px) scale(1.03,.95)}}
-@keyframes dance{0%,100%{transform:translate(-7px,0) rotate(-6deg)}50%{transform:translate(7px,-10px) rotate(6deg)}}
+@keyframes hips{0%,100%{transform:translate(-8px,3px) rotate(-6deg)}25%,75%{transform:translate(0,-6px) rotate(0)}50%{transform:translate(8px,3px) rotate(6deg)}}
+@keyframes footL{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes footR{0%,100%{transform:translateY(-9px)}50%{transform:translateY(0)}}
+@keyframes typeL{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes typeR{0%,100%{transform:translateY(5px)}50%{transform:translateY(0)}}
 @keyframes peek{0%,100%{transform:translateY(34px)}35%,70%{transform:translateY(0)}}
 @keyframes nod{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
 @keyframes think{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(4deg) translateY(-2px)}}
@@ -68,7 +76,7 @@
 <path d="M112 198 H144" fill="none" stroke="#12121C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="blink"><ellipse cx="96" cy="148" rx="16" ry="18" fill="#F6F7FA"/><circle cx="96" cy="157" r="7.5" fill="#12121C"/><circle cx="98" cy="155" r="2" fill="#F6F7FA"/><ellipse cx="160" cy="148" rx="16" ry="18" fill="#F6F7FA"/><circle cx="160" cy="157" r="7.5" fill="#12121C"/><circle cx="162" cy="155" r="2" fill="#F6F7FA"/></g>
 <path d="M78 128 L112 130" stroke="#D5D9E2" stroke-width="6" stroke-linecap="round"/>
-<path d="M144 130 L178 128" stroke="#D5D9E2" stroke-width="6" stroke-linecap="round"/></g></g><g class="swing" style="--s:1;--a:23.4;--d:5;--t:0.22s;transform-origin:104px 200px"><line x1="104" y1="200" x2="104" y2="240" stroke="#D5D9E2" stroke-width="21" stroke-linecap="round"/><g transform="rotate(-81.2 104 240)"><line x1="104" y1="240" x2="104" y2="280" stroke="#D5D9E2" stroke-width="19" stroke-linecap="round"/><circle cx="104" cy="283" r="12" fill="#12121C"/><path d="M99 289 v5 M104 290 v6 M109 289 v5" stroke="#12121C" stroke-width="4" stroke-linecap="round"/></g></g><g class="swing" style="--s:-1;--a:23.4;--d:5;--t:0.3s;transform-origin:196px 200px"><line x1="196" y1="200" x2="196" y2="240" stroke="#D5D9E2" stroke-width="21" stroke-linecap="round"/><g transform="rotate(81.2 196 240)"><line x1="196" y1="240" x2="196" y2="280" stroke="#D5D9E2" stroke-width="19" stroke-linecap="round"/><circle cx="196" cy="283" r="12" fill="#12121C"/><path d="M191 289 v5 M196 290 v6 M201 289 v5" stroke="#12121C" stroke-width="4" stroke-linecap="round"/></g></g></g><g class="char idle"><g><path d="M92 238 L208 238 L216 292 L84 292Z" fill="#2A2A3C"/><circle cx="150" cy="264" r="9" fill="#A6F434"/><path d="M80 292 H220 L226 302 H74Z" fill="#3A3A50"/></g></g>
+<path d="M144 130 L178 128" stroke="#D5D9E2" stroke-width="6" stroke-linecap="round"/></g></g><g class="swing" style="--s:1;--a:23.4;--d:5;--t:0.22s;transform-origin:104px 200px"><line x1="104" y1="200" x2="104" y2="240" stroke="#D5D9E2" stroke-width="21" stroke-linecap="round"/><g transform="rotate(-81.2 104 240)"><line x1="104" y1="240" x2="104" y2="280" stroke="#D5D9E2" stroke-width="19" stroke-linecap="round"/><circle cx="104" cy="283" r="12" fill="#12121C"/><path d="M99 289 v5 M104 290 v6 M109 289 v5" stroke="#12121C" stroke-width="4" stroke-linecap="round"/></g></g><g class="swing" style="--s:-1;--a:23.4;--d:5;--t:0.3s;transform-origin:196px 200px"><line x1="196" y1="200" x2="196" y2="240" stroke="#D5D9E2" stroke-width="21" stroke-linecap="round"/><g transform="rotate(81.2 196 240)"><line x1="196" y1="240" x2="196" y2="280" stroke="#D5D9E2" stroke-width="19" stroke-linecap="round"/><circle cx="196" cy="283" r="12" fill="#12121C"/><path d="M191 289 v5 M196 290 v6 M201 289 v5" stroke="#12121C" stroke-width="4" stroke-linecap="round"/></g></g></g><g class="char idle"><g><path d="M92 238 L208 238 L216 292 L84 292Z" fill="#2A2A3C"/><circle cx="150" cy="264" r="9" fill="#A6F434"/><path d="M80 292 H220 L226 302 H74Z" fill="#3A3A50"/></g><circle class="typeL" cx="124" cy="240" r="12" fill="#12121C"/><circle class="typeR" cx="176" cy="240" r="12" fill="#12121C"/></g>
 
 </g>
 </svg>
