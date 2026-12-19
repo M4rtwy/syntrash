@@ -1,0 +1,274 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/day-done.svg" as a_day_done
+import "assets/icons/day-frozen.svg" as a_day_frozen
+import "assets/icons/fire-frozen.svg" as a_fire_frozen
+import "assets/icons/streak-freeze.svg" as a_streak_freeze
+
+streakFrozen = frame {
+  doc: "A streak freeze covered a missed day.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n399, n400, n401, n402, n424, n429, n432],
+
+  n399 = frame {
+    left: 500px,
+    top: 30px,
+    width: 440px,
+    height: 440px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, rgb(35.2941%, 72.1569%, 100%, 27%)),
+          stop(100%, rgb(35.2941%, 72.1569%, 100%, 0%))
+        ]
+      }
+    },
+    corner-radius: 220px
+  }
+
+  n400 = asset {
+    left: 590px,
+    top: 70px,
+    width: 260px,
+    height: 260px,
+    contents: a_fire_frozen
+  }
+
+  n401 = text {
+    left: 0px,
+    top: 350px,
+    width: 1440px,
+    fill: C.colors.blue,
+    contents: "Streak freeze to the rescue",
+    font-size: 60,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n402 = text {
+    left: 0px,
+    top: 432px,
+    width: 1440px,
+    fill: C.colors.fur,
+    contents: "You missed a day, but your 12 day streak is still frozen in time.",
+    font-size: 22,
+    font-family: "Nunito",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n424 = frame {
+    left: 345px,
+    top: 500px,
+    layout: {stack: {item-gap: 14px}},
+    children: [n405, n408, n411, n414, n417, n420, n423],
+
+    n405 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n404, n403],
+
+      n404 = text {
+        fill: C.colors.muted,
+        contents: "M",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n403 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n408 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n407, n406],
+
+      n407 = text {
+        fill: C.colors.muted,
+        contents: "T",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n406 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n411 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n410, n409],
+
+      n410 = text {
+        fill: C.colors.muted,
+        contents: "W",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n409 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n414 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n413, n412],
+
+      n413 = text {
+        fill: C.colors.muted,
+        contents: "T",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n412 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_frozen
+      }
+    }
+
+    n417 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n416, n415],
+
+      n416 = text {
+        fill: C.colors.muted,
+        contents: "F",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n415 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n420 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n419, n418],
+
+      n419 = text {
+        fill: C.colors.muted,
+        contents: "S",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n418 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n423 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n422, n421],
+
+      n422 = text {
+        fill: C.colors.orange,
+        contents: "S",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n421 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+  }
+
+  n429 = frame {
+    left: 480px,
+    top: 660px,
+    width: 480px,
+    layout: {stack: {align-items: .center, item-gap: 16px}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    corner-radius: 18px,
+    padding: [14px, 20px],
+    children: [n425, n428],
+
+    n425 = asset {
+      width: 56px,
+      height: 56px,
+      contents: a_streak_freeze
+    }
+
+    n428 = frame {
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [n426, n427],
+
+      n426 = text {
+        fill: C.colors.white,
+        contents: "Streak freeze used",
+        font-size: 21,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n427 = text {
+        fill: C.colors.muted,
+        contents: "1 freeze left in your inventory",
+        font-size: 17,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+  }
+
+  n432 = frame {
+    left: 0px,
+    top: 770px,
+    width: 1440px,
+    height: 130px,
+    fill: C.colors.card,
+    children: [n430, n431],
+
+    n430 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n431 = frame : ui.btnPrimary {
+      left: 520px,
+      top: 36px,
+      width: 400px,
+
+      btnPrimaryLabel {
+        contents: "CONTINUE"
+      }
+    }
+  }
+}

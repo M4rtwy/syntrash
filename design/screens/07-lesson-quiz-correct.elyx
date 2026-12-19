@@ -1,0 +1,209 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+use "fonts/JetBrainsMono.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/poses/pose-02-happy.svg" as a_pose_02_happy
+
+lessonQuiz = frame {
+  doc: "Feedback after a correct answer.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n199, n200, n201, n192, n193, options, bottomBar, n207],
+
+  n199 = text {
+    left: 60px,
+    top: 14px,
+    fill: C.colors.muted,
+    contents: "×",
+    font-size: 48,
+    font-family: "Fredoka",
+    font-style: "Medium"
+  }
+
+  n200 = frame : ui.progressBar {
+    left: 140px,
+    top: 39px,
+    width: 1000px,
+
+    progressFill {
+      width: 40%
+    }
+  }
+
+  n201 = frame : ui.statPill {
+    left: 1228px,
+    top: 24px,
+    fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+    pillValue {
+      fill[0].color: C.colors.red,
+      contents: "5"
+    }
+
+    pillIcon {
+      contents: a_heart_full
+    }
+  }
+
+  n192 = text {
+    left: 360px,
+    top: 118px,
+    width: 720px,
+    fill: C.colors.white,
+    contents: "Which tag makes the biggest heading?",
+    font-size: 36,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n193 = frame : ui.codeBlock {
+    left: 360px,
+    top: 196px,
+    width: 720px,
+
+    codeText {
+      subrange[0].range: [0, 27],
+      subrange[0].fill[0].color: C.colors.muted,
+      subrange[1].range: [28, 32],
+      subrange[1].fill[0].color: C.colors.blue,
+      subrange[2].range: [32, 44],
+      subrange[2].fill[0].color: C.colors.lime,
+      subrange[3].range: [44, 49],
+      subrange[3].fill[0].color: C.colors.blue,
+      subrange[4].range: [50, 53],
+      subrange[4].fill[0].color: C.colors.blue,
+      subrange[5].range: [53, 66],
+      subrange[5].fill[0].color: C.colors.fur,
+      subrange[6].range: [66, 70],
+      subrange[6].fill[0].color: C.colors.blue,
+      contents: "<!-- pick the right one -->\n<h1>Hello, trash!</h1>\n<p>Nobody asked.</p>"
+    }
+  }
+
+  options = frame {
+    left: 360px,
+    top: 376px,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    children: [n194, n195, n196, n197],
+
+    n194 = frame : ui.answerOption {
+      width: 720px,
+
+      answerKey {
+        answerKeyText {
+          contents: "1"
+        }
+      }
+
+      answerText {
+        contents: "<head>"
+      }
+    }
+
+    n195 = frame : ui.answerOption {
+      width: 720px,
+      border[0].color: C.colors.lime,
+      fill[0].color: rgb(18.8235%, 23.1373%, 17.6471%),
+      shadow[0].drop-shadow.color: C.colors.lime,
+
+      answerKey {
+        border[0].color: C.colors.lime,
+
+        answerKeyText {
+          fill[0].color: C.colors.lime,
+          contents: "2"
+        }
+      }
+    }
+
+    n196 = frame : ui.answerOption {
+      width: 720px,
+
+      answerKey {
+        answerKeyText {
+          contents: "3"
+        }
+      }
+
+      answerText {
+        contents: "<header>"
+      }
+    }
+
+    n197 = frame : ui.answerOption {
+      width: 720px,
+
+      answerKey {
+        answerKeyText {
+          contents: "4"
+        }
+      }
+
+      answerText {
+        contents: "<title>"
+      }
+    }
+  }
+
+  bottomBar = frame {
+    left: 0px,
+    top: 760px,
+    width: 1440px,
+    height: 140px,
+    fill: rgb(10.5882%, 18.0392%, 7.0588%),
+    children: [n202, n203, n204, n205],
+
+    n202 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 2px,
+      fill: C.colors.lime-deep
+    }
+
+    n203 = text {
+      left: 420px,
+      top: 34px,
+      fill: C.colors.lime,
+      contents: "Nice. Correct.",
+      font-size: 34,
+      font-family: "Fredoka",
+      font-style: "Bold"
+    }
+
+    n204 = text {
+      left: 420px,
+      top: 84px,
+      fill: C.colors.lime,
+      contents: "Biggest heading, smallest ego.",
+      font-size: 19,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+
+    n205 = frame : ui.btnPrimary {
+      left: 1000px,
+      top: 44px,
+      width: 220px,
+
+      btnPrimaryLabel {
+        contents: "CONTINUE"
+      }
+    }
+  }
+
+  n207 = asset {
+    left: 190px,
+    top: 680px,
+    width: 190px,
+    height: 228px,
+    contents: a_pose_02_happy
+  }
+}

@@ -1,0 +1,407 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+use "fonts/JetBrainsMono.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/poses/pose-08-thinking.svg" as a_pose_08_thinking
+
+chooseCourse = frame {
+  doc: "Onboarding step 1. CSS is selected. Greyed courses are coming soon.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n58, n26, n27, n32, n37, n42, n47, n52, n57, n59, n61, n62],
+
+  n58 = frame : ui.progressBar {
+    left: 320px,
+    top: 40px,
+    width: 800px,
+
+    progressFill {
+      width: 30%
+    }
+  }
+
+  n26 = text {
+    left: 0px,
+    top: 120px,
+    width: 1440px,
+    fill: C.colors.white,
+    contents: "What do you want to learn?",
+    font-size: 46,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n27 = text {
+    left: 0px,
+    top: 186px,
+    width: 1440px,
+    fill: C.colors.fur,
+    contents: "Pick one to start. You can add more later.",
+    font-size: 21,
+    font-family: "Nunito",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n32 = frame {
+    left: 270px,
+    top: 250px,
+    width: 300px,
+    height: 200px,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    shadow: {
+      drop-shadow: {
+        color: C.colors.line,
+        offset: point(0px, 4px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 20px,
+    padding: 22px,
+    children: [n29, n30, n31],
+
+    n29 = frame {
+      width: 64px,
+      height: 64px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: C.colors.orange,
+      corner-radius: 18px,
+      children: n28,
+
+      n28 = text {
+        fill: C.colors.ink,
+        contents: "</>",
+        font-size: 24,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n30 = text {
+      fill: C.colors.white,
+      contents: "HTML",
+      font-size: 26,
+      font-family: "Fredoka",
+      font-style: "SemiBold"
+    }
+
+    n31 = text {
+      fill: C.colors.muted,
+      contents: "12 units",
+      font-size: 17,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n37 = frame {
+    left: 602px,
+    top: 250px,
+    width: 300px,
+    height: 200px,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    fill: rgb(14.902%, 20%, 29.0196%),
+    border: {color: C.colors.blue, width: 2px},
+    shadow: {
+      drop-shadow: {
+        color: C.colors.blue,
+        offset: point(0px, 4px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 20px,
+    padding: 22px,
+    children: [n34, n35, n36],
+
+    n34 = frame {
+      width: 64px,
+      height: 64px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: C.colors.blue,
+      corner-radius: 18px,
+      children: n33,
+
+      n33 = text {
+        fill: C.colors.ink,
+        contents: "{ }",
+        font-size: 24,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n35 = text {
+      fill: C.colors.white,
+      contents: "CSS",
+      font-size: 26,
+      font-family: "Fredoka",
+      font-style: "SemiBold"
+    }
+
+    n36 = text {
+      fill: C.colors.muted,
+      contents: "14 units",
+      font-size: 17,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n42 = frame {
+    left: 934px,
+    top: 250px,
+    width: 300px,
+    height: 200px,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    shadow: {
+      drop-shadow: {
+        color: C.colors.line,
+        offset: point(0px, 4px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 20px,
+    padding: 22px,
+    children: [n39, n40, n41],
+
+    n39 = frame {
+      width: 64px,
+      height: 64px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: C.colors.pink,
+      corner-radius: 18px,
+      children: n38,
+
+      n38 = text {
+        fill: C.colors.ink,
+        contents: "php",
+        font-size: 24,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n40 = text {
+      fill: C.colors.white,
+      contents: "PHP",
+      font-size: 26,
+      font-family: "Fredoka",
+      font-style: "SemiBold"
+    }
+
+    n41 = text {
+      fill: C.colors.muted,
+      contents: "16 units",
+      font-size: 17,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n47 = frame {
+    left: 270px,
+    top: 476px,
+    width: 300px,
+    height: 200px,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    shadow: {
+      drop-shadow: {
+        color: C.colors.line,
+        offset: point(0px, 4px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 20px,
+    padding: 22px,
+    children: [n44, n45, n46],
+
+    n44 = frame {
+      width: 64px,
+      height: 64px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: C.colors.card-hi,
+      corner-radius: 18px,
+      children: n43,
+
+      n43 = text {
+        fill: C.colors.muted,
+        contents: "JS",
+        font-size: 24,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n45 = text {
+      fill: C.colors.muted,
+      contents: "JavaScript",
+      font-size: 26,
+      font-family: "Fredoka",
+      font-style: "SemiBold"
+    }
+
+    n46 = text {
+      fill: C.colors.muted,
+      contents: "Coming soon",
+      font-size: 17,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n52 = frame {
+    left: 602px,
+    top: 476px,
+    width: 300px,
+    height: 200px,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    shadow: {
+      drop-shadow: {
+        color: C.colors.line,
+        offset: point(0px, 4px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 20px,
+    padding: 22px,
+    children: [n49, n50, n51],
+
+    n49 = frame {
+      width: 64px,
+      height: 64px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: C.colors.card-hi,
+      corner-radius: 18px,
+      children: n48,
+
+      n48 = text {
+        fill: C.colors.muted,
+        contents: "Rs",
+        font-size: 24,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n50 = text {
+      fill: C.colors.muted,
+      contents: "Rust",
+      font-size: 26,
+      font-family: "Fredoka",
+      font-style: "SemiBold"
+    }
+
+    n51 = text {
+      fill: C.colors.muted,
+      contents: "Coming soon",
+      font-size: 17,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n57 = frame {
+    left: 934px,
+    top: 476px,
+    width: 300px,
+    height: 200px,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    shadow: {
+      drop-shadow: {
+        color: C.colors.line,
+        offset: point(0px, 4px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 20px,
+    padding: 22px,
+    children: [n54, n55, n56],
+
+    n54 = frame {
+      width: 64px,
+      height: 64px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      fill: C.colors.card-hi,
+      corner-radius: 18px,
+      children: n53,
+
+      n53 = text {
+        fill: C.colors.muted,
+        contents: "N",
+        font-size: 24,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n55 = text {
+      fill: C.colors.muted,
+      contents: "Node.js",
+      font-size: 26,
+      font-family: "Fredoka",
+      font-style: "SemiBold"
+    }
+
+    n56 = text {
+      fill: C.colors.muted,
+      contents: "Coming soon",
+      font-size: 17,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n59 = asset {
+    left: 40px,
+    top: 670px,
+    width: 190px,
+    height: 228px,
+    contents: a_pose_08_thinking
+  }
+
+  n61 = frame {
+    left: 220px,
+    top: 700px,
+    layout: {stack: {direction: .column}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    corner-radius: 18px,
+    padding: [14px, 18px],
+    children: n60,
+
+    n60 = text {
+      fill: C.colors.white,
+      contents: "CSS makes things pretty.\nI approve.",
+      font-size: 18,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n62 = frame : ui.btnPrimary {
+    left: 540px,
+    top: 760px,
+    width: 360px,
+
+    btnPrimaryLabel {
+      contents: "CONTINUE"
+    }
+  }
+}

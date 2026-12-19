@@ -1,0 +1,319 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/poses/pose-01-idle.svg" as a_pose_01_idle
+import "assets/icons/target.svg" as a_target
+
+chooseLevel = frame {
+  doc: "Onboarding step 2. The user picks a level or takes the placement quiz.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n101, n64, n65, n99, n100, n102],
+
+  n101 = frame : ui.progressBar {
+    left: 320px,
+    top: 40px,
+    width: 800px,
+
+    progressFill {
+      width: 55%
+    }
+  }
+
+  n64 = text {
+    left: 0px,
+    top: 118px,
+    width: 1440px,
+    fill: C.colors.white,
+    contents: "How much do you know?",
+    font-size: 46,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n65 = text {
+    left: 0px,
+    top: 184px,
+    width: 1440px,
+    fill: C.colors.fur,
+    contents: "No judgement. Okay, a little judgement.",
+    font-size: 21,
+    font-family: "Nunito",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n99 = frame {
+    left: 360px,
+    top: 260px,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [n73, n81, n89, n98],
+
+    n73 = frame {
+      width: 720px,
+      layout: {stack: {align-items: .center, item-gap: 22px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [20px, 26px],
+      children: [n69, n72],
+
+      n69 = frame {
+        width: 46px,
+        height: 36px,
+        layout: {stack: {align-items: .end, item-gap: 4px}},
+        children: [n66, n67, n68],
+
+        n66 = frame {
+          width: 10px,
+          height: 14px,
+          fill: C.colors.lime,
+          corner-radius: 3px
+        }
+
+        n67 = frame {
+          width: 10px,
+          height: 24px,
+          fill: C.colors.line,
+          corner-radius: 3px
+        }
+
+        n68 = frame {
+          width: 10px,
+          height: 34px,
+          fill: C.colors.line,
+          corner-radius: 3px
+        }
+      }
+
+      n72 = frame {
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [n70, n71],
+
+        n70 = text {
+          fill: C.colors.white,
+          contents: "I'm brand new",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n71 = text {
+          fill: C.colors.muted,
+          contents: "Never wrote a line of code",
+          font-size: 17,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n81 = frame {
+      width: 720px,
+      layout: {stack: {align-items: .center, item-gap: 22px}},
+      fill: rgb(18.8235%, 23.1373%, 17.6471%),
+      border: {color: C.colors.lime, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.lime-deep,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [20px, 26px],
+      children: [n77, n80],
+
+      n77 = frame {
+        width: 46px,
+        height: 36px,
+        layout: {stack: {align-items: .end, item-gap: 4px}},
+        children: [n74, n75, n76],
+
+        n74 = frame {
+          width: 10px,
+          height: 14px,
+          fill: C.colors.lime,
+          corner-radius: 3px
+        }
+
+        n75 = frame {
+          width: 10px,
+          height: 24px,
+          fill: C.colors.lime,
+          corner-radius: 3px
+        }
+
+        n76 = frame {
+          width: 10px,
+          height: 34px,
+          fill: C.colors.line,
+          corner-radius: 3px
+        }
+      }
+
+      n80 = frame {
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [n78, n79],
+
+        n78 = text {
+          fill: C.colors.white,
+          contents: "I know a few things",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n79 = text {
+          fill: C.colors.muted,
+          contents: "Tags, selectors, the basics",
+          font-size: 17,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n89 = frame {
+      width: 720px,
+      layout: {stack: {align-items: .center, item-gap: 22px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [20px, 26px],
+      children: [n85, n88],
+
+      n85 = frame {
+        width: 46px,
+        height: 36px,
+        layout: {stack: {align-items: .end, item-gap: 4px}},
+        children: [n82, n83, n84],
+
+        n82 = frame {
+          width: 10px,
+          height: 14px,
+          fill: C.colors.lime,
+          corner-radius: 3px
+        }
+
+        n83 = frame {
+          width: 10px,
+          height: 24px,
+          fill: C.colors.lime,
+          corner-radius: 3px
+        }
+
+        n84 = frame {
+          width: 10px,
+          height: 34px,
+          fill: C.colors.lime,
+          corner-radius: 3px
+        }
+      }
+
+      n88 = frame {
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [n86, n87],
+
+        n86 = text {
+          fill: C.colors.white,
+          contents: "I can build small pages",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n87 = text {
+          fill: C.colors.muted,
+          contents: "Layouts, forms, some scripting",
+          font-size: 17,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n98 = frame {
+      width: 720px,
+      layout: {stack: {align-items: .center, item-gap: 22px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.line,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 18px,
+      padding: [20px, 26px],
+      children: [n94, n97],
+
+      n94 = asset {
+        width: 40px,
+        height: 40px,
+        contents: a_target
+      }
+
+      n97 = frame {
+        layout: {stack: {direction: .column, item-gap: 2px}},
+        children: [n95, n96],
+
+        n95 = text {
+          fill: C.colors.white,
+          contents: "Test me",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "SemiBold"
+        }
+
+        n96 = text {
+          fill: C.colors.muted,
+          contents: "Take a quick placement quiz",
+          font-size: 17,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+  }
+
+  n100 = asset {
+    left: 90px,
+    top: 430px,
+    width: 190px,
+    height: 228px,
+    contents: a_pose_01_idle
+  }
+
+  n102 = frame : ui.btnPrimary {
+    left: 540px,
+    top: 790px,
+    width: 360px,
+
+    btnPrimaryLabel {
+      contents: "CONTINUE"
+    }
+  }
+}

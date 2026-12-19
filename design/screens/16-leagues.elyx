@@ -1,0 +1,649 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/home.svg" as a_home
+import "assets/icons/book.svg" as a_book
+import "assets/icons/chest-closed.svg" as a_chest_closed
+import "assets/icons/gear.svg" as a_gear
+import "assets/icons/league-shield.svg" as a_league_shield
+import "assets/icons/medal-gold.svg" as a_medal_gold
+import "assets/icons/raccoon-face.svg" as a_raccoon_face
+import "assets/icons/rank-up.svg" as a_rank_up
+import "assets/brand/syntrash-logo-on-dark.svg" as a_syntrash_logo_on_dark
+import "assets/icons/trophy.svg" as a_trophy
+
+leagues = frame {
+  doc: "Weekly league standings with the promotion zone.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [sidebar, n442, n443, n444, n445, n492, n502],
+
+  sidebar = frame {
+    left: 0px,
+    top: 0px,
+    width: 280px,
+    height: 900px,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    padding: [28px, 24px],
+    children: [n434, n435, n436, n437, n438, n439, n440],
+
+    n434 = asset {
+      width: 220px,
+      height: 65px,
+      contents: a_syntrash_logo_on_dark
+    }
+
+    n435 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_home
+      }
+
+      navLabel {
+        contents: "LEARN"
+      }
+    }
+
+    n436 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_book
+      }
+
+      navLabel {
+        contents: "PRACTICE"
+      }
+    }
+
+    n437 = frame : ui.navItem {
+      width: 232px,
+      border[0].color: C.colors.lime,
+      fill[0].color: rgb(65.098%, 95.6863%, 20.3922%, 13%),
+
+      navLabel {
+        fill[0].color: C.colors.lime,
+        contents: "LEAGUES"
+      }
+
+      navIcon {
+        contents: a_league_shield
+      }
+    }
+
+    n438 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_chest_closed
+      }
+
+      navLabel {
+        contents: "QUESTS"
+      }
+    }
+
+    n439 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_raccoon_face
+      }
+
+      navLabel {
+        contents: "PROFILE"
+      }
+    }
+
+    n440 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_gear
+      }
+
+      navLabel {
+        contents: "MORE"
+      }
+    }
+  }
+
+  n442 = frame {
+    left: 280px,
+    top: 0px,
+    width: 2px,
+    height: 900px,
+    fill: C.colors.line
+  }
+
+  n443 = asset {
+    left: 620px,
+    top: 34px,
+    width: 120px,
+    height: 120px,
+    contents: a_medal_gold
+  }
+
+  n444 = text {
+    left: 281px,
+    top: 160px,
+    width: 779px,
+    fill: C.colors.yellow,
+    contents: "Gold League",
+    font-size: 48,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n445 = text {
+    left: 281px,
+    top: 222px,
+    width: 779px,
+    fill: C.colors.fur,
+    contents: "Top 10 move up to Diamond. 4 days left.",
+    font-size: 20,
+    font-family: "Nunito",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n492 = frame {
+    left: 380px,
+    top: 280px,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: [n490, n451, n457, n463, n469, n475, n491, n481, n487],
+
+    n490 = frame {
+      width: 640px,
+      layout: {
+        stack: {justify-content: .center, align-items: .center, item-gap: 10px}
+      },
+      children: [n488, n489],
+
+      n488 = asset {
+        width: 30px,
+        height: 30px,
+        contents: a_rank_up
+      }
+
+      n489 = text {
+        fill: C.colors.lime,
+        contents: "PROMOTION ZONE",
+        font-size: 15,
+        font-family: "Fredoka",
+        font-style: "SemiBold",
+        letter-spacing: 10%
+      }
+    }
+
+    n451 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      fill: .transparent,
+      border: {color: .transparent, width: 2px},
+      corner-radius: 16px,
+      padding: [10px, 20px],
+      children: [n446, n448, n449, n450],
+
+      n446 = text {
+        width: 34px,
+        fill: C.colors.yellow,
+        contents: "1",
+        font-size: 24,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n448 = frame {
+        width: 52px,
+        height: 52px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: C.colors.pink,
+        corner-radius: 26px,
+        children: n447,
+
+        n447 = text {
+          fill: C.colors.ink,
+          contents: "R",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+
+      n449 = text {
+        width: 380px,
+        fill: C.colors.white,
+        contents: "ratomat",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n450 = text {
+        fill: C.colors.fur,
+        contents: "412 XP",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n457 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      fill: .transparent,
+      border: {color: .transparent, width: 2px},
+      corner-radius: 16px,
+      padding: [10px, 20px],
+      children: [n452, n454, n455, n456],
+
+      n452 = text {
+        width: 34px,
+        fill: C.colors.yellow,
+        contents: "2",
+        font-size: 24,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n454 = frame {
+        width: 52px,
+        height: 52px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: C.colors.blue,
+        corner-radius: 26px,
+        children: n453,
+
+        n453 = text {
+          fill: C.colors.ink,
+          contents: "B",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+
+      n455 = text {
+        width: 380px,
+        fill: C.colors.white,
+        contents: "bugslayer",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n456 = text {
+        fill: C.colors.fur,
+        contents: "388 XP",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n463 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      fill: .transparent,
+      border: {color: .transparent, width: 2px},
+      corner-radius: 16px,
+      padding: [10px, 20px],
+      children: [n458, n460, n461, n462],
+
+      n458 = text {
+        width: 34px,
+        fill: C.colors.yellow,
+        contents: "3",
+        font-size: 24,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n460 = frame {
+        width: 52px,
+        height: 52px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: C.colors.lime,
+        corner-radius: 26px,
+        children: n459,
+
+        n459 = text {
+          fill: C.colors.ink,
+          contents: "N",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+
+      n461 = text {
+        width: 380px,
+        fill: C.colors.white,
+        contents: "nullhero",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n462 = text {
+        fill: C.colors.fur,
+        contents: "365 XP",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n469 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      fill: .transparent,
+      border: {color: .transparent, width: 2px},
+      corner-radius: 16px,
+      padding: [10px, 20px],
+      children: [n464, n466, n467, n468],
+
+      n464 = text {
+        width: 34px,
+        fill: C.colors.muted,
+        contents: "4",
+        font-size: 24,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n466 = frame {
+        width: 52px,
+        height: 52px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: C.colors.yellow,
+        corner-radius: 26px,
+        children: n465,
+
+        n465 = text {
+          fill: C.colors.ink,
+          contents: "C",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+
+      n467 = text {
+        width: 380px,
+        fill: C.colors.white,
+        contents: "css_witch",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n468 = text {
+        fill: C.colors.fur,
+        contents: "340 XP",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n475 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      fill: rgb(65.098%, 95.6863%, 20.3922%, 9%),
+      border: {color: C.colors.lime, width: 2px},
+      corner-radius: 16px,
+      padding: [10px, 20px],
+      children: [n470, n472, n473, n474],
+
+      n470 = text {
+        width: 34px,
+        fill: C.colors.muted,
+        contents: "5",
+        font-size: 24,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n472 = frame {
+        width: 52px,
+        height: 52px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: C.colors.lime,
+        corner-radius: 26px,
+        children: n471,
+
+        n471 = text {
+          fill: C.colors.ink,
+          contents: "T",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+
+      n473 = text {
+        width: 380px,
+        fill: C.colors.lime,
+        contents: "trashpanda_42  (you)",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n474 = text {
+        fill: C.colors.fur,
+        contents: "322 XP",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n491 = frame {
+      width: 640px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n481 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      fill: .transparent,
+      border: {color: .transparent, width: 2px},
+      corner-radius: 16px,
+      padding: [10px, 20px],
+      children: [n476, n478, n479, n480],
+
+      n476 = text {
+        width: 34px,
+        fill: C.colors.muted,
+        contents: "6",
+        font-size: 24,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n478 = frame {
+        width: 52px,
+        height: 52px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: C.colors.orange,
+        corner-radius: 26px,
+        children: n477,
+
+        n477 = text {
+          fill: C.colors.ink,
+          contents: "S",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+
+      n479 = text {
+        width: 380px,
+        fill: C.colors.white,
+        contents: "semicolon",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n480 = text {
+        fill: C.colors.fur,
+        contents: "298 XP",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+
+    n487 = frame {
+      width: 640px,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      fill: .transparent,
+      border: {color: .transparent, width: 2px},
+      corner-radius: 16px,
+      padding: [10px, 20px],
+      children: [n482, n484, n485, n486],
+
+      n482 = text {
+        width: 34px,
+        fill: C.colors.muted,
+        contents: "7",
+        font-size: 24,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n484 = frame {
+        width: 52px,
+        height: 52px,
+        layout: {stack: {justify-content: .center, align-items: .center}},
+        fill: C.colors.blue,
+        corner-radius: 26px,
+        children: n483,
+
+        n483 = text {
+          fill: C.colors.ink,
+          contents: "D",
+          font-size: 24,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+
+      n485 = text {
+        width: 380px,
+        fill: C.colors.white,
+        contents: "divmaster",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n486 = text {
+        fill: C.colors.fur,
+        contents: "255 XP",
+        font-size: 20,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+    }
+  }
+
+  n502 = frame {
+    left: 1060px,
+    top: 0px,
+    width: 380px,
+    layout: {stack: {direction: .column, item-gap: 18px}},
+    padding: [28px, 20px],
+    children: [n496, n501],
+
+    n496 = frame {
+      left: 0px,
+      top: 0px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      children: [n493, n494, n495],
+
+      n493 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 54.1176%, 12.1569%, 13%)
+      }
+
+      n494 = frame : ui.statPill {
+        fill[0].color: rgb(35.2941%, 72.1569%, 100%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.blue,
+          contents: "240"
+        }
+
+        pillIcon {
+          contents: a_gem
+        }
+      }
+
+      n495 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.red,
+          contents: "5"
+        }
+
+        pillIcon {
+          contents: a_heart_full
+        }
+      }
+    }
+
+    n501 = frame {
+      width: 340px,
+      layout: {stack: {direction: .column, item-gap: 14px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 20px,
+      padding: 20px,
+      children: [n500, n499],
+
+      n500 = text {
+        fill: C.colors.white,
+        contents: "Your week",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n499 = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [n497, n498],
+
+        n497 = asset {
+          width: 56px,
+          height: 56px,
+          contents: a_trophy
+        }
+
+        n498 = text {
+          fill: C.colors.fur,
+          contents: "Rank 5 of 30\n322 XP this week",
+          font-size: 19,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+  }
+}

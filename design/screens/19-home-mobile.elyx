@@ -1,0 +1,296 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/home.svg" as a_home
+import "assets/icons/book.svg" as a_book
+import "assets/icons/chest-closed.svg" as a_chest_closed
+import "assets/icons/league-shield.svg" as a_league_shield
+import "assets/icons/node-current.svg" as a_node_current
+import "assets/icons/node-done.svg" as a_node_done
+import "assets/icons/node-locked.svg" as a_node_locked
+import "assets/poses/pose-10-wave.svg" as a_pose_10_wave
+import "assets/icons/raccoon-face.svg" as a_raccoon_face
+
+homeMobile = frame {
+  doc: "Mobile home. Same path, bottom tab bar.",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  height: 844px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n577, n580, n581, n582, n583, n584, n585, n586, n588, tabBar],
+
+  n577 = frame {
+    left: 16px,
+    top: 16px,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    children: [n574, n575, n576],
+
+    n574 = frame : ui.statPill {
+      fill[0].color: rgb(100%, 54.1176%, 12.1569%, 13%)
+    }
+
+    n575 = frame : ui.statPill {
+      fill[0].color: rgb(35.2941%, 72.1569%, 100%, 13%),
+
+      pillValue {
+        fill[0].color: C.colors.blue,
+        contents: "240"
+      }
+
+      pillIcon {
+        contents: a_gem
+      }
+    }
+
+    n576 = frame : ui.statPill {
+      fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+      pillValue {
+        fill[0].color: C.colors.red,
+        contents: "5"
+      }
+
+      pillIcon {
+        contents: a_heart_full
+      }
+    }
+  }
+
+  n580 = frame {
+    left: 16px,
+    top: 74px,
+    width: 358px,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    fill: C.colors.lime,
+    shadow: {
+      drop-shadow: {
+        color: C.colors.lime-deep,
+        offset: point(0px, 4px),
+        blur-radius: 0px
+      }
+    },
+    corner-radius: 18px,
+    padding: [14px, 18px],
+    children: [n578, n579],
+
+    n578 = text {
+      fill: rgb(7.0588%, 7.0588%, 10.9804%, 60%),
+      contents: "SECTION 1, UNIT 1",
+      font-size: 13,
+      font-family: "Fredoka",
+      font-style: "SemiBold",
+      letter-spacing: 6%
+    }
+
+    n579 = text {
+      fill: C.colors.ink,
+      contents: "Meet HTML",
+      font-size: 24,
+      font-family: "Fredoka",
+      font-style: "Bold"
+    }
+  }
+
+  n581 = asset {
+    left: 156px,
+    top: 172px,
+    width: 78px,
+    height: 78px,
+    contents: a_node_done
+  }
+
+  n582 = asset {
+    left: 206px,
+    top: 272px,
+    width: 78px,
+    height: 78px,
+    contents: a_node_done
+  }
+
+  n583 = asset {
+    left: 236px,
+    top: 372px,
+    width: 78px,
+    height: 78px,
+    contents: a_node_current
+  }
+
+  n584 = asset {
+    left: 206px,
+    top: 472px,
+    width: 78px,
+    height: 78px,
+    contents: a_node_locked
+  }
+
+  n585 = asset {
+    left: 156px,
+    top: 572px,
+    width: 78px,
+    height: 78px,
+    contents: a_chest_closed
+  }
+
+  n586 = asset {
+    left: 20px,
+    top: 300px,
+    width: 120px,
+    height: 144px,
+    contents: a_pose_10_wave
+  }
+
+  n588 = frame {
+    left: 292px,
+    top: 336px,
+    layout: {stack: {direction: .column}},
+    fill: C.colors.white,
+    corner-radius: 12px,
+    padding: [6px, 14px],
+    children: n587,
+
+    n587 = text {
+      fill: C.colors.lime-deep,
+      contents: "START",
+      font-size: 15,
+      font-family: "Fredoka",
+      font-style: "Bold",
+      letter-spacing: 6%
+    }
+  }
+
+  tabBar = frame {
+    left: 0px,
+    top: 764px,
+    width: 390px,
+    height: 80px,
+    layout: {
+      stack: {justify-content: .center, align-items: .center, item-gap: 4px}
+    },
+    fill: C.colors.card,
+    children: [n604, n591, n594, n597, n600, n603],
+
+    n604 = frame {
+      left: 0px,
+      top: -10px,
+      width: 390px,
+      height: 2px,
+      ignore-stack: .true,
+      fill: C.colors.line
+    }
+
+    n591 = frame {
+      width: 70px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 2px}},
+      children: [n589, n590],
+
+      n589 = asset {
+        width: 38px,
+        height: 38px,
+        contents: a_home
+      }
+
+      n590 = text {
+        fill: C.colors.lime,
+        contents: "LEARN",
+        font-size: 11,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+    }
+
+    n594 = frame {
+      width: 70px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 2px}},
+      children: [n592, n593],
+
+      n592 = asset {
+        width: 38px,
+        height: 38px,
+        opacity: 0.55,
+        contents: a_book
+      }
+
+      n593 = text {
+        fill: C.colors.muted,
+        contents: "PRACTICE",
+        font-size: 11,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+    }
+
+    n597 = frame {
+      width: 70px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 2px}},
+      children: [n595, n596],
+
+      n595 = asset {
+        width: 38px,
+        height: 38px,
+        opacity: 0.55,
+        contents: a_league_shield
+      }
+
+      n596 = text {
+        fill: C.colors.muted,
+        contents: "LEAGUES",
+        font-size: 11,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+    }
+
+    n600 = frame {
+      width: 70px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 2px}},
+      children: [n598, n599],
+
+      n598 = asset {
+        width: 38px,
+        height: 38px,
+        opacity: 0.55,
+        contents: a_chest_closed
+      }
+
+      n599 = text {
+        fill: C.colors.muted,
+        contents: "QUESTS",
+        font-size: 11,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+    }
+
+    n603 = frame {
+      width: 70px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 2px}},
+      children: [n601, n602],
+
+      n601 = asset {
+        width: 38px,
+        height: 38px,
+        opacity: 0.55,
+        contents: a_raccoon_face
+      }
+
+      n602 = text {
+        fill: C.colors.muted,
+        contents: "ME",
+        font-size: 11,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 6%
+      }
+    }
+  }
+}

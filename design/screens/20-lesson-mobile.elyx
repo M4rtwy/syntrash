@@ -1,0 +1,175 @@
+use "fonts/Fredoka.ttf"
+use "fonts/JetBrainsMono.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/heart-full.svg" as a_heart_full
+
+lessonMobile = frame {
+  doc: "Mobile lesson with a selected answer.",
+  left: 0px,
+  top: 0px,
+  width: 390px,
+  height: 844px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n607, n608, n609, n610, n611, n616, n619],
+
+  n607 = text {
+    left: 14px,
+    top: 8px,
+    fill: C.colors.muted,
+    contents: "×",
+    font-size: 40,
+    font-family: "Fredoka",
+    font-style: "Medium"
+  }
+
+  n608 = frame : ui.progressBar {
+    left: 66px,
+    top: 29px,
+    width: 240px,
+    height: 14px,
+
+    progressFill {
+      width: 40%,
+      height: 14px
+    }
+  }
+
+  n609 = frame : ui.statPill {
+    left: 318px,
+    top: 16px,
+    padding-top: 3px,
+    padding-left: 8px,
+    padding-bottom: 3px,
+    padding-right: 8px,
+    fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+    pillValue {
+      fill[0].color: C.colors.red,
+      contents: "5",
+      font-size: 18
+    }
+
+    pillIcon {
+      width: 26px,
+      height: 26px,
+      contents: a_heart_full
+    }
+  }
+
+  n610 = text {
+    left: 20px,
+    top: 90px,
+    width: 350px,
+    fill: C.colors.white,
+    contents: "Which tag makes the biggest heading?",
+    font-size: 26,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n611 = frame : ui.codeBlock {
+    left: 20px,
+    top: 190px,
+    width: 350px,
+
+    codeText {
+      contents: "<h1>Hello, trash!</h1>\n<p>Nobody asked.</p>",
+      font-size: 16
+    }
+  }
+
+  n616 = frame {
+    left: 20px,
+    top: 320px,
+    layout: {stack: {direction: .column, item-gap: 10px}},
+    children: [n612, n613, n614, n615],
+
+    n612 = frame : ui.answerOption {
+      width: 350px,
+
+      answerKey {
+        answerKeyText {
+          contents: "1"
+        }
+      }
+
+      answerText {
+        contents: "<head>"
+      }
+    }
+
+    n613 = frame : ui.answerOption {
+      width: 350px,
+      border[0].color: C.colors.blue,
+      fill[0].color: rgb(14.902%, 20%, 29.0196%),
+      shadow[0].drop-shadow.color: C.colors.blue,
+
+      answerKey {
+        border[0].color: C.colors.blue,
+
+        answerKeyText {
+          fill[0].color: C.colors.blue,
+          contents: "2"
+        }
+      }
+    }
+
+    n614 = frame : ui.answerOption {
+      width: 350px,
+
+      answerKey {
+        answerKeyText {
+          contents: "3"
+        }
+      }
+
+      answerText {
+        contents: "<header>"
+      }
+    }
+
+    n615 = frame : ui.answerOption {
+      width: 350px,
+
+      answerKey {
+        answerKeyText {
+          contents: "4"
+        }
+      }
+
+      answerText {
+        contents: "<title>"
+      }
+    }
+  }
+
+  n619 = frame {
+    left: 0px,
+    top: 724px,
+    width: 390px,
+    height: 120px,
+    fill: C.colors.card,
+    children: [n617, n618],
+
+    n617 = frame {
+      left: 0px,
+      top: 0px,
+      width: 390px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n618 = frame : ui.btnPrimary {
+      left: 20px,
+      top: 24px,
+      width: 350px,
+
+      btnPrimaryLabel {
+        contents: "CHECK"
+      }
+    }
+  }
+}

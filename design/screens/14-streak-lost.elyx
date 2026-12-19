@@ -1,0 +1,265 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/day-done.svg" as a_day_done
+import "assets/icons/day-missed.svg" as a_day_missed
+import "assets/icons/fire-broken.svg" as a_fire_broken
+import "assets/poses/pose-05-sad.svg" as a_pose_05_sad
+
+streakLost = frame {
+  doc: "The streak broke. Offers a fresh start or a repair with gems.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n366, n367, n368, n390, n391, n397],
+
+  n366 = asset {
+    left: 600px,
+    top: 60px,
+    width: 240px,
+    height: 240px,
+    contents: a_fire_broken
+  }
+
+  n367 = text {
+    left: 0px,
+    top: 330px,
+    width: 1440px,
+    fill: C.colors.white,
+    contents: "You lost your 12 day streak",
+    font-size: 60,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n368 = text {
+    left: 0px,
+    top: 416px,
+    width: 1440px,
+    fill: C.colors.fur,
+    contents: "Life happens. Raccoons forgive. Sort of.",
+    font-size: 22,
+    font-family: "Nunito",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n390 = frame {
+    left: 345px,
+    top: 490px,
+    layout: {stack: {item-gap: 14px}},
+    children: [n371, n374, n377, n380, n383, n386, n389],
+
+    n371 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n370, n369],
+
+      n370 = text {
+        fill: C.colors.muted,
+        contents: "M",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n369 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n374 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n373, n372],
+
+      n373 = text {
+        fill: C.colors.muted,
+        contents: "T",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n372 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n377 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n376, n375],
+
+      n376 = text {
+        fill: C.colors.muted,
+        contents: "W",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n375 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n380 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n379, n378],
+
+      n379 = text {
+        fill: C.colors.muted,
+        contents: "T",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n378 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_missed
+      }
+    }
+
+    n383 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n382, n381],
+
+      n382 = text {
+        fill: C.colors.muted,
+        contents: "F",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n381 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_missed
+      }
+    }
+
+    n386 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n385, n384],
+
+      n385 = text {
+        fill: C.colors.muted,
+        contents: "S",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n384 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_missed
+      }
+    }
+
+    n389 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n388, n387],
+
+      n388 = text {
+        fill: C.colors.muted,
+        contents: "S",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n387 = asset {
+        width: 72px,
+        height: 72px,
+        opacity: 0.35,
+        contents: a_day_missed
+      }
+    }
+  }
+
+  n391 = asset {
+    left: 1050px,
+    top: 420px,
+    width: 190px,
+    height: 228px,
+    contents: a_pose_05_sad
+  }
+
+  n397 = frame {
+    left: 0px,
+    top: 740px,
+    width: 1440px,
+    height: 160px,
+    fill: C.colors.card,
+    children: [n392, n393, n396],
+
+    n392 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n393 = frame : ui.btnPrimary {
+      left: 330px,
+      top: 50px,
+      width: 400px,
+
+      btnPrimaryLabel {
+        contents: "START A NEW STREAK"
+      }
+    }
+
+    n396 = frame {
+      left: 770px,
+      top: 50px,
+      width: 400px,
+      layout: {
+        stack: {justify-content: .center, align-items: .center, item-gap: 10px}
+      },
+      fill: C.colors.card-hi,
+      border: {color: C.colors.blue, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.blue,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 16px,
+      padding: [14px, 30px],
+      children: [n394, n395],
+
+      n394 = asset {
+        width: 30px,
+        height: 30px,
+        contents: a_gem
+      }
+
+      n395 = text {
+        fill: C.colors.blue,
+        contents: "REPAIR FOR 500",
+        font-size: 17,
+        font-family: "Fredoka",
+        font-style: "SemiBold",
+        letter-spacing: 6%
+      }
+    }
+  }
+}

@@ -1,0 +1,513 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/fire-burning.svg" as a_fire_burning
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/xp-bolt.svg" as a_xp_bolt
+import "assets/icons/home.svg" as a_home
+import "assets/icons/book.svg" as a_book
+import "assets/icons/calendar-check.svg" as a_calendar_check
+import "assets/icons/chest-closed.svg" as a_chest_closed
+import "assets/icons/crown.svg" as a_crown
+import "assets/icons/fire-big.svg" as a_fire_big
+import "assets/icons/friends.svg" as a_friends
+import "assets/icons/gear.svg" as a_gear
+import "assets/icons/league-shield.svg" as a_league_shield
+import "assets/icons/medal-bronze.svg" as a_medal_bronze
+import "assets/icons/medal-gold.svg" as a_medal_gold
+import "assets/icons/medal-silver.svg" as a_medal_silver
+import "assets/icons/raccoon-face.svg" as a_raccoon_face
+import "assets/brand/syntrash-logo-on-dark.svg" as a_syntrash_logo_on_dark
+import "assets/icons/trophy.svg" as a_trophy
+
+profile = frame {
+  doc: "Profile with stats and achievements.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [sidebar, n512, n514, n515, n516, n541, n549, n559],
+
+  sidebar = frame {
+    left: 0px,
+    top: 0px,
+    width: 280px,
+    height: 900px,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    padding: [28px, 24px],
+    children: [n504, n505, n506, n507, n508, n509, n510],
+
+    n504 = asset {
+      width: 220px,
+      height: 65px,
+      contents: a_syntrash_logo_on_dark
+    }
+
+    n505 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_home
+      }
+
+      navLabel {
+        contents: "LEARN"
+      }
+    }
+
+    n506 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_book
+      }
+
+      navLabel {
+        contents: "PRACTICE"
+      }
+    }
+
+    n507 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_league_shield
+      }
+
+      navLabel {
+        contents: "LEAGUES"
+      }
+    }
+
+    n508 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_chest_closed
+      }
+
+      navLabel {
+        contents: "QUESTS"
+      }
+    }
+
+    n509 = frame : ui.navItem {
+      width: 232px,
+      border[0].color: C.colors.lime,
+      fill[0].color: rgb(65.098%, 95.6863%, 20.3922%, 13%),
+
+      navLabel {
+        fill[0].color: C.colors.lime,
+        contents: "PROFILE"
+      }
+
+      navIcon {
+        contents: a_raccoon_face
+      }
+    }
+
+    n510 = frame : ui.navItem {
+      width: 232px,
+
+      navIcon {
+        contents: a_gear
+      }
+
+      navLabel {
+        contents: "MORE"
+      }
+    }
+  }
+
+  n512 = frame {
+    left: 280px,
+    top: 0px,
+    width: 2px,
+    height: 900px,
+    fill: C.colors.line
+  }
+
+  n514 = frame {
+    left: 360px,
+    top: 60px,
+    width: 180px,
+    height: 180px,
+    fill: C.colors.lime,
+    corner-radius: 90px,
+    overflow: .clip,
+    children: n513,
+
+    n513 = asset {
+      left: 15px,
+      top: 20px,
+      width: 150px,
+      height: 150px,
+      contents: a_raccoon_face
+    }
+  }
+
+  n515 = text {
+    left: 580px,
+    top: 100px,
+    fill: C.colors.white,
+    contents: "trashpanda_42",
+    font-size: 46,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n516 = text {
+    left: 580px,
+    top: 164px,
+    fill: C.colors.fur,
+    contents: "Joined December 2026  ·  Learning CSS",
+    font-size: 21,
+    font-family: "Nunito",
+    font-style: "Bold"
+  }
+
+  n541 = frame {
+    left: 360px,
+    top: 310px,
+    width: 640px,
+    layout: {
+      grid: {
+        columns: [1fr, 1fr, 1fr],
+        rows: .auto,
+        column-gap: 16px,
+        row-gap: 16px
+      }
+    },
+    children: [n520, n524, n528, n532, n536, n540],
+
+    n520 = frame {
+      width: 200px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 18px,
+      padding: 18px,
+      children: [n517, n518, n519],
+
+      n517 = asset {
+        width: 52px,
+        height: 52px,
+        contents: a_fire_burning
+      }
+
+      n518 = text {
+        fill: C.colors.white,
+        contents: "7",
+        font-size: 30,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n519 = text {
+        fill: C.colors.muted,
+        contents: "Day streak",
+        font-size: 17,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+
+    n524 = frame {
+      width: 200px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 18px,
+      padding: 18px,
+      children: [n521, n522, n523],
+
+      n521 = asset {
+        width: 52px,
+        height: 52px,
+        contents: a_xp_bolt
+      }
+
+      n522 = text {
+        fill: C.colors.white,
+        contents: "1,240",
+        font-size: 30,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n523 = text {
+        fill: C.colors.muted,
+        contents: "Total XP",
+        font-size: 17,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+
+    n528 = frame {
+      width: 200px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 18px,
+      padding: 18px,
+      children: [n525, n526, n527],
+
+      n525 = asset {
+        width: 52px,
+        height: 52px,
+        contents: a_medal_gold
+      }
+
+      n526 = text {
+        fill: C.colors.white,
+        contents: "Gold",
+        font-size: 30,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n527 = text {
+        fill: C.colors.muted,
+        contents: "League",
+        font-size: 17,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+
+    n532 = frame {
+      width: 200px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 18px,
+      padding: 18px,
+      children: [n529, n530, n531],
+
+      n529 = asset {
+        width: 52px,
+        height: 52px,
+        contents: a_calendar_check
+      }
+
+      n530 = text {
+        fill: C.colors.white,
+        contents: "19",
+        font-size: 30,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n531 = text {
+        fill: C.colors.muted,
+        contents: "Days learned",
+        font-size: 17,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+
+    n536 = frame {
+      width: 200px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 18px,
+      padding: 18px,
+      children: [n533, n534, n535],
+
+      n533 = asset {
+        width: 52px,
+        height: 52px,
+        contents: a_gem
+      }
+
+      n534 = text {
+        fill: C.colors.white,
+        contents: "240",
+        font-size: 30,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n535 = text {
+        fill: C.colors.muted,
+        contents: "Gems",
+        font-size: 17,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+
+    n540 = frame {
+      width: 200px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 18px,
+      padding: 18px,
+      children: [n537, n538, n539],
+
+      n537 = asset {
+        width: 52px,
+        height: 52px,
+        contents: a_fire_big
+      }
+
+      n538 = text {
+        fill: C.colors.white,
+        contents: "12",
+        font-size: 30,
+        font-family: "Fredoka",
+        font-style: "Bold"
+      }
+
+      n539 = text {
+        fill: C.colors.muted,
+        contents: "Longest streak",
+        font-size: 17,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+    }
+  }
+
+  n549 = frame {
+    left: 360px,
+    top: 700px,
+    layout: {stack: {direction: .column, item-gap: 14px}},
+    children: [n542, n548],
+
+    n542 = text {
+      fill: C.colors.white,
+      contents: "Achievements",
+      font-size: 26,
+      font-family: "Fredoka",
+      font-style: "SemiBold"
+    }
+
+    n548 = frame {
+      layout: {stack: {item-gap: 18px}},
+      children: [n543, n544, n545, n546, n547],
+
+      n543 = asset {
+        width: 80px,
+        height: 80px,
+        contents: a_medal_bronze
+      }
+
+      n544 = asset {
+        width: 80px,
+        height: 80px,
+        contents: a_medal_silver
+      }
+
+      n545 = asset {
+        width: 80px,
+        height: 80px,
+        contents: a_medal_gold
+      }
+
+      n546 = asset {
+        width: 80px,
+        height: 80px,
+        contents: a_trophy
+      }
+
+      n547 = asset {
+        width: 80px,
+        height: 80px,
+        contents: a_crown
+      }
+    }
+  }
+
+  n559 = frame {
+    left: 1060px,
+    top: 0px,
+    width: 380px,
+    layout: {stack: {direction: .column, item-gap: 18px}},
+    padding: [28px, 20px],
+    children: [n553, n558],
+
+    n553 = frame {
+      left: 0px,
+      top: 0px,
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      children: [n550, n551, n552],
+
+      n550 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 54.1176%, 12.1569%, 13%)
+      }
+
+      n551 = frame : ui.statPill {
+        fill[0].color: rgb(35.2941%, 72.1569%, 100%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.blue,
+          contents: "240"
+        }
+
+        pillIcon {
+          contents: a_gem
+        }
+      }
+
+      n552 = frame : ui.statPill {
+        fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+        pillValue {
+          fill[0].color: C.colors.red,
+          contents: "5"
+        }
+
+        pillIcon {
+          contents: a_heart_full
+        }
+      }
+    }
+
+    n558 = frame {
+      width: 340px,
+      layout: {stack: {direction: .column, item-gap: 14px}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 20px,
+      padding: 20px,
+      children: [n557, n556],
+
+      n557 = text {
+        fill: C.colors.white,
+        contents: "Friends",
+        font-size: 22,
+        font-family: "Fredoka",
+        font-style: "SemiBold"
+      }
+
+      n556 = frame {
+        layout: {stack: {align-items: .center, item-gap: 14px}},
+        children: [n554, n555],
+
+        n554 = asset {
+          width: 56px,
+          height: 56px,
+          contents: a_friends
+        }
+
+        n555 = text {
+          fill: C.colors.fur,
+          contents: "Add friends to\ncompare streaks.",
+          font-size: 19,
+          font-family: "Nunito",
+          font-style: "Bold"
+        }
+      }
+    }
+  }
+}

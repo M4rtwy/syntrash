@@ -1,0 +1,243 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+use "fonts/JetBrainsMono.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/fire-burning.svg" as a_fire_burning
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/xp-bolt.svg" as a_xp_bolt
+import "assets/poses/pose-01-idle.svg" as a_pose_01_idle
+import "assets/brand/syntrash-logo-on-dark.svg" as a_syntrash_logo_on_dark
+
+welcome = frame {
+  doc: "First screen. Sets the tone: friendly, a bit sarcastic.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n17, n1, n2, n3, n4, n5, n16, n18, n20, n21, n22, n23, n24],
+
+  n17 = frame {
+    left: 790px,
+    top: 110px,
+    width: 560px,
+    height: 560px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, rgb(65.098%, 95.6863%, 20.3922%, 20%)),
+          stop(100%, rgb(65.098%, 95.6863%, 20.3922%, 0%))
+        ]
+      }
+    },
+    corner-radius: 280px
+  }
+
+  n1 = asset {
+    left: 80px,
+    top: 56px,
+    width: 340px,
+    height: 100px,
+    contents: a_syntrash_logo_on_dark
+  }
+
+  n2 = text {
+    left: 80px,
+    top: 240px,
+    width: 700px,
+    fill: C.colors.white,
+    subrange: {range: [15, 20], fill: C.colors.lime},
+    contents: "Learn to code.\nTrash the boredom.",
+    font-size: 76,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    line-height: 1.05
+  }
+
+  n3 = text {
+    left: 80px,
+    top: 486px,
+    width: 620px,
+    fill: C.colors.fur,
+    contents: "Short, free lessons in HTML, CSS, PHP and more.\nWith a raccoon who has opinions.",
+    font-size: 24,
+    font-family: "Nunito",
+    font-style: "Bold",
+    line-height: 1.5
+  }
+
+  n4 = frame : ui.btnPrimary {
+    left: 80px,
+    top: 620px,
+    width: 400px,
+
+    btnPrimaryLabel {
+      contents: "GET STARTED"
+    }
+  }
+
+  n5 = frame : ui.btnSecondary {
+    left: 80px,
+    top: 700px,
+    width: 400px,
+
+    btnSecondaryLabel {
+      contents: "I ALREADY HAVE AN ACCOUNT"
+    }
+  }
+
+  n16 = frame {
+    left: 80px,
+    top: 810px,
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    children: [n7, n9, n11, n13, n15],
+
+    n7 = frame {
+      layout: {stack: {direction: .column}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 999px,
+      padding: [8px, 16px],
+      children: n6,
+
+      n6 = text {
+        fill: C.colors.orange,
+        contents: "HTML",
+        font-size: 17,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n9 = frame {
+      layout: {stack: {direction: .column}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 999px,
+      padding: [8px, 16px],
+      children: n8,
+
+      n8 = text {
+        fill: C.colors.blue,
+        contents: "CSS",
+        font-size: 17,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n11 = frame {
+      layout: {stack: {direction: .column}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 999px,
+      padding: [8px, 16px],
+      children: n10,
+
+      n10 = text {
+        fill: C.colors.pink,
+        contents: "PHP",
+        font-size: 17,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n13 = frame {
+      layout: {stack: {direction: .column}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 999px,
+      padding: [8px, 16px],
+      children: n12,
+
+      n12 = text {
+        fill: C.colors.yellow,
+        contents: "JS",
+        font-size: 17,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+
+    n15 = frame {
+      layout: {stack: {direction: .column}},
+      fill: C.colors.card,
+      border: {color: C.colors.line, width: 2px},
+      corner-radius: 999px,
+      padding: [8px, 16px],
+      children: n14,
+
+      n14 = text {
+        fill: C.colors.red,
+        contents: "Rust",
+        font-size: 17,
+        font-family: "JetBrains Mono",
+        font-style: "Bold"
+      }
+    }
+  }
+
+  n18 = asset {
+    left: 820px,
+    top: 150px,
+    width: 500px,
+    height: 600px,
+    contents: a_pose_01_idle
+  }
+
+  n20 = frame {
+    left: 1090px,
+    top: 90px,
+    layout: {stack: {direction: .column}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    corner-radius: 20px,
+    padding: [16px, 20px],
+    children: n19,
+
+    n19 = text {
+      fill: C.colors.white,
+      contents: "Oh. Another human.\nFine, come in.",
+      font-size: 20,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n21 = asset {
+    left: 760px,
+    top: 300px,
+    width: 90px,
+    height: 90px,
+    contents: a_fire_burning
+  }
+
+  n22 = asset {
+    left: 1290px,
+    top: 420px,
+    width: 70px,
+    height: 70px,
+    contents: a_heart_full
+  }
+
+  n23 = asset {
+    left: 1260px,
+    top: 250px,
+    width: 80px,
+    height: 80px,
+    contents: a_gem
+  }
+
+  n24 = asset {
+    left: 780px,
+    top: 520px,
+    width: 80px,
+    height: 80px,
+    contents: a_xp_bolt
+  }
+}

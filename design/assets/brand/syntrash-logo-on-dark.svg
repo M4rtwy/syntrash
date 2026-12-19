@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 847 250" width="847" height="250" role="img" aria-label="Syntrash logo">
+  <title>Syntrash logo</title>
+  <g transform="translate(0 0) scale(0.95)">
+  <rect width="256" height="256" rx="58" fill="#A6F434"/>
+  <g transform="translate(128 134) scale(0.98) rotate(-5) translate(-128 -140)">
+    <!-- ears -->
+    <g id="ear-l">
+      <path d="M44 120 L48 46 Q50 34 62 40 L116 80 Q80 84 44 120Z" fill="#D5D9E2"/>
+      <path d="M58 100 L60 62 L94 82 Q74 86 58 100Z" fill="#12121C"/>
+    </g>
+    <g transform="translate(256 0) scale(-1 1)">
+      <path d="M44 120 L48 46 Q50 34 62 40 L116 80 Q80 84 44 120Z" fill="#D5D9E2"/>
+      <path d="M58 100 L60 62 L94 82 Q74 86 58 100Z" fill="#12121C"/>
+    </g>
+    <circle cx="207" cy="42" r="10" fill="#A6F434"/>
+    <!-- head with cheek tufts -->
+    <path d="M128 84 C175 84 212 108 218 146 L238 160 L214 172 L224 194 L196 190 C182 208 156 222 128 222 C100 222 74 208 60 190 L32 194 L42 172 L18 160 L38 146 C44 108 81 84 128 84Z" fill="#D5D9E2"/>
+    <path d="M128 86 L119 112 L128 128 L137 112Z" fill="#A3ABBD"/>
+    <!-- bandit mask -->
+    <path d="M44 140 C66 114 102 118 128 134 C154 118 190 114 212 140 C206 172 170 182 148 162 C138 154 118 154 108 162 C86 182 50 172 44 140Z" fill="#12121C"/>
+    <!-- muzzle -->
+    <ellipse cx="128" cy="188" rx="32" ry="24" fill="#F6F7FA"/>
+    <path d="M113 168 Q128 160 143 168 Q141 181 128 185 Q115 181 113 168Z" fill="#12121C"/>
+    <path d="M110 196 Q122 205 134 198 Q145 192 150 184" fill="none" stroke="#12121C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- unimpressed half-moon eyes -->
+    <defs>
+      <clipPath id="eye-l"><path d="M77 148 A19 17 0 0 0 115 148Z"/></clipPath>
+      <clipPath id="eye-r"><path d="M141 148 A19 17 0 0 0 179 148Z"/></clipPath>
+    </defs>
+    <path d="M77 148 A19 17 0 0 0 115 148Z" fill="#F6F7FA"/>
+    <path d="M141 148 A19 17 0 0 0 179 148Z" fill="#F6F7FA"/>
+    <circle cx="107" cy="152" r="7.5" fill="#12121C" clip-path="url(#eye-l)"/>
+    <circle cx="171" cy="152" r="7.5" fill="#12121C" clip-path="url(#eye-r)"/>
+    <!-- brows: one flat, one raised -->
+    <path d="M78 128 L112 130" stroke="#D5D9E2" stroke-width="6" stroke-linecap="round"/>
+    <path d="M144 124 L180 112" stroke="#D5D9E2" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  </g>
+  <g transform="translate(285 82) scale(1.0)" fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 12 C40 -2 8 -2 8 16 C8 34 48 28 48 47 C48 67 14 68 6 54" transform="translate(0 0)" stroke="#F6F7FA"/>
+    <path d="M6 0 L28 46 M50 0 L22 64 C16 76 8 78 2 76" transform="translate(70 0)" stroke="#F6F7FA"/>
+    <path d="M8 0 V64 M8 26 C14 0 50 -4 50 26 V64" transform="translate(140 0)" stroke="#F6F7FA"/>
+    <path d="M24 -16 V48 C24 62 34 67 46 62 M6 8 H44" transform="translate(212 0)" stroke="#A6F434"/>
+    <path d="M8 0 V64 M8 28 C12 8 30 0 46 8" transform="translate(276 0)" stroke="#A6F434"/>
+    <path d="M26 8 C10 8 6 22 6 36 C6 52 14 64 28 64 C42 64 48 52 48 36 C48 22 42 8 26 8 M48 4 V64" transform="translate(340 0)" stroke="#A6F434"/>
+    <path d="M48 12 C40 -2 8 -2 8 16 C8 34 48 28 48 47 C48 67 14 68 6 54" transform="translate(412 0)" stroke="#A6F434"/>
+    <path d="M8 -22 V64 M8 26 C14 0 50 -4 50 26 V64" transform="translate(482 0)" stroke="#A6F434"/>
+  </g>
+</svg>

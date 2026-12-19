@@ -1,0 +1,269 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+use "fonts/JetBrainsMono.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/poses/pose-08-thinking.svg" as a_pose_08_thinking
+
+lessonBlocks = frame {
+  doc: "Build the line from code blocks. Faded chips are already placed.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [
+    n226,
+    n227,
+    n228,
+    n229,
+    n230,
+    n233,
+    n231,
+    n238,
+    n239,
+    n237,
+    n244,
+    n250,
+    bottomBar
+  ],
+
+  n226 = text {
+    left: 60px,
+    top: 14px,
+    fill: C.colors.muted,
+    contents: "×",
+    font-size: 48,
+    font-family: "Fredoka",
+    font-style: "Medium"
+  }
+
+  n227 = frame : ui.progressBar {
+    left: 140px,
+    top: 39px,
+    width: 1000px,
+
+    progressFill {
+      width: 55%
+    }
+  }
+
+  n228 = frame : ui.statPill {
+    left: 1228px,
+    top: 24px,
+    fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+    pillValue {
+      fill[0].color: C.colors.red,
+      contents: "5"
+    }
+
+    pillIcon {
+      contents: a_heart_full
+    }
+  }
+
+  n229 = text {
+    left: 460px,
+    top: 118px,
+    fill: C.colors.white,
+    contents: "Build the line of code",
+    font-size: 36,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n230 = text {
+    left: 460px,
+    top: 172px,
+    fill: C.colors.fur,
+    contents: "Tap the pieces in the right order.",
+    font-size: 21,
+    font-family: "Nunito",
+    font-style: "Bold"
+  }
+
+  n233 = frame {
+    left: 170px,
+    top: 210px,
+    layout: {stack: {direction: .column}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    corner-radius: 18px,
+    padding: [12px, 16px],
+    children: n232,
+
+    n232 = text {
+      fill: C.colors.white,
+      contents: "Make it shout.\nOkay, not shout.",
+      font-size: 17,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n231 = asset {
+    left: 120px,
+    top: 250px,
+    width: 220px,
+    height: 264px,
+    contents: a_pose_08_thinking
+  }
+
+  n238 = frame {
+    left: 460px,
+    top: 372px,
+    width: 760px,
+    height: 2px,
+    fill: C.colors.line
+  }
+
+  n239 = frame {
+    left: 460px,
+    top: 442px,
+    width: 760px,
+    height: 2px,
+    fill: C.colors.line
+  }
+
+  n237 = frame {
+    left: 460px,
+    top: 270px,
+    width: 760px,
+    height: 100px,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [n234, n235, n236],
+
+    n234 = frame : ui.codeChip {
+      codeChipText {
+        contents: "<h1>"
+      }
+    }
+
+    n235 = frame : ui.codeChip {
+      codeChipText {
+        contents: "Hello"
+      }
+    }
+
+    n236 = frame : ui.codeChip {
+      codeChipText {
+        contents: "</h1>"
+      }
+    }
+  }
+
+  n244 = frame {
+    left: 460px,
+    top: 480px,
+    layout: {stack: {item-gap: 12px}},
+    children: [n240, n241, n242, n243],
+
+    n240 = frame : ui.codeChip {
+      codeChipText {
+        contents: "</p>"
+      }
+    }
+
+    n241 = frame : ui.codeChip {
+      codeChipText {
+        contents: "<p>"
+      }
+    }
+
+    n242 = frame : ui.codeChip {
+      codeChipText {
+        contents: "<h2>"
+      }
+    }
+
+    n243 = frame : ui.codeChip {
+      codeChipText {
+        contents: "World"
+      }
+    }
+  }
+
+  n250 = frame {
+    left: 460px,
+    top: 560px,
+    layout: {stack: {item-gap: 12px}},
+    children: [n245, n246, n247, n248, n249],
+
+    n245 = frame : ui.codeChip {
+      opacity: 0.35,
+
+      codeChipText {
+        contents: "<h1>"
+      }
+    }
+
+    n246 = frame : ui.codeChip {
+      opacity: 0.35,
+
+      codeChipText {
+        contents: "Hello"
+      }
+    }
+
+    n247 = frame : ui.codeChip {
+      opacity: 0.35,
+
+      codeChipText {
+        contents: "</h1>"
+      }
+    }
+
+    n248 = frame : ui.codeChip {
+      codeChipText {
+        contents: "<b>"
+      }
+    }
+
+    n249 = frame : ui.codeChip {
+      codeChipText {
+        contents: "</b>"
+      }
+    }
+  }
+
+  bottomBar = frame {
+    left: 0px,
+    top: 760px,
+    width: 1440px,
+    height: 140px,
+    fill: C.colors.card,
+    children: [n251, n252, n253],
+
+    n251 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n252 = frame : ui.btnSecondary {
+      left: 220px,
+      top: 46px,
+      width: 180px,
+
+      btnSecondaryLabel {
+        contents: "SKIP"
+      }
+    }
+
+    n253 = frame : ui.btnPrimary {
+      left: 1000px,
+      top: 44px,
+      width: 220px,
+
+      btnPrimaryLabel {
+        contents: "CHECK"
+      }
+    }
+  }
+}

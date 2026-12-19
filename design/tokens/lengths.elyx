@@ -1,0 +1,9 @@
+export lengths = tokens {
+  radius-s: 10,
+  radius-m: 16,
+  radius-l: 24,
+  space-s: 8,
+  space-m: 16,
+  space-l: 24,
+  space-xl: 40
+}

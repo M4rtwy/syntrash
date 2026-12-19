@@ -1,0 +1,243 @@
+use "fonts/Fredoka.ttf"
+use "fonts/JetBrainsMono.ttf"
+
+import "tokens/colors.elyx" as C
+import "assets/icons/fire-burning.svg" as iconFire
+import "assets/icons/home.svg" as iconHome
+
+// Components library: buttons, pills, nav items, answers, progress, cards.
+export btnPrimary = frame {
+  left: 0px,
+  top: 0px,
+  layout: {
+    stack: {justify-content: .center, align-items: .center, item-gap: 8px}
+  },
+  fill: C.colors.lime,
+  shadow: {
+    drop-shadow: {
+      color: C.colors.lime-deep,
+      offset: point(0px, 5px),
+      blur-radius: 0px
+    }
+  },
+  corner-radius: 16px,
+  padding: [16px, 32px],
+  children: btnPrimaryLabel,
+
+  btnPrimaryLabel = text {
+    fill: C.colors.ink,
+    contents: "CONTINUE",
+    font-size: 17,
+    font-family: "Fredoka",
+    font-style: "SemiBold",
+    letter-spacing: 6%
+  }
+}
+
+export btnSecondary = frame {
+  left: 0px,
+  top: 120px,
+  layout: {
+    stack: {justify-content: .center, align-items: .center, item-gap: 8px}
+  },
+  fill: C.colors.card-hi,
+  border: {color: C.colors.line, width: 2px},
+  shadow: {
+    drop-shadow: {
+      color: C.colors.line,
+      offset: point(0px, 4px),
+      blur-radius: 0px
+    }
+  },
+  corner-radius: 16px,
+  padding: [14px, 30px],
+  children: btnSecondaryLabel,
+
+  btnSecondaryLabel = text {
+    fill: C.colors.fur,
+    contents: "SKIP",
+    font-size: 17,
+    font-family: "Fredoka",
+    font-style: "SemiBold",
+    letter-spacing: 6%
+  }
+}
+
+export statPill = frame {
+  left: 0px,
+  top: 240px,
+  layout: {stack: {align-items: .center, item-gap: 8px}},
+  corner-radius: 16px,
+  padding: [6px, 12px],
+  children: [pillIcon, pillValue],
+
+  pillIcon = asset {
+    width: 34px,
+    height: 34px,
+    contents: iconFire
+  }
+
+  pillValue = text {
+    fill: C.colors.orange,
+    contents: "7",
+    font-size: 22,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+}
+
+export navItem = frame {
+  left: 0px,
+  top: 330px,
+  layout: {stack: {align-items: .center, item-gap: 16px}},
+  border: {color: .transparent, width: 2px},
+  corner-radius: 16px,
+  padding: [10px, 16px],
+  children: [navIcon, navLabel],
+
+  navIcon = asset {
+    width: 36px,
+    height: 36px,
+    contents: iconHome
+  }
+
+  navLabel = text {
+    fill: C.colors.muted,
+    contents: "LEARN",
+    font-size: 16,
+    font-family: "Fredoka",
+    font-style: "SemiBold",
+    letter-spacing: 6%
+  }
+}
+
+export answerOption = frame {
+  left: 0px,
+  top: 440px,
+  width: 560px,
+  layout: {stack: {align-items: .center, item-gap: 16px}},
+  fill: C.colors.card,
+  border: {color: C.colors.line, width: 2px},
+  shadow: {
+    drop-shadow: {
+      color: C.colors.line,
+      offset: point(0px, 4px),
+      blur-radius: 0px
+    }
+  },
+  corner-radius: 16px,
+  padding: [16px, 18px],
+  children: [answerKey, answerText],
+
+  answerKey = frame {
+    width: 38px,
+    height: 38px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    border: {color: C.colors.line, width: 2px},
+    corner-radius: 10px,
+    children: answerKeyText,
+
+    answerKeyText = text {
+      fill: C.colors.muted,
+      contents: "1",
+      font-size: 18,
+      font-family: "Fredoka",
+      font-style: "Bold"
+    }
+  }
+
+  answerText = text {
+    fill: C.colors.white,
+    contents: "<h1>",
+    font-size: 20,
+    font-family: "JetBrains Mono",
+    font-style: "Bold"
+  }
+}
+
+export progressBar = frame {
+  left: 0px,
+  top: 580px,
+  width: 100%,
+  height: 18px,
+  fill: C.colors.card-hi,
+  corner-radius: 9px,
+  children: progressFill,
+
+  progressFill = frame {
+    left: 0px,
+    top: 0px,
+    width: 40%,
+    height: 18px,
+    fill: C.colors.lime,
+    corner-radius: 9px
+  }
+}
+
+export card = frame {
+  left: 0px,
+  top: 660px,
+  width: 360px,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  fill: C.colors.card,
+  border: {color: C.colors.line, width: 2px},
+  corner-radius: 20px,
+  padding: 20px,
+  children: cardTitle,
+
+  cardTitle = text {
+    fill: C.colors.white,
+    contents: "Card title",
+    font-size: 22,
+    font-family: "Fredoka",
+    font-style: "SemiBold"
+  }
+}
+
+export codeBlock = frame {
+  left: 0px,
+  top: 860px,
+  width: 560px,
+  layout: {stack: {direction: .column}},
+  fill: rgb(5.098%, 5.098%, 8.6275%),
+  border: {color: C.colors.line, width: 2px},
+  corner-radius: 16px,
+  padding: 22px,
+  children: codeText,
+
+  codeText = text {
+    width: 100%,
+    fill: C.colors.fur,
+    contents: "<h1>Hello</h1>",
+    font-size: 20,
+    font-family: "JetBrains Mono",
+    font-style: "Medium",
+    line-height: 1.5
+  }
+}
+
+export codeChip = frame {
+  left: 0px,
+  top: 1060px,
+  layout: {stack: {align-items: .center}},
+  fill: C.colors.card-hi,
+  border: {color: C.colors.line, width: 2px},
+  shadow: {
+    drop-shadow: {
+      color: C.colors.line,
+      offset: point(0px, 4px),
+      blur-radius: 0px
+    }
+  },
+  corner-radius: 12px,
+  padding: [10px, 16px],
+  children: codeChipText,
+
+  codeChipText = text {
+    fill: C.colors.white,
+    contents: "<h1>",
+    font-size: 18,
+    font-family: "JetBrains Mono",
+    font-style: "Bold"
+  }
+}

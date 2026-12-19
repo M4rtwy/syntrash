@@ -1,0 +1,242 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/day-done.svg" as a_day_done
+import "assets/icons/fire-big.svg" as a_fire_big
+import "assets/poses/pose-11-streak-fire.svg" as a_pose_11_streak_fire
+
+streakExtended = frame {
+  doc: "Shown after the first lesson of the day extends the streak.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n335, n336, n337, n338, n360, n364, n363],
+
+  n335 = frame {
+    left: 520px,
+    top: 40px,
+    width: 400px,
+    height: 400px,
+    fill: {
+      radial-gradient: {
+        stops: [
+          stop(0%, rgb(100%, 54.1176%, 12.1569%, 33%)),
+          stop(100%, rgb(100%, 54.1176%, 12.1569%, 0%))
+        ]
+      }
+    },
+    corner-radius: 200px
+  }
+
+  n336 = asset {
+    left: 590px,
+    top: 70px,
+    width: 260px,
+    height: 260px,
+    contents: a_fire_big
+  }
+
+  n337 = text {
+    left: 0px,
+    top: 350px,
+    width: 1440px,
+    fill: C.colors.orange,
+    contents: "7 day streak!",
+    font-size: 76,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n338 = text {
+    left: 0px,
+    top: 450px,
+    width: 1440px,
+    fill: C.colors.fur,
+    contents: "You learned something today. The raccoon is shocked.",
+    font-size: 22,
+    font-family: "Nunito",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n360 = frame {
+    left: 345px,
+    top: 520px,
+    layout: {stack: {item-gap: 14px}},
+    children: [n341, n344, n347, n350, n353, n356, n359],
+
+    n341 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n340, n339],
+
+      n340 = text {
+        fill: C.colors.muted,
+        contents: "M",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n339 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n344 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n343, n342],
+
+      n343 = text {
+        fill: C.colors.muted,
+        contents: "T",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n342 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n347 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n346, n345],
+
+      n346 = text {
+        fill: C.colors.muted,
+        contents: "W",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n345 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n350 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n349, n348],
+
+      n349 = text {
+        fill: C.colors.muted,
+        contents: "T",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n348 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n353 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n352, n351],
+
+      n352 = text {
+        fill: C.colors.muted,
+        contents: "F",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n351 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n356 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n355, n354],
+
+      n355 = text {
+        fill: C.colors.muted,
+        contents: "S",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n354 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+
+    n359 = frame {
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      children: [n358, n357],
+
+      n358 = text {
+        fill: C.colors.orange,
+        contents: "S",
+        font-size: 18,
+        font-family: "Nunito",
+        font-style: "Bold"
+      }
+
+      n357 = asset {
+        width: 72px,
+        height: 72px,
+        contents: a_day_done
+      }
+    }
+  }
+
+  n364 = asset {
+    left: 1050px,
+    top: 300px,
+    width: 190px,
+    height: 228px,
+    contents: a_pose_11_streak_fire
+  }
+
+  n363 = frame {
+    left: 0px,
+    top: 760px,
+    width: 1440px,
+    height: 140px,
+    fill: C.colors.card,
+    children: [n361, n362],
+
+    n361 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n362 = frame : ui.btnPrimary {
+      left: 520px,
+      top: 44px,
+      width: 400px,
+
+      btnPrimaryLabel {
+        contents: "CONTINUE"
+      }
+    }
+  }
+}

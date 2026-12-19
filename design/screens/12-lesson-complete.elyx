@@ -1,0 +1,216 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/xp-bolt.svg" as a_xp_bolt
+import "assets/icons/gems-pile.svg" as a_gems_pile
+import "assets/poses/pose-03-celebrate.svg" as a_pose_03_celebrate
+import "assets/icons/sparkle.svg" as a_sparkle
+import "assets/icons/target.svg" as a_target
+import "assets/icons/timer.svg" as a_timer
+
+lessonComplete = frame {
+  doc: "End of lesson summary.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n332, n333, n310, n311, n327, n331],
+
+  n332 = asset {
+    left: 420px,
+    top: 120px,
+    width: 120px,
+    height: 120px,
+    contents: a_sparkle
+  }
+
+  n333 = asset {
+    left: 900px,
+    top: 160px,
+    width: 120px,
+    height: 120px,
+    contents: a_gems_pile
+  }
+
+  n310 = asset {
+    left: 560px,
+    top: 50px,
+    width: 320px,
+    height: 384px,
+    contents: a_pose_03_celebrate
+  }
+
+  n311 = text {
+    left: 0px,
+    top: 450px,
+    width: 1440px,
+    fill: C.colors.lime,
+    contents: "Lesson complete!",
+    font-size: 56,
+    font-family: "Fredoka",
+    font-style: "Bold",
+    align: .center
+  }
+
+  n327 = frame {
+    left: 420px,
+    top: 540px,
+    layout: {stack: {item-gap: 20px}},
+    children: [n316, n321, n326],
+
+    n316 = frame {
+      width: 220px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      fill: C.colors.card,
+      border: {color: C.colors.yellow, width: 2px},
+      corner-radius: 18px,
+      padding: [16px, 12px],
+      children: [n312, n315],
+
+      n312 = text {
+        fill: C.colors.yellow,
+        contents: "TOTAL XP",
+        font-size: 14,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 10%
+      }
+
+      n315 = frame {
+        layout: {stack: {align-items: .center, item-gap: 8px}},
+        children: [n313, n314],
+
+        n313 = asset {
+          width: 40px,
+          height: 40px,
+          contents: a_xp_bolt
+        }
+
+        n314 = text {
+          fill: C.colors.yellow,
+          contents: "+15",
+          font-size: 36,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n321 = frame {
+      width: 220px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      fill: C.colors.card,
+      border: {color: C.colors.lime, width: 2px},
+      corner-radius: 18px,
+      padding: [16px, 12px],
+      children: [n317, n320],
+
+      n317 = text {
+        fill: C.colors.lime,
+        contents: "ACCURACY",
+        font-size: 14,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 10%
+      }
+
+      n320 = frame {
+        layout: {stack: {align-items: .center, item-gap: 8px}},
+        children: [n318, n319],
+
+        n318 = asset {
+          width: 40px,
+          height: 40px,
+          contents: a_target
+        }
+
+        n319 = text {
+          fill: C.colors.lime,
+          contents: "90%",
+          font-size: 36,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+    }
+
+    n326 = frame {
+      width: 220px,
+      layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+      fill: C.colors.card,
+      border: {color: C.colors.blue, width: 2px},
+      corner-radius: 18px,
+      padding: [16px, 12px],
+      children: [n322, n325],
+
+      n322 = text {
+        fill: C.colors.blue,
+        contents: "TIME",
+        font-size: 14,
+        font-family: "Nunito",
+        font-style: "Bold",
+        letter-spacing: 10%
+      }
+
+      n325 = frame {
+        layout: {stack: {align-items: .center, item-gap: 8px}},
+        children: [n323, n324],
+
+        n323 = asset {
+          width: 40px,
+          height: 40px,
+          contents: a_timer
+        }
+
+        n324 = text {
+          fill: C.colors.blue,
+          contents: "2:41",
+          font-size: 36,
+          font-family: "Fredoka",
+          font-style: "Bold"
+        }
+      }
+    }
+  }
+
+  n331 = frame {
+    left: 0px,
+    top: 760px,
+    width: 1440px,
+    height: 140px,
+    fill: C.colors.card,
+    children: [n328, n329, n330],
+
+    n328 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n329 = frame : ui.btnSecondary {
+      left: 220px,
+      top: 46px,
+      width: 280px,
+
+      btnSecondaryLabel {
+        contents: "REVIEW MISTAKES"
+      }
+    }
+
+    n330 = frame : ui.btnPrimary {
+      left: 980px,
+      top: 44px,
+      width: 240px,
+
+      btnPrimaryLabel {
+        contents: "CONTINUE"
+      }
+    }
+  }
+}

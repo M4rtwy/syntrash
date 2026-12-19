@@ -1,0 +1,127 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/gem.svg" as a_gem
+import "assets/icons/heart-broken.svg" as a_heart_broken
+import "assets/icons/heart-refill.svg" as a_heart_refill
+import "assets/poses/pose-13-shocked.svg" as a_pose_13_shocked
+
+heartsOut = frame {
+  doc: "No hearts left. Practice, refill with gems or quit.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n561, n571, n572],
+
+  n561 = frame {
+    left: 0px,
+    top: 0px,
+    width: 1440px,
+    height: 900px,
+    fill: C.colors.ink
+  }
+
+  n571 = frame {
+    left: 420px,
+    top: 100px,
+    width: 600px,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 20px}},
+    fill: C.colors.card,
+    border: {color: C.colors.line, width: 2px},
+    corner-radius: 28px,
+    padding: 40px,
+    children: [n562, n563, n564, n565, n569, n570],
+
+    n562 = asset {
+      width: 150px,
+      height: 150px,
+      contents: a_heart_broken
+    }
+
+    n563 = text {
+      fill: C.colors.white,
+      contents: "You ran out of hearts",
+      font-size: 40,
+      font-family: "Fredoka",
+      font-style: "Bold"
+    }
+
+    n564 = text {
+      fill: C.colors.fur,
+      contents: "Every wrong answer costs a heart.\nThe raccoon takes no responsibility.",
+      font-size: 20,
+      font-family: "Nunito",
+      font-style: "Bold",
+      align: .center
+    }
+
+    n565 = frame : ui.btnPrimary {
+      width: 480px,
+
+      btnPrimaryLabel {
+        contents: "PRACTICE TO EARN HEARTS"
+      }
+    }
+
+    n569 = frame {
+      width: 480px,
+      layout: {
+        stack: {justify-content: .center, align-items: .center, item-gap: 10px}
+      },
+      fill: C.colors.card-hi,
+      border: {color: C.colors.blue, width: 2px},
+      shadow: {
+        drop-shadow: {
+          color: C.colors.blue,
+          offset: point(0px, 4px),
+          blur-radius: 0px
+        }
+      },
+      corner-radius: 16px,
+      padding: [14px, 20px],
+      children: [n566, n567, n568],
+
+      n566 = asset {
+        width: 32px,
+        height: 32px,
+        contents: a_heart_refill
+      }
+
+      n567 = text {
+        fill: C.colors.blue,
+        contents: "REFILL FOR 350",
+        font-size: 17,
+        font-family: "Fredoka",
+        font-style: "SemiBold",
+        letter-spacing: 6%
+      }
+
+      n568 = asset {
+        width: 28px,
+        height: 28px,
+        contents: a_gem
+      }
+    }
+
+    n570 = frame : ui.btnSecondary {
+      width: 480px,
+
+      btnSecondaryLabel {
+        contents: "QUIT LESSON"
+      }
+    }
+  }
+
+  n572 = asset {
+    left: 1080px,
+    top: 560px,
+    width: 190px,
+    height: 228px,
+    contents: a_pose_13_shocked
+  }
+}

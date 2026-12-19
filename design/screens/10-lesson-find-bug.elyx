@@ -1,0 +1,256 @@
+use "fonts/Fredoka.ttf"
+use "fonts/Nunito.ttf"
+use "fonts/JetBrainsMono.ttf"
+
+import "tokens/colors.elyx" as C
+import "components/ui.elyx" as ui
+import "assets/icons/heart-full.svg" as a_heart_full
+import "assets/icons/bug.svg" as a_bug
+import "assets/icons/hint.svg" as a_hint
+import "assets/poses/pose-18-bug-hunt.svg" as a_pose_18_bug_hunt
+
+lessonFindBug = frame {
+  doc: "Tap the line with the bug.",
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: C.colors.ink,
+  overflow: .clip,
+  children: [n256, n257, n258, n259, n272, n273, n276, n277, bottomBar],
+
+  n256 = text {
+    left: 60px,
+    top: 14px,
+    fill: C.colors.muted,
+    contents: "×",
+    font-size: 48,
+    font-family: "Fredoka",
+    font-style: "Medium"
+  }
+
+  n257 = frame : ui.progressBar {
+    left: 140px,
+    top: 39px,
+    width: 1000px,
+
+    progressFill {
+      width: 70%
+    }
+  }
+
+  n258 = frame : ui.statPill {
+    left: 1228px,
+    top: 24px,
+    fill[0].color: rgb(100%, 30.1961%, 36.8627%, 13%),
+
+    pillValue {
+      fill[0].color: C.colors.red,
+      contents: "5"
+    }
+
+    pillIcon {
+      contents: a_heart_full
+    }
+  }
+
+  n259 = text {
+    left: 360px,
+    top: 110px,
+    fill: C.colors.white,
+    contents: "Tap the line with the bug",
+    font-size: 36,
+    font-family: "Fredoka",
+    font-style: "Bold"
+  }
+
+  n272 = frame {
+    left: 360px,
+    top: 200px,
+    width: 720px,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    fill: rgb(5.098%, 5.098%, 8.6275%),
+    border: {color: C.colors.line, width: 2px},
+    corner-radius: 16px,
+    padding: 22px,
+    children: [n262, n265, n268, n271],
+
+    n262 = frame {
+      width: 680px,
+      layout: {stack: {align-items: .center, item-gap: 18px}},
+      fill: .transparent,
+      border: {color: .transparent, width: 2px},
+      corner-radius: 10px,
+      padding: [8px, 14px],
+      children: [n260, n261],
+
+      n260 = text {
+        fill: C.colors.muted,
+        contents: "1",
+        font-size: 18,
+        font-family: "JetBrains Mono",
+        font-style: "Medium"
+      }
+
+      n261 = text {
+        fill: C.colors.white,
+        contents: "<ul>",
+        font-size: 22,
+        font-family: "JetBrains Mono",
+        font-style: "Medium"
+      }
+    }
+
+    n265 = frame {
+      width: 680px,
+      layout: {stack: {align-items: .center, item-gap: 18px}},
+      fill: rgb(100%, 30.1961%, 36.8627%, 13%),
+      border: {color: C.colors.red, width: 2px},
+      corner-radius: 10px,
+      padding: [8px, 14px],
+      children: [n263, n264],
+
+      n263 = text {
+        fill: C.colors.muted,
+        contents: "2",
+        font-size: 18,
+        font-family: "JetBrains Mono",
+        font-style: "Medium"
+      }
+
+      n264 = text {
+        fill: C.colors.white,
+        contents: "  <li>Learn HTML<li>",
+        font-size: 22,
+        font-family: "JetBrains Mono",
+        font-style: "Medium"
+      }
+    }
+
+    n268 = frame {
+      width: 680px,
+      layout: {stack: {align-items: .center, item-gap: 18px}},
+      fill: .transparent,
+      border: {color: .transparent, width: 2px},
+      corner-radius: 10px,
+      padding: [8px, 14px],
+      children: [n266, n267],
+
+      n266 = text {
+        fill: C.colors.muted,
+        contents: "3",
+        font-size: 18,
+        font-family: "JetBrains Mono",
+        font-style: "Medium"
+      }
+
+      n267 = text {
+        fill: C.colors.white,
+        contents: "  <li>Learn CSS</li>",
+        font-size: 22,
+        font-family: "JetBrains Mono",
+        font-style: "Medium"
+      }
+    }
+
+    n271 = frame {
+      width: 680px,
+      layout: {stack: {align-items: .center, item-gap: 18px}},
+      fill: .transparent,
+      border: {color: .transparent, width: 2px},
+      corner-radius: 10px,
+      padding: [8px, 14px],
+      children: [n269, n270],
+
+      n269 = text {
+        fill: C.colors.muted,
+        contents: "4",
+        font-size: 18,
+        font-family: "JetBrains Mono",
+        font-style: "Medium"
+      }
+
+      n270 = text {
+        fill: C.colors.white,
+        contents: "</ul>",
+        font-size: 22,
+        font-family: "JetBrains Mono",
+        font-style: "Medium"
+      }
+    }
+  }
+
+  n273 = asset {
+    left: 940px,
+    top: 150px,
+    width: 120px,
+    height: 120px,
+    contents: a_bug
+  }
+
+  n276 = frame {
+    left: 360px,
+    top: 500px,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [n274, n275],
+
+    n274 = asset {
+      width: 44px,
+      height: 44px,
+      contents: a_hint
+    }
+
+    n275 = text {
+      fill: C.colors.fur,
+      contents: "Every tag needs to be closed.",
+      font-size: 20,
+      font-family: "Nunito",
+      font-style: "Bold"
+    }
+  }
+
+  n277 = asset {
+    left: 100px,
+    top: 420px,
+    width: 220px,
+    height: 264px,
+    contents: a_pose_18_bug_hunt
+  }
+
+  bottomBar = frame {
+    left: 0px,
+    top: 760px,
+    width: 1440px,
+    height: 140px,
+    fill: C.colors.card,
+    children: [n278, n279, n280],
+
+    n278 = frame {
+      left: 0px,
+      top: 0px,
+      width: 1440px,
+      height: 2px,
+      fill: C.colors.line
+    }
+
+    n279 = frame : ui.btnSecondary {
+      left: 220px,
+      top: 46px,
+      width: 180px,
+
+      btnSecondaryLabel {
+        contents: "SKIP"
+      }
+    }
+
+    n280 = frame : ui.btnPrimary {
+      left: 1000px,
+      top: 44px,
+      width: 220px,
+
+      btnPrimaryLabel {
+        contents: "CHECK"
+      }
+    }
+  }
+}

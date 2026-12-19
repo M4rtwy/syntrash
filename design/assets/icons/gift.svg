@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><radialGradient id="gO"><stop offset="0" stop-color="#FF8A1F" stop-opacity=".85"/><stop offset="1" stop-color="#FF8A1F" stop-opacity="0"/></radialGradient><radialGradient id="gB"><stop offset="0" stop-color="#3D6BFF" stop-opacity=".85"/><stop offset="1" stop-color="#3D6BFF" stop-opacity="0"/></radialGradient><radialGradient id="gY"><stop offset="0" stop-color="#FFD23F" stop-opacity=".85"/><stop offset="1" stop-color="#FFD23F" stop-opacity="0"/></radialGradient></defs><style>
+[class]{transform-box:fill-box;transform-origin:center}
+.flick{transform-origin:50% 100%;}
+.flick2{transform-origin:50% 100%;}
+.spark{opacity:0;}
+.glow{}
+.beat{}
+.twinkle{}
+.bob{}
+.wob{transform-origin:50% 0;}
+.shake{}
+.popin{}
+.spin{}
+.blinkc{}
+.ring{}
+.hop{}
+.crawl{}
+.wig{}
+.shine{}
+.drift{}
+.fall{}
+@keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(.96,1.08)}}
+@keyframes sparkup{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes twinkle{0%,100%{transform:scale(.3);opacity:.4}50%{transform:scale(1.1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes wob{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes shake{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes popin{0%{transform:scale(.6)}20%{transform:scale(1.12)}35%,100%{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blinkc{0%{opacity:1}50%{opacity:0}}
+@keyframes ring{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+@keyframes hop{0%,60%,100%{transform:translateY(0) rotate(0)}75%{transform:translateY(-8px) rotate(-8deg)}}
+@keyframes crawl{0%{transform:translateX(-10px)}100%{transform:translateX(10px)}}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes shine{0%,55%{transform:translateX(-90px)}85%,100%{transform:translateX(90px)}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes fall{0%{transform:translateY(0);opacity:1}100%{transform:translateY(30px);opacity:0}}
+/* streak states */
+.igGray{}
+.igLit{transform-origin:50% 100%;}
+.igSpark{opacity:0;}
+@keyframes igGray{0%,18%{opacity:1}28%,88%{opacity:0}96%,100%{opacity:1}}
+@keyframes igLit{0%,18%{opacity:0;transform:scale(.55)}30%{opacity:1;transform:scale(1.18)}40%{transform:scale(.96)}48%,86%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.8)}}
+@keyframes igSpark{0%,24%{opacity:0;transform:translateY(0) scale(.4)}34%{opacity:1}60%{opacity:0;transform:translateY(-34px) scale(1)}100%{opacity:0}}
+.crkL{}
+.crkR{}
+.crkGlow{}
+@keyframes crkL{0%,22%{transform:translate(0,0) rotate(0);opacity:1}48%,80%{transform:translate(-13px,10px) rotate(-12deg);opacity:1}94%,100%{transform:translate(-20px,34px) rotate(-22deg);opacity:0}}
+@keyframes crkR{0%,22%{transform:translate(0,0) rotate(0);opacity:1}48%,80%{transform:translate(13px,6px) rotate(12deg);opacity:1}94%,100%{transform:translate(20px,30px) rotate(22deg);opacity:0}}
+@keyframes crkGlow{0%,20%{opacity:0}30%,70%{opacity:1}100%{opacity:0}}
+.hbL{}
+.hbR{}
+@keyframes hbL{0%,20%{transform:translate(0,0) rotate(0);opacity:1}45%,80%{transform:translate(-12px,8px) rotate(-14deg)}95%,100%{transform:translate(-16px,36px) rotate(-26deg);opacity:0}}
+@keyframes hbR{0%,20%{transform:translate(0,0) rotate(0);opacity:1}45%,80%{transform:translate(12px,6px) rotate(14deg)}95%,100%{transform:translate(16px,34px) rotate(26deg);opacity:0}}
+.refill{}
+@keyframes refill{0%,10%{transform:translateY(100px)}60%,90%{transform:translateY(0)}100%{transform:translateY(100px)}}
+.iceIn{}
+@keyframes iceIn{0%,12%{transform:scale(.4);opacity:0}30%{transform:scale(1.08);opacity:1}40%,88%{transform:scale(1);opacity:1}100%{opacity:0}}
+</style>
+<g class="hop"><rect x="14" y="52" width="100" height="62" rx="8" fill="#FF7AA8"/><rect x="8" y="38" width="112" height="22" rx="8" fill="#FF93B8"/><rect x="56" y="38" width="16" height="76" fill="#FFD23F"/><path d="M64 38 C40 8 20 28 44 38Z M64 38 C88 8 108 28 84 38Z" fill="#FFD23F"/></g>
+</svg>
