@@ -1,19 +1,12 @@
-// Cloudflare Pages Function: POST /api/subscribe  { email, lang, website }
-// Stores each email once in the WAITLIST KV namespace (key = lowercase email). Read them with:
-//   npx wrangler kv key list --binding WAITLIST --remote
-interface KV {
-  get(key: string): Promise<string | null>;
-  put(key: string, value: string): Promise<void>;
-}
-interface Env {
-  WAITLIST: KV;
-}
-
-const json = (body: unknown, status = 200) =>
+// Cloudflare Pages "advanced mode" worker (copied to dist/_worker.js by Vite).
+// POST /api/subscribe { email, lang, website } stores each email once in the WAITLIST KV namespace
+// (key = lowercase email). Everything else is served as static files, with the single-page-app fallback.
+const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
-export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
-  let data: { email?: unknown; lang?: unknown; website?: unknown };
+async function subscribe(request, env) {
+  if (request.method !== "POST") return json({ ok: false }, 405);
+  let data;
   try {
     data = await request.json();
   } catch {
@@ -30,6 +23,12 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     await env.WAITLIST.put(email, JSON.stringify({ at: new Date().toISOString(), lang }));
   }
   return json({ ok: true });
-};
+}
 
-export const onRequest = async () => json({ ok: false }, 405);
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    if (pathname === "/api/subscribe") return subscribe(request, env);
+    return env.ASSETS.fetch(request);
+  },
+};
