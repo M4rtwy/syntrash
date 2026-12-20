@@ -3,6 +3,7 @@ import { RequireAuth } from "./components/RequireAuth";
 import { RequireCourse } from "./components/RequireCourse";
 import AuthPage from "./pages/AuthPage";
 import Courses from "./pages/Courses";
+import Goal from "./pages/Goal";
 import Guide from "./pages/Guide";
 import Home from "./pages/Home";
 import Leagues from "./pages/Leagues";
@@ -12,6 +13,7 @@ import Profile from "./pages/Profile";
 import Quests from "./pages/Quests";
 import Settings from "./pages/Settings";
 import Shop from "./pages/Shop";
+import Speed from "./pages/Speed";
 import Landing from "./pages/Landing";
 import Lesson, { Placement, Practice } from "./pages/Lesson";
 import WaitlistPage from "./pages/WaitlistPage";
@@ -51,6 +53,8 @@ export default function App() {
             }
           />
           <Route path="/practice" element={<RequireAuth><PracticeHome /></RequireAuth>} />
+          <Route path="/practice/speed" element={<RequireAuth><Speed /></RequireAuth>} />
+          <Route path="/goal" element={<RequireAuth><Goal /></RequireAuth>} />
           <Route path="/practice/:kind" element={<RequireAuth><Practice /></RequireAuth>} />
           <Route path="/leagues" element={<RequireAuth><Leagues /></RequireAuth>} />
           <Route path="/quests" element={<RequireAuth><Quests /></RequireAuth>} />

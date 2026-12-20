@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { icon } from "../assets";
 import { useI18n } from "../i18n/i18n";
-import { dailyQuests, standings } from "../state/game";
+import { dailyGoalXp, dailyQuests, standings } from "../state/game";
+import { GoalRing } from "./rewards";
 import { useProgress } from "../state/progress";
 
 export function SidePanel() {
@@ -11,6 +12,14 @@ export function SidePanel() {
   const you = standings(p, now).find((x) => x.you)!;
   return (
     <div className="side">
+      <section className="card">
+        <h3 className="card__title">{t("side.goal")}</h3>
+        <div className="card__row">
+          <GoalRing value={p.daily.xp} max={dailyGoalXp(p)} />
+          <p>{t("side.goalText", { xp: Math.min(p.daily.xp, 9999), goal: dailyGoalXp(p) })}</p>
+        </div>
+      </section>
+
       <section className="card">
         <h3 className="card__title">{t("side.quests")}</h3>
         <ul className="quests">

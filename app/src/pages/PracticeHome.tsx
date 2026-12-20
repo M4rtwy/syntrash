@@ -33,11 +33,11 @@ export default function PracticeHome() {
             <span>{t("practice.sprintText")}</span>
             <Link className="btn btn--small btn--secondary" to="/practice/gaps">{t("practice.start")}</Link>
           </li>
-          <li className="pcard pcard--soon">
+          <li className="pcard">
             <img src={icon("timer")} alt="" width={64} height={64} />
             <strong>{t("practice.speed")}</strong>
-            <span>{t("practice.speedText")}</span>
-            <span className="pcard__soon">{t("status.soon")}</span>
+            <span>{t("practice.speedText")}{p.bestSpeed > 0 ? ` ${t("speed.best", { n: p.bestSpeed })}` : ""}</span>
+            <Link className="btn btn--small btn--secondary" to="/practice/speed">{t("practice.start")}</Link>
           </li>
         </ul>
         <h2 className="page__h2">{t("practice.weak")}</h2>

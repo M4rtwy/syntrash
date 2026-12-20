@@ -1,7 +1,7 @@
 import { AppShell } from "../components/AppShell";
 import { icon } from "../assets";
 import { useI18n } from "../i18n/i18n";
-import { achievements, displayStreak, LEAGUES } from "../state/game";
+import { accountLevel, achievements, displayStreak, LEAGUES } from "../state/game";
 import { courseById } from "../data/course";
 import { useAuth } from "../state/auth";
 import { useProgress } from "../state/progress";
@@ -10,6 +10,7 @@ export default function Profile() {
   const { t, lang } = useI18n();
   const { user } = useAuth();
   const { progress: p, now } = useProgress();
+  const lvl = accountLevel(p.xp);
   const course = courseById(p.course);
   const level = course ? p.levels[course.id] : undefined;
   const joined = new Date(p.joined + "T12:00:00").toLocaleDateString(lang, { month: "long", year: "numeric" });
@@ -40,6 +41,11 @@ export default function Profile() {
           <div>
             <h1 className="page__title">{user?.name}</h1>
             <p className="page__sub">{t("profile.joined", { date: joined })}</p>
+            <div className="xplevel">
+              <strong>{t("profile.level", { n: lvl.level })}</strong>
+              <div className="bar bar--small" role="progressbar" aria-valuenow={lvl.into} aria-valuemin={0} aria-valuemax={lvl.need}><div className="bar__fill" style={{ width: `${(lvl.into / lvl.need) * 100}%` }} /></div>
+              <span>{t("profile.levelNext", { x: lvl.need - lvl.into, n: lvl.level + 1 })}</span>
+            </div>
             {course && level && <p className="phead__learning">{t("profile.learning", { course: t(course.nameKey), level: t(`level.label.${level}`) })}</p>}
           </div>
         </header>

@@ -45,6 +45,7 @@ Read the saved emails:
 ## Game rules (`src/state/game.ts`)
 
 Plain functions, no React: streaks (a missed day is covered by a streak freeze, else the streak resets), hearts that come back one per 30 minutes,
-XP and gems per lesson, daily and monthly quests, the weekly league (rivals are bots until real players exist), the shop (streak freeze 200, heart refill 350, double XP 100)
+XP and gems per lesson, account levels, a combo bonus, the daily goal, streak repair, daily and monthly quests, the weekly league (rivals are bots until real players exist), the shop (streak freeze 200, heart refill 350, double XP 100)
 and achievements. Run the checks with `node --experimental-strip-types src/state/game.test.ts`.
+Sound effects are synthesised with the Web Audio API (no files) and can be switched off in the settings.
 Progress is kept in the browser (`localStorage`) until real accounts exist.

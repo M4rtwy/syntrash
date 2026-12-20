@@ -37,6 +37,12 @@ export default function Settings() {
             <LanguageSwitch />
           </li>
           <li className="set">
+            <div><strong>{t("settings.sound")}</strong><span>{t("settings.soundText")}</span></div>
+            <button className={`switch${p.settings.sound ? " switch--on" : ""}`} role="switch" aria-checked={p.settings.sound} onClick={() => set({ sound: !p.settings.sound })}>
+              <span />
+            </button>
+          </li>
+          <li className="set">
             <div><strong>{t("settings.lig")}</strong><span>{t("settings.ligText")}</span></div>
             <button className={`switch${p.settings.ligatures ? " switch--on" : ""}`} role="switch" aria-checked={p.settings.ligatures} onClick={() => set({ ligatures: !p.settings.ligatures })}>
               <span />

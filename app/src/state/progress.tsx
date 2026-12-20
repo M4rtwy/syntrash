@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { defaults, normalize, type Progress } from "./game";
+import { setSoundEnabled } from "./sound";
 
 export type { Progress } from "./game";
 
@@ -52,6 +53,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.ligatures = state.p.settings.ligatures ? "on" : "off";
   }, [state.p.settings.ligatures]);
+
+  useEffect(() => {
+    setSoundEnabled(state.p.settings.sound);
+  }, [state.p.settings.sound]);
 
   const commit = useCallback((next: Progress) => {
     const now = Date.now();

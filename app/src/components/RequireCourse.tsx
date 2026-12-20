@@ -9,5 +9,6 @@ export function RequireCourse({ children }: { children: ReactNode }) {
   const course = courseById(progress.course);
   if (!course) return <Navigate to="/courses" replace />;
   if (!progress.levels[course.id]) return <Navigate to={`/level/${course.id}`} replace />;
+  if (!progress.settings.goalSet) return <Navigate to="/goal" replace />;
   return children;
 }

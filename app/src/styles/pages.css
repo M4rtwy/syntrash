@@ -153,3 +153,52 @@ a.pill { text-decoration: none; }
   .onboard__foot { flex-direction: column-reverse; }
 }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* ---------- streak, goal, unit, speed ---------- */
+.week { display: flex; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.week__day { display: grid; justify-items: center; gap: 4px; color: var(--muted); font: 700 14px var(--font-display); }
+.week__day--today { color: var(--orange); }
+.week__ring { display: block; width: 44px; height: 44px; border: 3px solid var(--line); border-radius: 50%; box-sizing: border-box; }
+.week__day--today .week__ring { border-color: var(--orange); }
+.streakflame { width: 150px; height: 150px; animation: flame 1.6s ease-in-out infinite; filter: drop-shadow(0 0 28px rgb(255 138 31 / 0.45)); }
+@keyframes flame { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.06) rotate(2deg); } }
+.end__title--streak { color: var(--orange); font-size: clamp(36px, 7vw, 52px); }
+.end__title--frozen { color: var(--blue); }
+.end__title--gold { color: var(--yellow); }
+.freezecard { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 12px 22px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); text-align: left; }
+.freezecard strong { display: block; }
+.freezecard span { color: var(--muted); font-size: 14px; font-weight: 700; }
+.crown { width: 130px; animation: flame 2s ease-in-out infinite; }
+.stars { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 10px 0 0; padding: 0; list-style: none; }
+.stars li { display: grid; justify-items: center; gap: 4px; min-width: 110px; padding: 12px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); font: 700 14px var(--font-body); }
+.chestimg { margin-top: 10px; }
+.note { margin: 0; padding: 6px 16px; border-radius: 999px; font-weight: 800; }
+.note--goal { background: rgb(255 210 63 / 0.16); color: var(--yellow); }
+.note--level { background: rgb(90 184 255 / 0.16); color: var(--blue); }
+.note--combo { background: rgb(166 244 52 / 0.15); color: var(--lime); }
+.combo { padding: 4px 12px; border-radius: 999px; background: rgb(255 138 31 / 0.18); color: var(--orange); font: 700 15px var(--font-display); animation: pop 0.25s; }
+@keyframes pop { 0% { transform: scale(0.6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.option--correct { animation: pop 0.3s; }
+.option--wrong { animation: shake 0.35s; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+.bottom--correct, .bottom--wrong { animation: slideup 0.22s ease-out; }
+@keyframes slideup { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgb(8 8 14 / 0.72); }
+.overlay--full { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: var(--ink); text-align: center; }
+.overlay__pose { position: absolute; right: 8vw; bottom: 22vh; width: 130px; }
+.overlay__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 24px; }
+.modal { display: grid; justify-items: center; gap: 12px; width: min(440px, 100%); padding: 28px; border: 2px solid var(--line); border-radius: 26px; background: var(--card); text-align: center; }
+.modal h2 { margin: 0; font: 700 28px var(--font-display); }
+.modal p { margin: 0 0 8px; color: var(--muted); font-weight: 700; }
+.modal .btn { width: 100%; text-align: center; }
+
+.lvl--row { justify-content: space-between; }
+.lvl--row em { font-weight: 800; }
+.xplevel { display: grid; gap: 4px; margin: 10px 0 12px; max-width: 320px; }
+.xplevel strong { font: 700 20px var(--font-display); }
+.xplevel span { color: var(--muted); font-size: 13px; font-weight: 700; }
+.bottom--two { justify-content: space-between; }
+.bottom--two .btn { text-decoration: none; }
+.bar__fill--hot { background: var(--red); }
+.speed__score { margin: 18px 0 0; text-align: center; color: var(--muted); font-weight: 800; }

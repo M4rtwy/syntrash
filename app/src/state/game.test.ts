@@ -8,7 +8,7 @@ assert.equal(p.hearts, 5);
 
 // first lesson: streak 1, gems and xp
 let r = g.completeLesson(p, { total: 3, mistakes: 0, course: "html", lessonIndex: 0 }, day1);
-assert.equal(r.p.streak, 1); assert.equal(r.reward.xp, 30); assert.equal(r.reward.gems, 10); assert.equal(g.completedIn(r.p, "html"), 1); assert.equal(g.completedIn(r.p, "css"), 0);
+assert.equal(r.p.streak, 1); assert.equal(r.reward.xp, 30); assert.equal(r.reward.gems, 5 + 5 + g.GOAL_BONUS); // perfect lesson, and the first 30 XP reach the default daily goal assert.equal(g.completedIn(r.p, "html"), 1); assert.equal(g.completedIn(r.p, "css"), 0);
 // a second lesson the same day does not move the streak
 let r2 = g.completeLesson(r.p, { total: 3, mistakes: 1, course: "html", lessonIndex: 1 }, day1 + 3600e3);
 assert.equal(r2.p.streak, 1); assert.equal(r2.p.daysLearned, 1); assert.equal(r2.reward.gems, 5);
@@ -72,4 +72,31 @@ const pr = g.completePractice(g.loseHeart(g.loseHeart(p, day1), day1), 6, day1);
 assert.equal(g.selectCourse(p, "css").course, "css");
 assert.equal(g.setLevel(p, "css", "some").levels.css, "some");
 assert.deepEqual([0, 1, 2, 3, 4, 5].map((n) => g.levelFromScore(n, 5)), ["new", "new", "some", "some", "builder", "builder"]);
+// account levels
+assert.deepEqual(g.accountLevel(0), { level: 1, into: 0, need: 100 });
+assert.equal(g.accountLevel(99).level, 1); assert.equal(g.accountLevel(100).level, 2); assert.equal(g.accountLevel(300).level, 3);
+let lv = g.completeLesson({ ...p, xp: 90 }, { total: 3, mistakes: 0, course: "html", lessonIndex: 0 }, day1);
+assert.equal(lv.reward.levelUp, 2); assert.ok(lv.reward.gems >= 10 + g.LEVEL_BONUS);
+// combo adds XP; the daily goal pays once
+let cb = g.completeLesson(p, { total: 4, mistakes: 0, combo: 4, course: "html", lessonIndex: 0 }, day1);
+assert.equal(cb.reward.xp, 44); assert.ok(cb.reward.goalReached); assert.equal(cb.p.gems, 5 + 5 + g.GOAL_BONUS);
+let again = g.completeLesson(cb.p, { total: 4, mistakes: 0, course: "html", lessonIndex: 0 }, day1 + 1000);
+assert.ok(!again.reward.goalReached);
+// calendar: days practiced and frozen days are remembered
+assert.ok(r3.p.days.includes("2026-12-14") && r3.p.days.includes("2026-12-15"));
+assert.equal(saved.reward.frozen, 1); assert.deepEqual(saved.p.frozenDays, ["2026-12-16"]);
+const wk = g.weekDays(saved.p, day4); assert.deepEqual(wk.map((d) => d.state), ["done", "done", "frozen", "today", "future", "future", "future"].map((x, i) => (i === 3 ? "done" : x)));
+// lost streak: repair costs gems and keeps it, or the streak starts again
+const lost = { ...r3.p, gems: 1000 };
+assert.equal(g.streakLost(lost, day4), 2);
+assert.equal(g.repairCost(2), 130); assert.equal(g.repairCost(12), 500);
+const fixed = g.repairStreak(lost, day4); assert.ok(fixed.ok); assert.equal(fixed.p.gems, 870); assert.equal(g.displayStreak(fixed.p, day4), 2); assert.equal(g.streakLost(fixed.p, day4), 0);
+assert.equal(g.repairStreak({ ...r3.p, gems: 5 }, day4).reason, "gems");
+assert.equal(g.streakLost(g.resetStreak(lost), day4), 0);
+assert.equal(g.completeLesson(g.resetStreak(lost), { total: 3, mistakes: 0, course: "html", lessonIndex: 0 }, day4).p.streak, 1);
+// reward chest once per course
+assert.ok(g.unitComplete(r.p, "html", 1)); assert.ok(!g.unitComplete(r.p, "css", 1));
+const opened = g.claimChest(r.p, "html"); assert.equal(opened.gems, r.p.gems + g.CHEST_GEMS); assert.equal(g.claimChest(opened, "html").gems, opened.gems); assert.ok(!g.unitComplete(opened, "html", 1));
+// speed round
+const sp = g.completeSpeed(p, 12, day1); assert.equal(sp.xp, 36); assert.equal(sp.gems, 2); assert.ok(sp.record); assert.ok(!g.completeSpeed(sp.p, 5, day1).record);
 console.log("game logic: all checks passed");

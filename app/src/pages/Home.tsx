@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { AppShell, useToast } from "../components/AppShell";
 import { CourseSwitcher } from "../components/CourseSwitcher";
 import { LessonPath } from "../components/LessonPath";
+import { StreakOverlays } from "../components/rewards";
 import { courseById, courses } from "../data/course";
 import { lessonQuestions } from "../data/lessons";
 import { useI18n } from "../i18n/i18n";
@@ -16,6 +17,7 @@ function Path() {
   const course = courseById(progress.course) ?? courses[0];
   return (
     <>
+      <StreakOverlays />
       <CourseSwitcher current={course} />
       <LessonPath
         course={course}

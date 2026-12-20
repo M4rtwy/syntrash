@@ -16,17 +16,27 @@ export type ShopItem = keyof typeof SHOP;
 export const LEAGUES = ["bronze", "silver", "gold", "diamond"] as const;
 export const GOALS = [5, 10, 15, 20] as const;
 const DAILY_XP_GOAL: Record<number, number> = { 5: 20, 10: 30, 15: 50, 20: 70 };
+export const dailyGoalXp = (p: Progress) => DAILY_XP_GOAL[p.settings.goal] ?? 30;
+export const GOAL_BONUS = 10;
+export const LEVEL_BONUS = 10;
+export const CHEST_GEMS = 50;
 export const MONTHLY_GOAL = 30;
 export const MONTHLY_REWARD = 100;
 
 export type Level = "new" | "some" | "builder";
-export type Settings = { goal: 5 | 10 | 15 | 20; ligatures: boolean };
+export type Settings = { goal: 5 | 10 | 15 | 20; ligatures: boolean; sound: boolean; goalSet: boolean };
 export type Progress = {
   v: 4;
   streak: number;
   longest: number;
   /** The last day (YYYY-MM-DD) a lesson was finished. */
   lastDay: string;
+  /** Days a lesson was finished, and days a streak freeze covered (the last 60 of each). */
+  days: string[];
+  frozenDays: string[];
+  /** Courses whose reward chest was opened, and the best speed round score. */
+  chests: string[];
+  bestSpeed: number;
   gems: number;
   hearts: number;
   /** When the next heart starts counting (ms), 0 while the hearts are full. */
@@ -43,7 +53,7 @@ export type Progress = {
   daysLearned: number;
   freezes: number;
   doubleUntil: number;
-  daily: { day: string; xp: number; lessons: number; perfect: number; claimed: string[] };
+  daily: { day: string; xp: number; lessons: number; perfect: number; claimed: string[]; goalDone: boolean };
   month: { id: string; lessons: number; claimed: boolean };
   week: { start: string; xp: number };
   league: number;
@@ -81,20 +91,21 @@ const monthOf = (day: string) => day.slice(0, 7);
 export function defaults(now: number): Progress {
   const day = dayOf(now);
   return {
-    v: 4, streak: 0, longest: 0, lastDay: "", gems: 0, hearts: MAX_HEARTS, heartsAt: 0, xp: 0, course: null, completed: {}, levels: {},
+    v: 4, streak: 0, longest: 0, lastDay: "", days: [], frozenDays: [], chests: [], bestSpeed: 0, gems: 0, hearts: MAX_HEARTS, heartsAt: 0, xp: 0, course: null, completed: {}, levels: {},
     lessonsDone: 0, perfectLessons: 0, daysLearned: 0, freezes: 0, doubleUntil: 0,
-    daily: { day, xp: 0, lessons: 0, perfect: 0, claimed: [] },
+    daily: { day, xp: 0, lessons: 0, perfect: 0, claimed: [], goalDone: false },
     month: { id: monthOf(day), lessons: 0, claimed: false },
     week: { start: weekStart(day), xp: 0 }, league: 0, leagueResult: null,
-    mistakes: [], joined: day, settings: { goal: 10, ligatures: false },
+    mistakes: [], joined: day, settings: { goal: 10, ligatures: false, sound: true, goalSet: false },
   };
 }
 
 /** Brings a state up to date: a new day, week or month, and hearts that came back while the app was closed. */
 export function normalize(p: Progress, now: number): Progress {
   let n = p;
+  if (n.settings.sound === undefined || n.settings.goalSet === undefined) n = { ...n, settings: { ...defaults(now).settings, ...n.settings } };
   const day = dayOf(now);
-  if (n.daily.day !== day) n = { ...n, daily: { day, xp: 0, lessons: 0, perfect: 0, claimed: [] } };
+  if (n.daily.day !== day) n = { ...n, daily: { day, xp: 0, lessons: 0, perfect: 0, claimed: [], goalDone: false } };
   if (n.month.id !== monthOf(day)) n = { ...n, month: { id: monthOf(day), lessons: 0, claimed: false } };
   const ws = weekStart(day);
   if (n.week.start !== ws) {
@@ -142,18 +153,32 @@ export function addHearts(p: Progress, n: number): Progress {
 
 /* ------------------------------------------------------------------ finishing lessons */
 
-export type Result = { total: number; mistakes: number };
-export type Reward = { xp: number; gems: number; streakUp: boolean };
+export type Result = { total: number; mistakes: number; /** Extra XP from answering right many times in a row. */ combo?: number };
+export type Reward = { xp: number; gems: number; streakUp: boolean; frozen: number; combo: number; goalReached: boolean; levelUp: number | null };
+
+/** The account level of a total XP: 100 XP for level 2, 300 for level 3, 600 for level 4... */
+export const levelStart = (level: number) => 50 * level * (level - 1);
+export function accountLevel(xp: number): { level: number; into: number; need: number } {
+  let level = 1;
+  while (levelStart(level + 1) <= xp) level++;
+  return { level, into: xp - levelStart(level), need: levelStart(level + 1) - levelStart(level) };
+}
+
+const keepLast = (list: string[], add: string[], n = 60) => [...new Set([...list, ...add])].sort().slice(-n);
 
 /** A lesson of the course is finished: XP, gems, the streak, quests and the league all move. */
 export function completeLesson(p: Progress, r: Result & { course: string; lessonIndex: number }, now: number): { p: Progress; reward: Reward } {
   const day = dayOf(now);
-  const xp = r.total * XP_PER_QUESTION * (doubleActive(p, now) ? 2 : 1);
+  const mult = doubleActive(p, now) ? 2 : 1;
+  const combo = (r.combo ?? 0) * mult;
+  const xp = r.total * XP_PER_QUESTION * mult + combo;
   const perfect = r.mistakes === 0;
-  const gems = 5 + (perfect ? 5 : 0);
+  let gems = 5 + (perfect ? 5 : 0);
 
   let { streak, freezes, daysLearned } = p;
   let streakUp = false;
+  let frozen = 0;
+  const covered: string[] = [];
   if (p.lastDay !== day) {
     daysLearned++;
     streakUp = true;
@@ -161,20 +186,33 @@ export function completeLesson(p: Progress, r: Result & { course: string; lesson
     else {
       const gap = daysBetween(p.lastDay, day);
       if (gap === 1) streak++;
-      else if (freezes >= gap - 1) { freezes -= gap - 1; streak++; }
-      else streak = 1;
+      else if (freezes >= gap - 1) {
+        freezes -= gap - 1;
+        frozen = gap - 1;
+        for (let k = 1; k < gap; k++) covered.push(dayOf(utc(p.lastDay) + k * 86400000 + 12 * 3600000));
+        streak++;
+      } else streak = 1;
     }
   }
+  const dailyXp = p.daily.xp + xp;
+  const goalReached = !p.daily.goalDone && dailyXp >= dailyGoalXp(p);
+  if (goalReached) gems += GOAL_BONUS;
+  const before = accountLevel(p.xp).level;
+  const after = accountLevel(p.xp + xp).level;
+  const levelUp = after > before ? after : null;
+  if (levelUp) gems += LEVEL_BONUS * (after - before);
+
   const next: Progress = {
     ...p, streak, freezes, daysLearned, lastDay: day, longest: Math.max(p.longest, streak),
+    days: keepLast(p.days, [day]), frozenDays: keepLast(p.frozenDays, covered),
     xp: p.xp + xp, gems: p.gems + gems,
     completed: { ...p.completed, [r.course]: Math.max(p.completed[r.course] ?? 0, r.lessonIndex + 1) },
     lessonsDone: p.lessonsDone + 1, perfectLessons: p.perfectLessons + (perfect ? 1 : 0),
-    daily: { ...p.daily, xp: p.daily.xp + xp, lessons: p.daily.lessons + 1, perfect: p.daily.perfect + Math.max(0, r.total - r.mistakes) },
+    daily: { ...p.daily, xp: dailyXp, lessons: p.daily.lessons + 1, perfect: p.daily.perfect + Math.max(0, r.total - r.mistakes), goalDone: p.daily.goalDone || goalReached },
     month: { ...p.month, lessons: p.month.lessons + 1 },
     week: { ...p.week, xp: p.week.xp + xp },
   };
-  return { p: next, reward: { xp, gems, streakUp } };
+  return { p: next, reward: { xp, gems, streakUp, frozen, combo, goalReached, levelUp } };
 }
 
 /** Lessons of a course finished so far. */
@@ -261,6 +299,49 @@ export function standings(p: Progress, now: number) {
   const list = [...rivals(p.week.start, weekProgress(now)), { name: "", xp: p.week.xp, you: true }] as (Rival & { you?: boolean })[];
   list.sort((a, b) => b.xp - a.xp || (a.you ? -1 : 1));
   return list.map((x, i) => ({ ...x, rank: i + 1 }));
+}
+
+/* ------------------------------------------------------------------ streak: week, lost, repair, chests, speed round */
+
+export type DayState = "done" | "frozen" | "missed" | "today" | "future";
+/** The seven days (Monday first) of the current week, for the little calendar on the streak screens. */
+export function weekDays(p: Progress, now: number): { day: string; letter: string; state: DayState }[] {
+  const today = dayOf(now);
+  const start = utc(weekStart(today));
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = dayOf(start + i * 86400000 + 12 * 3600000);
+    const first = p.days[0] ?? today; // days before the first lesson are not "missed"
+    const state: DayState = p.days.includes(day) ? "done" : p.frozenDays.includes(day) ? "frozen" : day === today ? "today" : day > today || day < first ? "future" : "missed";
+    return { day, letter: "MTWTFSS"[i], state };
+  });
+}
+
+/** A streak that ran out: more days were missed than freezes could cover. */
+export function streakLost(p: Progress, now: number): number {
+  return p.streak > 0 && p.lastDay !== "" && displayStreak(p, now) === 0 ? p.streak : 0;
+}
+export const repairCost = (days: number) => Math.min(500, 50 + 40 * days);
+export function repairStreak(p: Progress, now: number): BuyResult {
+  const days = streakLost(p, now);
+  if (!days) return { p, ok: false };
+  const cost = repairCost(days);
+  if (p.gems < cost) return { p, ok: false, reason: "gems" };
+  return { p: { ...p, gems: p.gems - cost, lastDay: dayOf(now - 86400000) }, ok: true };
+}
+export const resetStreak = (p: Progress): Progress => ({ ...p, streak: 0 });
+
+export const unitComplete = (p: Progress, course: string, lessons: number) => (p.completed[course] ?? 0) >= lessons && !p.chests.includes(course);
+export const claimChest = (p: Progress, course: string): Progress => (p.chests.includes(course) ? p : { ...p, gems: p.gems + CHEST_GEMS, chests: [...p.chests, course] });
+
+/** A speed round is over: XP and a few gems, and the best score is kept. */
+export function completeSpeed(p: Progress, correct: number, now: number): { p: Progress; xp: number; gems: number; record: boolean } {
+  const xp = correct * 3 * (doubleActive(p, now) ? 2 : 1);
+  const gems = Math.floor(correct / 5);
+  const record = correct > p.bestSpeed;
+  return {
+    p: { ...p, xp: p.xp + xp, gems: p.gems + gems, bestSpeed: Math.max(p.bestSpeed, correct), daily: { ...p.daily, xp: p.daily.xp + xp }, week: { ...p.week, xp: p.week.xp + xp } },
+    xp, gems, record,
+  };
 }
 
 /* ------------------------------------------------------------------ achievements (derived from the numbers, nothing extra is stored) */

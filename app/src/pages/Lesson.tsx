@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { icon, pose } from "../assets";
+import { StreakScreen, UnitScreen } from "../components/rewards";
 import { BlocksExercise, BugExercise, ChoiceExercise, CodeExercise, GapExercise, pickText, type Report, type Verdict } from "../components/exercises";
-import { courseLessons, courseOfLesson } from "../data/course";
+import { courseById, courseLessons, courseOfLesson } from "../data/course";
 import { placement } from "../data/placement";
 import { lessonQuestions, type Exercise } from "../data/lessons";
 import { useI18n } from "../i18n/i18n";
 import {
-  addMistake, buy, completedIn, completeLesson, completePractice, displayStreak, heartsNextIn, levelFromScore, loseHeart, mistakeId, removeMistake, setLevel, SHOP,
+  addMistake, buy, claimChest, completedIn, completeLesson, completePractice, displayStreak, heartsNextIn, levelFromScore, loseHeart, mistakeId, removeMistake, setLevel, SHOP, unitComplete,
 } from "../state/game";
 import { clock, useClock, useProgress } from "../state/progress";
+import { play } from "../state/sound";
 
 
 type Screen = "quiz" | "done" | "out";
@@ -83,7 +85,10 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
   const [solved, setSolved] = useState(0);
   const [mistakes, setMistakes] = useState(0);
   const [screen, setScreen] = useState<Screen>(mode === "lesson" && progress.hearts <= 0 ? "out" : "quiz");
-  const [reward, setReward] = useState<{ xp: number; gems: number; streakUp: boolean; hearts: number } | null>(null);
+  const [run, setRun] = useState(0); // right answers in a row
+  const [comboXp, setComboXp] = useState(0);
+  const [step, setStep] = useState<"result" | "streak" | "unit">("result");
+  const [reward, setReward] = useState<{ xp: number; gems: number; streakUp: boolean; hearts: number; frozen: number; combo: number; goalReached: boolean; levelUp: number | null; unit: boolean } | null>(null);
   const saved = useRef(false);
 
   const qi = queue[pos];
@@ -97,17 +102,22 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
     if (!report?.ready || status !== "idle") return;
     if (report.correct) {
       setStatus("correct");
+      play("correct");
       setSolved((n) => n + 1);
+      setRun((r) => r + 1);
+      if (!test && run + 1 >= 3) setComboXp((c) => c + 2); // from the third in a row, every right answer adds a little XP
       if (!test) commit(removeMistake(progress, refs[qi]));
     } else {
       setStatus("wrong");
+      play("wrong");
+      setRun(0);
       setMistakes((m) => m + 1);
       if (test) return; // a test: no hearts, no second try
       if (!isCode) setQueue((qq) => [...qq, qi]); // a wrong question comes back at the end; a code task is simply tried again
       const missed = addMistake(progress, refs[qi]);
       commit(practice ? missed : loseHeart(missed, Date.now())); // practice is free
     }
-  }, [report, status, isCode, qi, progress, refs, practice, test, commit]);
+  }, [report, status, isCode, qi, progress, refs, practice, test, run, commit]);
 
   const next = useCallback(() => {
     if (test) return pos >= total - 1 ? setScreen("done") : (setPos((p) => p + 1), setReport(null), setStatus("idle"));
@@ -129,19 +139,21 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
   useEffect(() => {
     if (screen !== "done" || saved.current) return;
     saved.current = true;
+    play("done");
     const at = Date.now();
     if (test) {
       commit(setLevel(progress, course, levelFromScore(solved, total)));
     } else if (practice) {
       const r = completePractice(progress, total, at);
       commit(r.p);
-      setReward({ xp: total * 5, gems: 0, streakUp: false, hearts: r.hearts });
+      setReward({ xp: total * 5, gems: 0, streakUp: false, hearts: r.hearts, frozen: 0, combo: 0, goalReached: false, levelUp: null, unit: false });
     } else {
-      const r = completeLesson(progress, { total, mistakes, course, lessonIndex }, at);
+      const r = completeLesson(progress, { total, mistakes, combo: comboXp, course, lessonIndex }, at);
       commit(r.p);
-      setReward({ ...r.reward, hearts: 0 });
+      const c = courseById(course);
+      setReward({ ...r.reward, hearts: 0, unit: !!c && unitComplete(r.p, course, courseLessons(c).length) });
     }
-  }, [screen, progress, practice, test, course, solved, total, mistakes, lessonIndex, commit]);
+  }, [screen, progress, practice, test, course, solved, total, mistakes, comboXp, lessonIndex, commit]);
 
   // keyboard: Enter checks / continues, Esc closes (typing in the editor is left alone)
   useEffect(() => {
@@ -179,9 +191,24 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
     );
   }
 
+  if (screen === "done" && step === "streak" && reward) {
+    return (
+      <StreakScreen
+        streak={displayStreak(progress, now)}
+        frozen={reward.frozen}
+        freezesLeft={progress.freezes}
+        onContinue={() => (reward.unit ? setStep("unit") : leave())}
+      />
+    );
+  }
+  if (screen === "done" && step === "unit") {
+    return <UnitScreen course={course} onClaim={() => { commit(claimChest(progress, course)); leave(); }} />;
+  }
+
   if (screen === "done") {
     const accuracy = Math.round((total / (total + mistakes)) * 100);
     const streak = displayStreak(progress, now);
+    const proceed = () => (reward?.streakUp ? setStep("streak") : reward?.unit ? setStep("unit") : leave());
     return (
       <div className="lesson lesson--end">
         <div className="end">
@@ -210,6 +237,9 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
               </div>
             )}
           </div>
+          {reward && reward.combo > 0 && <p className="note note--combo">{t("lesson.combo")} +{reward.combo} XP</p>}
+          {reward?.goalReached && <p className="note note--goal">{t("lesson.goalReached", { n: 10 })}</p>}
+          {reward?.levelUp && <p className="note note--level">{t("lesson.levelUp", { n: reward.levelUp, gems: 10 })}</p>}
           {reward?.streakUp && (
             <p className="streakup">
               <img src={icon("fire-ignite")} alt="" width={44} height={44} />
@@ -218,7 +248,7 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
           )}
         </div>
         <footer className="bottom bottom--plain">
-          <button className="btn btn--wide" onClick={leave}>{t("lesson.done.next")}</button>
+          <button className="btn btn--wide" onClick={proceed}>{t("lesson.done.next")}</button>
         </footer>
       </div>
     );
@@ -281,6 +311,7 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
         <div className="bar lesson__bar" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={solved}>
           <div className="bar__fill" style={{ width: `${(((test ? pos + (status === "idle" ? 0 : 1) : solved)) / total) * 100}%` }} />
         </div>
+        {!test && run >= 2 && <span className="combo" aria-live="polite">{t("lesson.comboBadge", { n: run })}</span>}
         {test ? <span className="pill pill--ghost">{pos + 1}/{total}</span> : (
           <span className="pill pill--heart" title={t("lesson.hearts")}>
             <img src={icon("heart-full")} alt="" width={30} height={30} />
