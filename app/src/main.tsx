@@ -7,6 +7,7 @@ import "./styles/home.css";
 import "./styles/landing.css";
 import "./styles/auth.css";
 import "./styles/lesson.css";
+import "./styles/pages.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

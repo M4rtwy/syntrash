@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { icon, pose } from "../assets";
 import { BlocksExercise, BugExercise, ChoiceExercise, CodeExercise, GapExercise, pickText, type Report, type Verdict } from "../components/exercises";
 import { units } from "../data/course";
 import { lessonQuestions, type Exercise } from "../data/lessons";
 import { useI18n } from "../i18n/i18n";
-import { useProgress } from "../state/useProgress";
+import {
+  addMistake, buy, completeLesson, completePractice, displayStreak, heartsNextIn, loseHeart, mistakeId, removeMistake, SHOP,
+} from "../state/game";
+import { clock, useClock, useProgress } from "../state/progress";
 
-const XP_PER_QUESTION = 10;
 const allLessons = units.flatMap((u) => u.lessons);
 
 type Screen = "quiz" | "done" | "out";
@@ -18,7 +20,22 @@ export default function Lesson() {
   const key = Number.isInteger(index) ? allLessons[index] : undefined;
   const questions = key ? lessonQuestions[key] : undefined;
   if (!questions) return <Navigate to="/learn" replace />;
-  return <Quiz key={key} index={index} questions={questions} />;
+  return <Quiz key={key} mode="lesson" lessonIndex={index} questions={questions} refs={questions.map((_, i) => mistakeId(key!, i))} />;
+}
+
+/** Practice rounds: the exercises you missed, or every fill-the-gap in the course. */
+export function Practice() {
+  const { kind } = useParams();
+  const { progress } = useProgress();
+  // the round is picked once, when it starts: answering moves exercises out of the mistakes list while it runs
+  const [picked] = useState(() => {
+    const all = Object.entries(lessonQuestions).flatMap(([key, list]) => list.map((q, i) => ({ q, id: mistakeId(key, i) })));
+    if (kind === "mistakes") return all.filter((x) => progress.mistakes.includes(x.id)).slice(0, 8);
+    if (kind === "gaps") return all.filter((x) => x.q.type === "gap" || x.q.type === "bug").slice(0, 8);
+    return [];
+  });
+  if (!picked.length) return <Navigate to="/practice" replace />;
+  return <Quiz key={kind} mode="practice" questions={picked.map((x) => x.q)} refs={picked.map((x) => x.id)} />;
 }
 
 function Exercise({ q, verdict, onReport }: { q: Exercise; verdict: Verdict; onReport: (r: Report) => void }) {
@@ -37,10 +54,12 @@ function Exercise({ q, verdict, onReport }: { q: Exercise; verdict: Verdict; onR
   }
 }
 
-function Quiz({ index, questions }: { index: number; questions: Exercise[] }) {
+function Quiz({ mode, lessonIndex = 0, questions, refs }: { mode: "lesson" | "practice"; lessonIndex?: number; questions: Exercise[]; refs: string[] }) {
   const { t, lang } = useI18n();
   const navigate = useNavigate();
-  const { progress, update } = useProgress();
+  const { progress, now, commit } = useProgress();
+  const tick = useClock();
+  const practice = mode === "practice";
   const pick = (x: string | { en: string; pl: string }) => pickText(x, lang);
 
   const total = questions.length;
@@ -50,7 +69,8 @@ function Quiz({ index, questions }: { index: number; questions: Exercise[] }) {
   const [status, setStatus] = useState<Verdict>("idle");
   const [solved, setSolved] = useState(0);
   const [mistakes, setMistakes] = useState(0);
-  const [screen, setScreen] = useState<Screen>(progress.hearts <= 0 ? "out" : "quiz");
+  const [screen, setScreen] = useState<Screen>(!practice && progress.hearts <= 0 ? "out" : "quiz");
+  const [reward, setReward] = useState<{ xp: number; gems: number; streakUp: boolean; hearts: number } | null>(null);
   const saved = useRef(false);
 
   const qi = queue[pos];
@@ -58,29 +78,31 @@ function Quiz({ index, questions }: { index: number; questions: Exercise[] }) {
   const isCode = q?.type === "code";
   const canSkip = status === "idle" && queue.length - pos > 1;
 
-  const leave = useCallback(() => navigate("/learn"), [navigate]);
+  const leave = useCallback(() => navigate(practice ? "/practice" : "/learn"), [navigate, practice]);
 
   const check = useCallback(() => {
     if (!report?.ready || status !== "idle") return;
     if (report.correct) {
       setStatus("correct");
-      setSolved((s) => s + 1);
+      setSolved((n) => n + 1);
+      commit(removeMistake(progress, refs[qi]));
     } else {
       setStatus("wrong");
       setMistakes((m) => m + 1);
       if (!isCode) setQueue((qq) => [...qq, qi]); // a wrong question comes back at the end; a code task is simply tried again
-      update({ hearts: Math.max(0, progress.hearts - 1) });
+      const missed = addMistake(progress, refs[qi]);
+      commit(practice ? missed : loseHeart(missed, Date.now())); // practice is free
     }
-  }, [report, status, isCode, qi, progress.hearts, update]);
+  }, [report, status, isCode, qi, progress, refs, practice, commit]);
 
   const next = useCallback(() => {
-    if (status === "wrong" && progress.hearts <= 0) return setScreen("out");
+    if (status === "wrong" && !practice && progress.hearts <= 0) return setScreen("out");
     if (status === "correct" && solved >= total) return setScreen("done");
     if (status === "wrong" && isCode) return setStatus("idle"); // keep the code, try again
     setPos((p) => p + 1);
     setReport(null);
     setStatus("idle");
-  }, [status, progress.hearts, solved, total, isCode]);
+  }, [status, progress.hearts, solved, total, isCode, practice]);
 
   const skip = () => {
     setQueue((qq) => [...qq, qi]);
@@ -88,12 +110,21 @@ function Quiz({ index, questions }: { index: number; questions: Exercise[] }) {
     setReport(null);
   };
 
-  // finishing a lesson: XP, and the next lesson unlocks (once)
+  // finishing: XP, gems, streak and the next lesson (once)
   useEffect(() => {
     if (screen !== "done" || saved.current) return;
     saved.current = true;
-    update({ xp: progress.xp + total * XP_PER_QUESTION, completed: Math.max(progress.completed, index + 1) });
-  }, [screen, progress.xp, progress.completed, total, index, update]);
+    const at = Date.now();
+    if (practice) {
+      const r = completePractice(progress, total, at);
+      commit(r.p);
+      setReward({ xp: total * 5, gems: 0, streakUp: false, hearts: r.hearts });
+    } else {
+      const r = completeLesson(progress, { total, mistakes, lessonIndex }, at);
+      commit(r.p);
+      setReward({ ...r.reward, hearts: 0 });
+    }
+  }, [screen, progress, practice, total, mistakes, lessonIndex, commit]);
 
   // keyboard: Enter checks / continues, Esc closes (typing in the editor is left alone)
   useEffect(() => {
@@ -111,22 +142,41 @@ function Quiz({ index, questions }: { index: number; questions: Exercise[] }) {
 
   if (screen === "done") {
     const accuracy = Math.round((total / (total + mistakes)) * 100);
+    const streak = displayStreak(progress, now);
     return (
       <div className="lesson lesson--end">
         <div className="end">
           <img className="end__pose" src={pose("pose-03-celebrate")} alt="" />
-          <h1 className="end__title">{t("lesson.done.title")}</h1>
-          <p className="end__text">{t("lesson.done.text")}</p>
+          <h1 className="end__title">{t(practice ? "practice.done.title" : "lesson.done.title")}</h1>
+          <p className="end__text">{t(practice ? "practice.done.text" : "lesson.done.text")}</p>
           <div className="end__stats">
             <div className="stat stat--xp">
               <span className="stat__label">{t("lesson.done.xp")}</span>
-              <span className="stat__value"><img src={icon("xp-bolt")} alt="" width={30} height={30} /> {total * XP_PER_QUESTION}</span>
+              <span className="stat__value"><img src={icon("xp-bolt")} alt="" width={30} height={30} /> {reward?.xp ?? 0}</span>
             </div>
             <div className="stat stat--acc">
               <span className="stat__label">{t("lesson.done.acc")}</span>
               <span className="stat__value"><img src={icon("target")} alt="" width={30} height={30} /> {accuracy}%</span>
             </div>
+            {reward && reward.gems > 0 && (
+              <div className="stat stat--gem">
+                <span className="stat__label">{t("stat.gems")}</span>
+                <span className="stat__value"><img src={icon("gem")} alt="" width={30} height={30} /> +{reward.gems}</span>
+              </div>
+            )}
+            {reward && reward.hearts > 0 && (
+              <div className="stat stat--heart">
+                <span className="stat__label">{t("stat.hearts")}</span>
+                <span className="stat__value"><img src={icon("heart-full")} alt="" width={30} height={30} /> +{reward.hearts}</span>
+              </div>
+            )}
           </div>
+          {reward?.streakUp && (
+            <p className="streakup">
+              <img src={icon("fire-ignite")} alt="" width={44} height={44} />
+              {t("lesson.streakUp", { n: streak })}
+            </p>
+          )}
         </div>
         <footer className="bottom bottom--plain">
           <button className="btn btn--wide" onClick={leave}>{t("lesson.done.next")}</button>
@@ -136,24 +186,34 @@ function Quiz({ index, questions }: { index: number; questions: Exercise[] }) {
   }
 
   if (screen === "out") {
+    const next = heartsNextIn(progress, tick);
+    const canRefill = progress.gems >= SHOP.hearts.price;
     return (
       <div className="lesson lesson--end">
-        <div className="end">
-          <img className="end__pose" src={pose("pose-05-sad")} alt="" />
+        <div className="end end--card">
+          <img className="end__pose end__pose--small" src={icon("heart-broken")} alt="" />
           <h1 className="end__title">{t("lesson.out.title")}</h1>
           <p className="end__text">{t("lesson.out.text")}</p>
+          {next > 0 && <p className="end__timer">{t("lesson.out.timer", { time: clock(next) })}</p>}
+          <div className="end__buttons">
+            <Link className="btn btn--block" to="/practice">{t("lesson.out.practice")}</Link>
+            <button
+              className="btn btn--block btn--secondary"
+              disabled={!canRefill}
+              onClick={() => {
+                const r = buy(progress, "hearts", Date.now());
+                if (r.ok) {
+                  commit(r.p);
+                  setScreen("quiz");
+                }
+              }}
+            >
+              {t("lesson.out.refill", { price: SHOP.hearts.price })}
+            </button>
+            <button className="btn btn--block btn--ghost" onClick={leave}>{t("lesson.out.quit")}</button>
+          </div>
         </div>
-        <footer className="bottom bottom--plain">
-          <button
-            className="btn btn--wide"
-            onClick={() => {
-              update({ hearts: 5 }); // demo: there is no timer yet, so the hearts simply come back
-              leave();
-            }}
-          >
-            {t("lesson.out.back")}
-          </button>
-        </footer>
+        <img className="end__sad" src={pose("pose-05-sad")} alt="" />
       </div>
     );
   }

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Link } from "react-router-dom";
 import { icon, pose } from "../assets";
 import { pathOffsets, units } from "../data/course";
 import { useI18n } from "../i18n/i18n";
@@ -27,7 +28,7 @@ export function LessonPath({ completed, onLesson }: Props) {
               <p className="unit__section">{t("unit.section", { s: 1, n: unit.id })}</p>
               <h2 className="unit__title">{t(unit.titleKey)}</h2>
             </div>
-            <button className="unit__guide">{t("unit.guide")}</button>
+            <Link className="unit__guide" to={`/guide/${unit.id}`}>{t("unit.guide")}</Link>
           </header>
           <ol className="unit__nodes">
             {unit.lessons.map((key, i) => {

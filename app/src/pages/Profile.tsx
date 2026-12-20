@@ -1,0 +1,63 @@
+import { AppShell } from "../components/AppShell";
+import { icon } from "../assets";
+import { useI18n } from "../i18n/i18n";
+import { achievements, displayStreak, LEAGUES } from "../state/game";
+import { useAuth } from "../state/auth";
+import { useProgress } from "../state/progress";
+
+export default function Profile() {
+  const { t, lang } = useI18n();
+  const { user } = useAuth();
+  const { progress: p, now } = useProgress();
+  const joined = new Date(p.joined + "T12:00:00").toLocaleDateString(lang, { month: "long", year: "numeric" });
+  const stats = [
+    { icon: "fire-burning", value: displayStreak(p, now), label: t("profile.streak") },
+    { icon: "xp-bolt", value: p.xp.toLocaleString(lang), label: t("profile.xp") },
+    { icon: ["medal-bronze", "medal-silver", "medal-gold", "gem"][p.league], value: t(`league.short.${LEAGUES[p.league]}`), label: t("profile.league") },
+    { icon: "calendar-check", value: p.daysLearned, label: t("profile.days") },
+    { icon: "gem", value: p.gems, label: t("stat.gems") },
+    { icon: "fire-big", value: p.longest, label: t("profile.longest") },
+  ];
+  return (
+    <AppShell
+      active="profile"
+      rail={
+        <section className="card">
+          <h3 className="card__title">{t("profile.friends")}</h3>
+          <div className="card__row">
+            <img src={icon("friends")} alt="" width={56} height={56} />
+            <p>{t("profile.friendsText")}</p>
+          </div>
+        </section>
+      }
+    >
+      <div className="page">
+        <header className="phead">
+          <span className="phead__avatar"><img src={icon("raccoon-face")} alt="" width={120} height={120} /></span>
+          <div>
+            <h1 className="page__title">{user?.name}</h1>
+            <p className="page__sub">{t("profile.joined", { date: joined })}</p>
+          </div>
+        </header>
+        <ul className="pstats">
+          {stats.map((s) => (
+            <li key={s.label} className="pstat">
+              <img src={icon(s.icon)} alt="" width={40} height={40} />
+              <strong>{s.value}</strong>
+              <span>{s.label}</span>
+            </li>
+          ))}
+        </ul>
+        <h2 className="page__h2">{t("profile.achievements")}</h2>
+        <ul className="ach">
+          {achievements(p).map((a) => (
+            <li key={a.id} className={`ach__item${a.done ? "" : " ach__item--locked"}`} title={t(`ach.${a.id}`)}>
+              <img src={icon(a.icon)} alt="" width={72} height={72} />
+              <span>{t(`ach.${a.id}`)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </AppShell>
+  );
+}

@@ -254,3 +254,28 @@
   .editor__code { height: 200px; }
   .lesson__body { padding-bottom: 150px; }
 }
+
+/* ---------- rewards, hearts out, guide ---------- */
+.stat--gem { border-color: var(--blue); }
+.stat--gem .stat__label { background: var(--blue); }
+.stat--heart { border-color: var(--red); }
+.stat--heart .stat__label { background: var(--red); }
+.end__stats { flex-wrap: wrap; justify-content: center; }
+.streakup { display: inline-flex; align-items: center; gap: 10px; margin: 8px 0 0; padding: 8px 18px; border-radius: 999px; background: rgb(255 138 31 / 0.16); color: var(--orange); font: 700 24px var(--font-display); }
+.end--card { align-self: center; width: min(480px, calc(100% - 32px)); margin: auto; flex: none; padding: 36px 28px; border: 2px solid var(--line); border-radius: 28px; background: var(--card); }
+.end__pose--small { width: 110px; }
+.end__timer { margin: 0; color: var(--yellow); font: 700 18px var(--font-code); }
+.end__buttons { display: grid; gap: 12px; width: 100%; margin-top: 12px; }
+.end__buttons .btn { text-align: center; text-decoration: none; }
+.end__buttons .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.end__sad { position: fixed; right: 6vw; bottom: 8vh; width: 150px; pointer-events: none; }
+.guide { display: grid; grid-template-columns: 1fr 200px; gap: 32px; align-items: center; }
+.guide__title { margin: 0 0 12px; color: var(--lime); font: 700 clamp(34px, 6vw, 46px) var(--font-display); }
+.guide__text { margin: 0 0 20px; font-weight: 700; font-size: 18px; line-height: 1.5; }
+.guide__pose { width: 190px; }
+.tip--good, .tip--bad { padding: 12px 16px; border-radius: 12px; margin-top: 10px; }
+.tip--good { background: #3a3114; color: var(--yellow); }
+.tip--bad { background: #3a1d28; color: var(--pink); }
+@media (max-width: 760px) { .guide { grid-template-columns: 1fr; } .guide__pose { display: none; } .end__sad { display: none; } }
+@media (min-width: 980px) { [data-ligatures="on"] .code, [data-ligatures="on"] .bugline, [data-ligatures="on"] .piece, [data-ligatures="on"] .chip, [data-ligatures="on"] .editor__code, [data-ligatures="on"] .option__text--code { font-variant-ligatures: normal; } }
+[data-ligatures="on"] .code, [data-ligatures="on"] .bugline, [data-ligatures="on"] .piece, [data-ligatures="on"] .chip, [data-ligatures="on"] .editor__code { font-variant-ligatures: normal; }
