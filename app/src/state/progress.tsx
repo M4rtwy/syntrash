@@ -3,14 +3,14 @@ import { defaults, normalize, type Progress } from "./game";
 
 export type { Progress } from "./game";
 
-const KEY = "syntrash.progress.v3";
+const KEY = "syntrash.progress.v4";
 
 function load(now: number): Progress {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const saved = JSON.parse(raw) as Partial<Progress>;
-      if (saved.v === 3) return normalize({ ...defaults(now), ...saved } as Progress, now);
+      if (saved.v === 4) return normalize({ ...defaults(now), ...saved } as Progress, now);
     }
   } catch {
     /* ignore a broken value */

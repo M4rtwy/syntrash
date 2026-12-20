@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
 import { LanguageSwitch } from "../components/LanguageSwitch";
 import { useI18n } from "../i18n/i18n";
@@ -27,6 +27,10 @@ export default function Settings() {
                 </button>
               ))}
             </div>
+          </li>
+          <li className="set">
+            <div><strong>{t("settings.course")}</strong><span>{t("settings.courseText")}</span></div>
+            <Link className="btn btn--secondary btn--small" to="/courses">{t("settings.courseBtn")}</Link>
           </li>
           <li className="set">
             <div><strong>{t("settings.lang")}</strong><span>{t("settings.langText")}</span></div>

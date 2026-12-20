@@ -1,9 +1,10 @@
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { icon, pose } from "../assets";
-import { units } from "../data/course";
+import { courseLessons, courseOfLesson, units } from "../data/course";
 import { lessonQuestions } from "../data/lessons";
 import { Code } from "../components/exercises";
 import { useI18n } from "../i18n/i18n";
+import { completedIn } from "../state/game";
 import { useProgress } from "../state/progress";
 
 const SAMPLE: Record<number, string> = {
@@ -20,11 +21,12 @@ export default function Guide() {
   const navigate = useNavigate();
   const { progress } = useProgress();
   if (!u) return <Navigate to="/learn" replace />;
-  // start at the first lesson of the unit that is open and has exercises
-  const all = units.flatMap((x) => x.lessons);
-  const first = all.indexOf(u.lessons[0]);
-  const target = Math.min(Math.max(first, progress.completed), first + u.lessons.length - 1);
-  const startable = !!lessonQuestions[all[target]] && target <= progress.completed;
+  // start the lesson of this unit that is next, when it is open and written
+  const course = courseOfLesson(u.lessons[0])!;
+  const lessons = courseLessons(course);
+  const done = completedIn(progress, course.id);
+  const target = Math.min(done, lessons.length - 1);
+  const startable = u.lessons.includes(lessons[target]) && !!lessonQuestions[lessons[target]];
   return (
     <div className="lesson">
       <header className="lesson__top">
@@ -45,7 +47,7 @@ export default function Guide() {
         <img className="guide__pose" src={pose("pose-15-reading")} alt="" />
       </main>
       <footer className="bottom bottom--plain">
-        <button className="btn btn--wide" disabled={!startable} onClick={() => navigate(`/lesson/${target}`)}>{t(startable ? "guide.start" : "status.soon")}</button>
+        <button className="btn btn--wide" disabled={!startable} onClick={() => navigate(`/lesson/${lessons[target]}`)}>{t(startable ? "guide.start" : "status.soon")}</button>
       </footer>
     </div>
   );

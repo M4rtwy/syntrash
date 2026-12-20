@@ -983,5 +983,136 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       "page": "<h1>Hello, trash!</h1>\n<p>Nobody asked.</p>",
       "file": "style.css"
     }
+  ],
+  "lesson.php.hello": [
+    {
+      "q": {
+        "en": "Which tag starts PHP code?",
+        "pl": "Który tag zaczyna kod PHP?"
+      },
+      "options": [
+        "<php>",
+        "<?php",
+        "<%php",
+        "{php}"
+      ],
+      "answer": 1,
+      "ok": {
+        "en": "PHP wakes up right there.",
+        "pl": "Tu PHP się budzi."
+      },
+      "no": {
+        "en": "PHP code starts with <?php.",
+        "pl": "Kod PHP zaczyna się od <?php."
+      }
+    },
+    {
+      "type": "blocks",
+      "q": {
+        "en": "Build the line of code",
+        "pl": "Ułóż linię kodu"
+      },
+      "hint": {
+        "en": "Tap the pieces in the right order.",
+        "pl": "Dotykaj kawałków we właściwej kolejności."
+      },
+      "pieces": [
+        "echo",
+        "\"Hello\"",
+        ";"
+      ],
+      "extra": [
+        "say",
+        "{",
+        "}"
+      ],
+      "say": {
+        "en": "Print it. Do not say it.",
+        "pl": "Wypisz to. Nie mów tego."
+      },
+      "ok": {
+        "en": "It printed. The server is proud.",
+        "pl": "Wypisało. Serwer jest dumny."
+      },
+      "no": {
+        "en": "echo, then the text, then a semicolon.",
+        "pl": "echo, potem tekst, potem średnik."
+      }
+    },
+    {
+      "type": "gap",
+      "q": {
+        "en": "Fill in the gap",
+        "pl": "Uzupełnij lukę"
+      },
+      "hint": {
+        "en": "Pick the word that prints text.",
+        "pl": "Wybierz słowo, które wypisuje tekst."
+      },
+      "code": "<?php\n  ___ \"Hello, trash!\";\n?>",
+      "options": [
+        "echo",
+        "write",
+        "log",
+        "show"
+      ],
+      "answer": 0,
+      "ok": {
+        "en": "echo. Say it with me.",
+        "pl": "echo. Powtarzaj za mną."
+      },
+      "no": {
+        "en": "PHP prints with echo.",
+        "pl": "PHP wypisuje przez echo."
+      }
+    },
+    {
+      "q": {
+        "en": "Which symbol starts a variable name?",
+        "pl": "Który znak zaczyna nazwę zmiennej?"
+      },
+      "options": [
+        "@",
+        "#",
+        "$",
+        "&"
+      ],
+      "answer": 2,
+      "ok": {
+        "en": "The dollar sign. Rich in variables, poor in dignity.",
+        "pl": "Dolar. Bogaty w zmienne, ubogi w godność."
+      },
+      "no": {
+        "en": "Every PHP variable starts with $.",
+        "pl": "Każda zmienna w PHP zaczyna się od $."
+      }
+    },
+    {
+      "type": "bug",
+      "q": {
+        "en": "Tap the line with the bug",
+        "pl": "Dotknij linii z błędem"
+      },
+      "hint": {
+        "en": "Every statement ends with a semicolon.",
+        "pl": "Każda instrukcja kończy się średnikiem."
+      },
+      "lines": [
+        "<?php",
+        "  $name = \"Panda\"",
+        "  echo $name;",
+        "?>"
+      ],
+      "bug": 1,
+      "fix": "  $name = \"Panda\";",
+      "ok": {
+        "en": "Found the missing semicolon. Tiny but fatal.",
+        "pl": "Znalazłeś brakujący średnik. Mały, ale zabójczy."
+      },
+      "no": {
+        "en": "Line 2 has no semicolon at the end.",
+        "pl": "W linii 2 brakuje średnika na końcu."
+      }
+    }
   ]
 };

@@ -22,18 +22,21 @@ Routes: `/` landing, `/login`, `/signup`, `/learn` (redirects to `/login` when l
 
 Auth is demo-only for now: there is no server, so nothing is verified. Lessons themselves are not built yet. The design is in `../design`.
 
-## Waitlist and hosting
+## Flow
 
-Until real accounts exist, `/login` and `/signup` show a "not ready yet" page that collects emails.
-`public/_worker.js` is a Cloudflare Pages worker (it ends up as `dist/_worker.js`) that stores each email once in the `WAITLIST` KV namespace.
-The old demo login still works locally at `/dev-login` (dev server only).
+Landing page, then sign up or log in (a demo for now: the "account" lives only in this browser), then "What do you want to learn?",
+"How much do you know?" (three honest answers, or "Test me" for a five-question placement quiz that sets the level), then the lesson path.
+Each course (HTML, CSS, PHP) has one lesson for now. The other lessons already written live in `src/data/lessons.ts`, ready for later.
 
-Deploy (after `npx wrangler login`):
+## Waitlist build and hosting
 
-    npm run build
+The public page at syntrash.pages.dev is a different build of this same app: `VITE_WAITLIST=1 npm run build` makes login and sign up collect emails instead
+(`public/_worker.js` stores them in a Cloudflare KV namespace called `WAITLIST`). A normal `npm run build` has the demo login.
+
+Deploy (after `npx wrangler login`, or upload the zipped `dist` folder in the Cloudflare dashboard):
+
+    VITE_WAITLIST=1 npm run build
     npx wrangler pages deploy dist --project-name syntrash
-
-(or upload the `dist` folder as a zip in the Cloudflare dashboard). The project needs a KV binding named `WAITLIST`.
 
 Read the saved emails:
 

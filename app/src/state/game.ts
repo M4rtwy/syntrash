@@ -19,9 +19,10 @@ const DAILY_XP_GOAL: Record<number, number> = { 5: 20, 10: 30, 15: 50, 20: 70 };
 export const MONTHLY_GOAL = 30;
 export const MONTHLY_REWARD = 100;
 
+export type Level = "new" | "some" | "builder";
 export type Settings = { goal: 5 | 10 | 15 | 20; ligatures: boolean };
 export type Progress = {
-  v: 3;
+  v: 4;
   streak: number;
   longest: number;
   /** The last day (YYYY-MM-DD) a lesson was finished. */
@@ -31,8 +32,12 @@ export type Progress = {
   /** When the next heart starts counting (ms), 0 while the hearts are full. */
   heartsAt: number;
   xp: number;
-  /** How many lessons of the course are finished (in order). */
-  completed: number;
+  /** The course being learned (an id from data/course.ts), null until the first one is picked. */
+  course: string | null;
+  /** How many lessons of each course are finished (in order). */
+  completed: Record<string, number>;
+  /** What the start of each course found out: from the questions or from the person's own answer. */
+  levels: Record<string, Level>;
   lessonsDone: number;
   perfectLessons: number;
   daysLearned: number;
@@ -76,7 +81,7 @@ const monthOf = (day: string) => day.slice(0, 7);
 export function defaults(now: number): Progress {
   const day = dayOf(now);
   return {
-    v: 3, streak: 0, longest: 0, lastDay: "", gems: 0, hearts: MAX_HEARTS, heartsAt: 0, xp: 0, completed: 0,
+    v: 4, streak: 0, longest: 0, lastDay: "", gems: 0, hearts: MAX_HEARTS, heartsAt: 0, xp: 0, course: null, completed: {}, levels: {},
     lessonsDone: 0, perfectLessons: 0, daysLearned: 0, freezes: 0, doubleUntil: 0,
     daily: { day, xp: 0, lessons: 0, perfect: 0, claimed: [] },
     month: { id: monthOf(day), lessons: 0, claimed: false },
@@ -141,7 +146,7 @@ export type Result = { total: number; mistakes: number };
 export type Reward = { xp: number; gems: number; streakUp: boolean };
 
 /** A lesson of the course is finished: XP, gems, the streak, quests and the league all move. */
-export function completeLesson(p: Progress, r: Result & { lessonIndex: number }, now: number): { p: Progress; reward: Reward } {
+export function completeLesson(p: Progress, r: Result & { course: string; lessonIndex: number }, now: number): { p: Progress; reward: Reward } {
   const day = dayOf(now);
   const xp = r.total * XP_PER_QUESTION * (doubleActive(p, now) ? 2 : 1);
   const perfect = r.mistakes === 0;
@@ -163,13 +168,23 @@ export function completeLesson(p: Progress, r: Result & { lessonIndex: number },
   const next: Progress = {
     ...p, streak, freezes, daysLearned, lastDay: day, longest: Math.max(p.longest, streak),
     xp: p.xp + xp, gems: p.gems + gems,
-    completed: Math.max(p.completed, r.lessonIndex + 1),
+    completed: { ...p.completed, [r.course]: Math.max(p.completed[r.course] ?? 0, r.lessonIndex + 1) },
     lessonsDone: p.lessonsDone + 1, perfectLessons: p.perfectLessons + (perfect ? 1 : 0),
     daily: { ...p.daily, xp: p.daily.xp + xp, lessons: p.daily.lessons + 1, perfect: p.daily.perfect + Math.max(0, r.total - r.mistakes) },
     month: { ...p.month, lessons: p.month.lessons + 1 },
     week: { ...p.week, xp: p.week.xp + xp },
   };
   return { p: next, reward: { xp, gems, streakUp } };
+}
+
+/** Lessons of a course finished so far. */
+export const completedIn = (p: Progress, course: string) => p.completed[course] ?? 0;
+export const selectCourse = (p: Progress, course: string): Progress => ({ ...p, course });
+export const setLevel = (p: Progress, course: string, level: Level): Progress => ({ ...p, levels: { ...p.levels, [course]: level } });
+/** The placement quiz: how many of its questions were right decides the level. */
+export function levelFromScore(correct: number, total: number): Level {
+  const share = total ? correct / total : 0;
+  return share >= 0.8 ? "builder" : share >= 0.4 ? "some" : "new";
 }
 
 /** Practice: a little XP and hearts back, no streak. */

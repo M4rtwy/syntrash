@@ -2,25 +2,35 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { icon, pose } from "../assets";
 import { BlocksExercise, BugExercise, ChoiceExercise, CodeExercise, GapExercise, pickText, type Report, type Verdict } from "../components/exercises";
-import { units } from "../data/course";
+import { courseLessons, courseOfLesson } from "../data/course";
+import { placement } from "../data/placement";
 import { lessonQuestions, type Exercise } from "../data/lessons";
 import { useI18n } from "../i18n/i18n";
 import {
-  addMistake, buy, completeLesson, completePractice, displayStreak, heartsNextIn, loseHeart, mistakeId, removeMistake, SHOP,
+  addMistake, buy, completedIn, completeLesson, completePractice, displayStreak, heartsNextIn, levelFromScore, loseHeart, mistakeId, removeMistake, setLevel, SHOP,
 } from "../state/game";
 import { clock, useClock, useProgress } from "../state/progress";
 
-const allLessons = units.flatMap((u) => u.lessons);
 
 type Screen = "quiz" | "done" | "out";
 
 export default function Lesson() {
-  const { n } = useParams();
-  const index = Number(n);
-  const key = Number.isInteger(index) ? allLessons[index] : undefined;
+  const { key } = useParams();
+  const { progress } = useProgress();
+  const course = key ? courseOfLesson(key) : undefined;
   const questions = key ? lessonQuestions[key] : undefined;
-  if (!questions) return <Navigate to="/learn" replace />;
-  return <Quiz key={key} mode="lesson" lessonIndex={index} questions={questions} refs={questions.map((_, i) => mistakeId(key!, i))} />;
+  if (!key || !course || !questions) return <Navigate to="/learn" replace />;
+  const index = courseLessons(course).indexOf(key);
+  if (index > completedIn(progress, course.id)) return <Navigate to="/learn" replace />; // a locked lesson
+  return <Quiz key={key} mode="lesson" course={course.id} lessonIndex={index} questions={questions} refs={questions.map((_, i) => mistakeId(key, i))} />;
+}
+
+/** The quiz at the start of a course: five questions, no hearts, and the answer decides the level. */
+export function Placement() {
+  const { course } = useParams();
+  const questions = course ? placement[course] : undefined;
+  if (!course || !questions) return <Navigate to="/courses" replace />;
+  return <Quiz key={course} mode="placement" course={course} questions={questions} refs={questions.map((_, i) => mistakeId(`placement.${course}`, i))} />;
 }
 
 /** Practice rounds: the exercises you missed, or every fill-the-gap in the course. */
@@ -31,7 +41,7 @@ export function Practice() {
   const [picked] = useState(() => {
     const all = Object.entries(lessonQuestions).flatMap(([key, list]) => list.map((q, i) => ({ q, id: mistakeId(key, i) })));
     if (kind === "mistakes") return all.filter((x) => progress.mistakes.includes(x.id)).slice(0, 8);
-    if (kind === "gaps") return all.filter((x) => x.q.type === "gap" || x.q.type === "bug").slice(0, 8);
+    if (kind === "gaps") return all.filter((x) => (x.q.type === "gap" || x.q.type === "bug") && courseOfLesson(x.id.split("#")[0])).slice(0, 8);
     return [];
   });
   if (!picked.length) return <Navigate to="/practice" replace />;
@@ -54,12 +64,15 @@ function Exercise({ q, verdict, onReport }: { q: Exercise; verdict: Verdict; onR
   }
 }
 
-function Quiz({ mode, lessonIndex = 0, questions, refs }: { mode: "lesson" | "practice"; lessonIndex?: number; questions: Exercise[]; refs: string[] }) {
+type Mode = "lesson" | "practice" | "placement";
+
+function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: Mode; course?: string; lessonIndex?: number; questions: Exercise[]; refs: string[] }) {
   const { t, lang } = useI18n();
   const navigate = useNavigate();
   const { progress, now, commit } = useProgress();
   const tick = useClock();
   const practice = mode === "practice";
+  const test = mode === "placement"; // the start-of-course quiz: nothing is lost, nothing is saved but the level
   const pick = (x: string | { en: string; pl: string }) => pickText(x, lang);
 
   const total = questions.length;
@@ -69,40 +82,42 @@ function Quiz({ mode, lessonIndex = 0, questions, refs }: { mode: "lesson" | "pr
   const [status, setStatus] = useState<Verdict>("idle");
   const [solved, setSolved] = useState(0);
   const [mistakes, setMistakes] = useState(0);
-  const [screen, setScreen] = useState<Screen>(!practice && progress.hearts <= 0 ? "out" : "quiz");
+  const [screen, setScreen] = useState<Screen>(mode === "lesson" && progress.hearts <= 0 ? "out" : "quiz");
   const [reward, setReward] = useState<{ xp: number; gems: number; streakUp: boolean; hearts: number } | null>(null);
   const saved = useRef(false);
 
   const qi = queue[pos];
   const q = questions[qi];
   const isCode = q?.type === "code";
-  const canSkip = status === "idle" && queue.length - pos > 1;
+  const canSkip = !test && status === "idle" && queue.length - pos > 1;
 
-  const leave = useCallback(() => navigate(practice ? "/practice" : "/learn"), [navigate, practice]);
+  const leave = useCallback(() => navigate(test ? `/level/${course}` : practice ? "/practice" : "/learn"), [navigate, practice, test, course]);
 
   const check = useCallback(() => {
     if (!report?.ready || status !== "idle") return;
     if (report.correct) {
       setStatus("correct");
       setSolved((n) => n + 1);
-      commit(removeMistake(progress, refs[qi]));
+      if (!test) commit(removeMistake(progress, refs[qi]));
     } else {
       setStatus("wrong");
       setMistakes((m) => m + 1);
+      if (test) return; // a test: no hearts, no second try
       if (!isCode) setQueue((qq) => [...qq, qi]); // a wrong question comes back at the end; a code task is simply tried again
       const missed = addMistake(progress, refs[qi]);
       commit(practice ? missed : loseHeart(missed, Date.now())); // practice is free
     }
-  }, [report, status, isCode, qi, progress, refs, practice, commit]);
+  }, [report, status, isCode, qi, progress, refs, practice, test, commit]);
 
   const next = useCallback(() => {
+    if (test) return pos >= total - 1 ? setScreen("done") : (setPos((p) => p + 1), setReport(null), setStatus("idle"));
     if (status === "wrong" && !practice && progress.hearts <= 0) return setScreen("out");
     if (status === "correct" && solved >= total) return setScreen("done");
     if (status === "wrong" && isCode) return setStatus("idle"); // keep the code, try again
     setPos((p) => p + 1);
     setReport(null);
     setStatus("idle");
-  }, [status, progress.hearts, solved, total, isCode, practice]);
+  }, [status, progress.hearts, solved, total, isCode, practice, test, pos]);
 
   const skip = () => {
     setQueue((qq) => [...qq, qi]);
@@ -115,16 +130,18 @@ function Quiz({ mode, lessonIndex = 0, questions, refs }: { mode: "lesson" | "pr
     if (screen !== "done" || saved.current) return;
     saved.current = true;
     const at = Date.now();
-    if (practice) {
+    if (test) {
+      commit(setLevel(progress, course, levelFromScore(solved, total)));
+    } else if (practice) {
       const r = completePractice(progress, total, at);
       commit(r.p);
       setReward({ xp: total * 5, gems: 0, streakUp: false, hearts: r.hearts });
     } else {
-      const r = completeLesson(progress, { total, mistakes, lessonIndex }, at);
+      const r = completeLesson(progress, { total, mistakes, course, lessonIndex }, at);
       commit(r.p);
       setReward({ ...r.reward, hearts: 0 });
     }
-  }, [screen, progress, practice, total, mistakes, lessonIndex, commit]);
+  }, [screen, progress, practice, test, course, solved, total, mistakes, lessonIndex, commit]);
 
   // keyboard: Enter checks / continues, Esc closes (typing in the editor is left alone)
   useEffect(() => {
@@ -139,6 +156,28 @@ function Quiz({ mode, lessonIndex = 0, questions, refs }: { mode: "lesson" | "pr
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [screen, status, check, next, leave]);
+
+  if (screen === "done" && test) {
+    const level = levelFromScore(solved, total);
+    return (
+      <div className="lesson lesson--end">
+        <div className="end">
+          <img className="end__pose" src={pose(level === "builder" ? "pose-17-winner" : level === "some" ? "pose-02-happy" : "pose-10-wave")} alt="" />
+          <h1 className="end__title">{t(`level.result.${level}`)}</h1>
+          <p className="end__text">{t(`level.result.${level}.text`)}</p>
+          <div className="end__stats">
+            <div className="stat stat--acc">
+              <span className="stat__label">{t("level.score")}</span>
+              <span className="stat__value"><img src={icon("target")} alt="" width={30} height={30} /> {solved}/{total}</span>
+            </div>
+          </div>
+        </div>
+        <footer className="bottom bottom--plain">
+          <button className="btn btn--wide" onClick={() => navigate("/learn")}>{t("level.start")}</button>
+        </footer>
+      </div>
+    );
+  }
 
   if (screen === "done") {
     const accuracy = Math.round((total / (total + mistakes)) * 100);
@@ -240,12 +279,14 @@ function Quiz({ mode, lessonIndex = 0, questions, refs }: { mode: "lesson" | "pr
           <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5l16 16M21 5L5 21" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" /></svg>
         </button>
         <div className="bar lesson__bar" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={solved}>
-          <div className="bar__fill" style={{ width: `${(solved / total) * 100}%` }} />
+          <div className="bar__fill" style={{ width: `${(((test ? pos + (status === "idle" ? 0 : 1) : solved)) / total) * 100}%` }} />
         </div>
-        <span className="pill pill--heart" title={t("lesson.hearts")}>
-          <img src={icon("heart-full")} alt="" width={30} height={30} />
-          {progress.hearts}
-        </span>
+        {test ? <span className="pill pill--ghost">{pos + 1}/{total}</span> : (
+          <span className="pill pill--heart" title={t("lesson.hearts")}>
+            <img src={icon("heart-full")} alt="" width={30} height={30} />
+            {progress.hearts}
+          </span>
+        )}
       </header>
 
       <main className="lesson__body">
