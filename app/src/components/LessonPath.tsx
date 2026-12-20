@@ -7,7 +7,7 @@ type NodeState = "done" | "current" | "locked";
 
 type Props = {
   completed: number;
-  onLesson: (title: string, state: NodeState) => void;
+  onLesson: (title: string, state: NodeState, n: number, key: string) => void;
 };
 
 const nodeIcon = (state: NodeState, isChest: boolean) => {
@@ -42,7 +42,7 @@ export function LessonPath({ completed, onLesson }: Props) {
                   <button
                     className={`node__btn node__btn--${state}${isChest ? " node__btn--chest" : ""}`}
                     aria-label={aria}
-                    onClick={() => onLesson(title, state)}
+                    onClick={() => onLesson(title, state, n, key)}
                   >
                     <img src={icon(nodeIcon(state, isChest))} alt="" />
                   </button>

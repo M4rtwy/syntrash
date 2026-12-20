@@ -6,6 +6,7 @@ import { LessonPath } from "../components/LessonPath";
 import { SidePanel } from "../components/SidePanel";
 import { Sidebar, TabBar, type NavKey } from "../components/Sidebar";
 import { StatPills } from "../components/StatPills";
+import { lessonQuestions } from "../data/lessons";
 import { useAuth } from "../state/auth";
 import { useProgress } from "../state/useProgress";
 
@@ -45,9 +46,11 @@ export default function Home() {
         </div>
         <LessonPath
           completed={progress.completed}
-          onLesson={(title, state) =>
-            setToast(t(state === "locked" ? "toast.locked" : state === "done" ? "toast.done" : "toast.start", { title }))
-          }
+          onLesson={(_title, state, n, key) => {
+            if (state === "locked") return setToast(t("toast.locked"));
+            if (!lessonQuestions[key]) return setToast(t("toast.soon"));
+            navigate(`/lesson/${n}`);
+          }}
         />
       </main>
 
