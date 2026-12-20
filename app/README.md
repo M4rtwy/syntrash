@@ -21,3 +21,18 @@ Open http://localhost:5173.
 Routes: `/` landing, `/login`, `/signup`, `/learn` (redirects to `/login` when logged out).
 
 Auth is demo-only for now: there is no server, so nothing is verified. Lessons themselves are not built yet. The design is in `../design`.
+
+## Waitlist and hosting
+
+Until real accounts exist, `/login` and `/signup` show a "not ready yet" page that collects emails.
+`functions/api/subscribe.ts` is a Cloudflare Pages Function that stores each email once in the `WAITLIST` KV namespace.
+The old demo login still works locally at `/dev-login` (dev server only).
+
+Deploy (after `npx wrangler login`):
+
+    npm run build
+    npx wrangler pages deploy dist --project-name syntrash
+
+Read the saved emails:
+
+    npx wrangler kv key list --binding WAITLIST --remote

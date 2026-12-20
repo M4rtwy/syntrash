@@ -59,3 +59,6 @@
   .auth__art { display: none; }
   .auth__title { font-size: 36px; }
 }
+
+.auth__ok { margin: 8px 0 0; padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--lime) 14%, var(--card)); border: 2px solid var(--lime); color: var(--white); font-weight: 700; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
