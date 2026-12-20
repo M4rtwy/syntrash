@@ -343,4 +343,9 @@ export const en = {
   "settings.soundText": "Pings, pops and the occasional raccoon sigh",
   "profile.level": "Level {n}",
   "profile.levelNext": "{x} XP to level {n}",
+  "ex.output": "Output",
+  "ex.php.running": "Running PHP… (the first time it loads the engine, about 13 MB)",
+  "ex.php.timeout": "Your script ran too long and was stopped. Is there a loop that never ends?",
+  "ex.php.failed": "PHP could not start in this browser.",
+  "ex.php.empty": "(nothing was printed)",
 } as const;

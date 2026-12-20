@@ -49,3 +49,9 @@ XP and gems per lesson, account levels, a combo bonus, the daily goal, streak re
 and achievements. Run the checks with `node --experimental-strip-types src/state/game.test.ts`.
 Sound effects are synthesised with the Web Audio API (no files) and can be switched off in the settings.
 Progress is kept in the browser (`localStorage`) until real accounts exist.
+
+## PHP in the browser
+
+PHP exercises run a real PHP 8.4 in the page, with no server: `php-wasm` (WebAssembly, licensed Apache-2.0 or GPL-2.0, PHP itself under the PHP licence).
+The engine (about 13 MB, 3.3 MB compressed) is only downloaded when a PHP exercise is opened. It runs in a Web Worker (`src/php/php.worker.ts`),
+and a script that runs longer than 4 seconds is stopped, so an endless loop cannot freeze the page. The tests of a PHP task look at what the script printed and at its code.

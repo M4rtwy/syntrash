@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNod
 import { icon, pose } from "../assets";
 import type { Blocks, Bug, Check, Choice, CodeTask, Gap, Text } from "../data/lessons";
 import { useI18n, type Lang } from "../i18n/i18n";
+import { runPhp, stopPhp } from "../php/runner";
 
 /** What an exercise tells the lesson screen: can it be checked, and is the answer right. */
 export type Report = { ready: boolean; correct: boolean; detail?: string } | null;
@@ -221,6 +222,7 @@ function buildDoc(q: CodeTask, code: string) {
 export function runChecks(doc: Document, tests: Check[]): boolean[] {
   const view = doc.defaultView;
   return tests.map((t) => {
+    if (!t.sel) return false;
     const els = [...doc.querySelectorAll(t.sel)];
     if (!els.length) return false;
     if (t.count !== undefined && els.length !== t.count) return false;
@@ -231,12 +233,45 @@ export function runChecks(doc: Document, tests: Check[]): boolean[] {
   });
 }
 
+/** Tests for a PHP task: they look at what the script printed and at the code itself. */
+export function runPhpChecks(code: string, output: string, tests: Check[]): boolean[] {
+  const printed = output.trim();
+  return tests.map((t) => {
+    if (t.out !== undefined && printed !== t.out) return false;
+    if (t.outRe && !new RegExp(t.outRe).test(printed)) return false;
+    if (t.src && !new RegExp(t.src).test(code)) return false;
+    return true;
+  });
+}
+
 export function CodeExercise({ q, locked, verdict, onReport }: Props<CodeTask>) {
   const { lang, t } = useI18n();
   const [code, setCode] = useState(q.starter);
   const [res, setRes] = useState<{ id: string; list: boolean[] } | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
-  const built = useMemo(() => buildDoc(q, code), [q, code]);
+  const isPhp = q.lang === "php";
+  const built = useMemo(() => (isPhp ? { id: String(hashStr(code)), html: "" } : buildDoc(q, code)), [q, code, isPhp]);
+  const [php, setPhp] = useState<{ id: string; output: string; problem: "timeout" | "failed" | null } | null>(null);
+  const [running, setRunning] = useState(false);
+
+  // PHP: run the script a moment after the typing stops
+  useEffect(() => {
+    if (!isPhp) return;
+    let live = true;
+    setRunning(true);
+    const id = built.id;
+    const timer = window.setTimeout(async () => {
+      const r = await runPhp(code);
+      if (!live) return;
+      setPhp({ id, output: r.output, problem: r.timedOut ? "timeout" : r.failed ? "failed" : null });
+      setRunning(false);
+    }, 450);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [code, isPhp, built.id]);
+  useEffect(() => () => { if (isPhp) stopPhp(); }, [isPhp]);
 
   const onLoad = () => {
     const d = frame.current?.contentDocument;
@@ -244,14 +279,14 @@ export function CodeExercise({ q, locked, verdict, onReport }: Props<CodeTask>) 
     if (d && id) setRes({ id, list: runChecks(d, q.tests) });
   };
 
-  const fresh = res?.id === built.id;
-  const list = fresh ? res!.list : q.tests.map(() => false);
+  const fresh = isPhp ? php?.id === built.id : res?.id === built.id;
+  const list = !fresh ? q.tests.map(() => false) : isPhp ? runPhpChecks(code, php!.output, q.tests) : res!.list;
   const changed = code.trim() !== q.starter.trim();
   useEffect(() => {
     if (!changed || !fresh) return onReport(null);
     const first = list.findIndex((x) => !x);
     onReport({ ready: true, correct: first === -1, detail: first === -1 ? undefined : pickText(q.tests[first].label, lang) });
-  }, [changed, fresh, res, q, lang, onReport]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [changed, fresh, res, php, q, lang, onReport]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key !== "Tab") return;
@@ -290,8 +325,14 @@ export function CodeExercise({ q, locked, verdict, onReport }: Props<CodeTask>) 
           onKeyDown={onKeyDown}
           aria-label={q.file ?? "code"}
         />
-        <span className="editor__label">{t("ex.result")}</span>
-        <iframe ref={frame} className="editor__result" title={t("ex.result")} sandbox="allow-same-origin" srcDoc={built.html} onLoad={onLoad} />
+        <span className="editor__label">{isPhp ? t("ex.output") : t("ex.result")}</span>
+        {isPhp ? (
+          <pre className="editor__output" aria-live="polite">
+            {php?.problem === "timeout" ? t("ex.php.timeout") : php?.problem === "failed" ? t("ex.php.failed") : fresh ? php!.output || t("ex.php.empty") : running ? t("ex.php.running") : ""}
+          </pre>
+        ) : (
+          <iframe ref={frame} className="editor__result" title={t("ex.result")} sandbox="allow-same-origin" srcDoc={built.html} onLoad={onLoad} />
+        )}
       </section>
     </div>
   );

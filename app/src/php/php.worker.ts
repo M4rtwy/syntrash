@@ -1,0 +1,53 @@
+// PHP running in a Web Worker: a PHP script that never ends cannot freeze the page, because the page can just end this worker.
+import { PhpWebBase } from "php-wasm/PhpWebBase";
+
+class Php84 extends PhpWebBase {
+  constructor() {
+    super(import("php-wasm/php8.4-web.mjs"), { version: "8.4" });
+  }
+}
+
+// The engine is the browser build, which looks for a page (document, window) when it starts. A worker has none, so give it empty ones;
+// nothing here draws anything, the engine only prints text.
+const scope = self as unknown as Record<string, unknown>;
+scope.window ??= self;
+scope.document ??= {
+  addEventListener() {},
+  removeEventListener() {},
+  getElementById: () => null,
+  querySelector: () => null,
+  querySelectorAll: () => [],
+  currentScript: null,
+  body: null,
+};
+
+const MAX_OUTPUT = 20000;
+const php = new Php84();
+let out = "";
+const take = (e: Event) => {
+  const d = (e as CustomEvent).detail;
+  out += Array.isArray(d) ? d.join("") : String(d);
+};
+php.addEventListener("output", take);
+php.addEventListener("error", take);
+
+const tell = (m: unknown) => (self as unknown as Worker).postMessage(m);
+(php as unknown as { binary: Promise<unknown> }).binary.then(
+  () => {
+    // the engine has started: take the stand-ins away again, so nothing else in the worker mistakes it for a page
+    delete scope.document;
+    delete scope.window;
+    tell({ type: "ready" });
+  },
+  (err: unknown) => tell({ type: "failed", error: String((err as Error)?.stack ?? err) }),
+);
+
+self.onmessage = async (ev: MessageEvent<{ id: number; code: string }>) => {
+  out = "";
+  try {
+    await php.run(ev.data.code);
+  } catch (err) {
+    out += `\n${String(err)}`;
+  }
+  (self as unknown as Worker).postMessage({ type: "result", id: ev.data.id, output: out.slice(0, MAX_OUTPUT) });
+};

@@ -47,8 +47,8 @@ export type Blocks = Common & {
 /** One check the editor runs on the rendered page. */
 export type Check = {
   label: Text;
-  /** CSS selector. */
-  sel: string;
+  /** CSS selector (not used by PHP checks). */
+  sel?: string;
   count?: number;
   /** Case-insensitive text the element must contain. */
   text?: string;
@@ -56,12 +56,18 @@ export type Check = {
   attr?: string;
   /** [property, computed value], e.g. ["color", "rgb(0, 255, 0)"]. */
   style?: [string, string];
+  /** PHP only: the printed output, trimmed, must equal this. */
+  out?: string;
+  /** PHP only: the printed output must match this regular expression. */
+  outRe?: string;
+  /** PHP only: the code itself must match this regular expression. */
+  src?: string;
 };
 export type CodeTask = Common & {
   type: "code";
   task: Text;
-  /** html: the code is the page body. css: the code is a stylesheet applied to `page`. */
-  lang: "html" | "css";
+  /** html: the code is the page body. css: a stylesheet applied to `page`. php: a script, run in the browser. */
+  lang: "html" | "css" | "php";
   starter: string;
   page?: string;
   file?: string;
@@ -1112,6 +1118,92 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       "no": {
         "en": "Line 2 has no semicolon at the end.",
         "pl": "W linii 2 brakuje średnika na końcu."
+      }
+    },
+    {
+      "type": "code",
+      "q": {
+        "en": "Say hello",
+        "pl": "Przywitaj się"
+      },
+      "task": {
+        "en": "Write a PHP script that prints Hello, trash!",
+        "pl": "Napisz skrypt PHP, który wypisze Hello, trash!"
+      },
+      "lang": "php",
+      "starter": "<?php\n// print Hello, trash! below\n",
+      "tests": [
+        {
+          "label": {
+            "en": "It uses echo",
+            "pl": "Używa echo"
+          },
+          "src": "\\becho\\b|\\bprint\\b"
+        },
+        {
+          "label": {
+            "en": "It prints Hello, trash!",
+            "pl": "Wypisuje Hello, trash!"
+          },
+          "out": "Hello, trash!"
+        }
+      ],
+      "hint": {
+        "en": "Try: echo \"Hello, trash!\";",
+        "pl": "Spróbuj: echo \"Hello, trash!\";"
+      },
+      "solution": "<?php\necho \"Hello, trash!\";\n",
+      "file": "hello.php",
+      "ok": {
+        "en": "It ran on a real PHP. In your browser. Sorry, server.",
+        "pl": "Odpaliło się na prawdziwym PHP. W twojej przeglądarce. Przepraszam, serwerze."
+      },
+      "no": {
+        "en": "The output must be exactly Hello, trash!",
+        "pl": "Wynik musi być dokładnie Hello, trash!"
+      }
+    },
+    {
+      "type": "code",
+      "q": {
+        "en": "Use a variable",
+        "pl": "Użyj zmiennej"
+      },
+      "task": {
+        "en": "Put a name in a variable called $name and print Hi, <name>!",
+        "pl": "Wstaw imię do zmiennej $name i wypisz Hi, <imię>!"
+      },
+      "lang": "php",
+      "starter": "<?php\n// make a variable called $name, then say hi to it\n",
+      "tests": [
+        {
+          "label": {
+            "en": "It has a $name variable",
+            "pl": "Ma zmienną $name"
+          },
+          "src": "\\$name\\s*="
+        },
+        {
+          "label": {
+            "en": "It prints Hi, and the name",
+            "pl": "Wypisuje Hi, i imię"
+          },
+          "outRe": "^Hi, .+!$"
+        }
+      ],
+      "hint": {
+        "en": "Try: $name = \"Panda\"; echo \"Hi, $name!\";",
+        "pl": "Spróbuj: $name = \"Panda\"; echo \"Hi, $name!\";"
+      },
+      "solution": "<?php\n$name = \"Panda\";\necho \"Hi, $name!\";\n",
+      "file": "hello.php",
+      "ok": {
+        "en": "A variable and a greeting. You are basically a backend developer.",
+        "pl": "Zmienna i powitanie. Jesteś praktycznie backendowcem."
+      },
+      "no": {
+        "en": "Make $name, then print Hi, then the name, then !",
+        "pl": "Zrób $name, potem wypisz Hi, imię i !"
       }
     }
   ]

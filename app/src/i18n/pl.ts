@@ -345,4 +345,9 @@ export const pl: Record<keyof typeof en, string> = {
   "settings.soundText": "Piknięcia, pyknięcia i czasem westchnienie szopa",
   "profile.level": "Poziom {n}",
   "profile.levelNext": "{x} XP do poziomu {n}",
+  "ex.output": "Wynik",
+  "ex.php.running": "Uruchamiam PHP… (za pierwszym razem ładuje silnik, ok. 13 MB)",
+  "ex.php.timeout": "Twój skrypt działał za długo i został zatrzymany. Czy jest pętla bez końca?",
+  "ex.php.failed": "PHP nie mógł się uruchomić w tej przeglądarce.",
+  "ex.php.empty": "(nic nie wypisano)",
 };

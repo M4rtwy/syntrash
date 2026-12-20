@@ -279,3 +279,5 @@
 @media (max-width: 760px) { .guide { grid-template-columns: 1fr; } .guide__pose { display: none; } .end__sad { display: none; } }
 @media (min-width: 980px) { [data-ligatures="on"] .code, [data-ligatures="on"] .bugline, [data-ligatures="on"] .piece, [data-ligatures="on"] .chip, [data-ligatures="on"] .editor__code, [data-ligatures="on"] .option__text--code { font-variant-ligatures: normal; } }
 [data-ligatures="on"] .code, [data-ligatures="on"] .bugline, [data-ligatures="on"] .piece, [data-ligatures="on"] .chip, [data-ligatures="on"] .editor__code { font-variant-ligatures: normal; }
+
+.editor__output { box-sizing: border-box; width: 100%; height: 200px; margin: 0; padding: 16px 18px; overflow: auto; border: 2px solid var(--line); border-radius: 16px; background: #0c0c14; color: var(--lime); font: 500 15px/1.5 var(--font-code); white-space: pre-wrap; }
