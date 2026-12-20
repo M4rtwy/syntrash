@@ -48,7 +48,7 @@ export const en = {
   "perk.quests.title": "Quests and rewards",
   "perk.quests.text": "Daily and monthly quests pay out gems and XP.",
   "free.title": "Free. For real.",
-  "free.1": "No ads between you and a lesson",
+  "free.1": "Every lesson is free",
   "free.2": "No paywall in front of a course",
   "free.3": "No credit card, ever",
   "final.title": "Ready to trash some boredom?",

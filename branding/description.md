@@ -16,7 +16,7 @@ Pick a course, take a quick placement quiz and follow a winding path of lessons.
 
 Your guide is a raccoon who digs through your bugs, teases you a little and cheers louder when you get it right. It never makes you feel dumb.
 
-Syntrash is free. No ads in the way of a lesson, no paywall in front of a course.
+Syntrash is free. Every lesson is free, with no paywall in front of a course.
 
 ## What you get
 - Short lessons with five kinds of tasks: multiple choice, code blocks, fill the gap, find the bug and real code with tests

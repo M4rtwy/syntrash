@@ -50,7 +50,7 @@ export const pl: Record<keyof typeof en, string> = {
   "perk.quests.title": "Questy i nagrody",
   "perk.quests.text": "Dzienne i miesięczne questy dają gemy i XP.",
   "free.title": "Za darmo. Serio.",
-  "free.1": "Żadnych reklam między tobą a lekcją",
+  "free.1": "Każda lekcja jest darmowa",
   "free.2": "Żadnego paywalla przed kursem",
   "free.3": "Żadnej karty kredytowej, nigdy",
   "final.title": "Gotowy wywalić trochę nudy?",
