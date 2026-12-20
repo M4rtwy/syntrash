@@ -154,4 +154,10 @@ export const pl: Record<keyof typeof en, string> = {
   "lesson.out.text": "Za dużo błędnych odpowiedzi. Odpocznij, szop uzupełni ci serca (demo).",
   "lesson.out.back": "Wróć na ścieżkę",
   "toast.soon": "Ta lekcja pojawi się wkrótce.",
+  "ex.bugAnswer": "Błąd jest w linii {n}. Poprawka:",
+  "ex.blocksAnswer": "Dobra kolejność:",
+  "ex.codeNot": "Jeszcze nie:",
+  "ex.result": "Wynik",
+  "ex.hint": "Podpowiedź",
+  "ex.tests": "Testy",
 };

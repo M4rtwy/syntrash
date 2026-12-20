@@ -152,4 +152,10 @@ export const en = {
   "lesson.out.text": "Too many wrong answers. Take a break, the raccoon will refill your hearts (demo).",
   "lesson.out.back": "Back to the path",
   "toast.soon": "This lesson is coming soon.",
+  "ex.bugAnswer": "The bug is on line {n}. Fix:",
+  "ex.blocksAnswer": "Right order:",
+  "ex.codeNot": "Not yet:",
+  "ex.result": "Result",
+  "ex.hint": "Hint",
+  "ex.tests": "Checks",
 } as const;

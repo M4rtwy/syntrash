@@ -1,18 +1,77 @@
-// Quiz content per lesson (keyed like the lesson titles in course.ts). Texts that differ by language are { en, pl }.
+// Exercise content per lesson (keyed like the lesson titles in course.ts). Texts that differ by language are { en, pl }.
+// Five kinds: choice (A-D), gap (fill the slot), bug (tap the broken line), blocks (order the pieces), code (write it, tests check it).
 export type Text = { en: string; pl: string };
-export type Question = {
+
+type Common = {
   q: Text;
-  /** Optional code shown under the question. */
-  code?: string;
-  /** Code-like options are plain strings (same in every language). */
-  options: (string | Text)[];
-  answer: number;
   /** The raccoon's line after a right answer / a wrong one. */
   ok: Text;
   no: Text;
 };
 
-export const lessonQuestions: Record<string, Question[]> = {
+export type Choice = Common & {
+  type?: "choice";
+  /** Optional code shown under the question. */
+  code?: string;
+  /** Code-like options are plain strings (same in every language). */
+  options: (string | Text)[];
+  answer: number;
+};
+export type Gap = Common & {
+  type: "gap";
+  hint: Text;
+  /** Code with ___ where the chosen word goes (every ___ gets the same word). */
+  code: string;
+  options: string[];
+  answer: number;
+};
+export type Bug = Common & {
+  type: "bug";
+  hint: Text;
+  lines: string[];
+  /** Index of the broken line. */
+  bug: number;
+  /** The line after the fix. */
+  fix: string;
+};
+export type Blocks = Common & {
+  type: "blocks";
+  hint: Text;
+  /** The pieces in the right order. */
+  pieces: string[];
+  /** Pieces that belong nowhere. */
+  extra: string[];
+  /** What the raccoon says while you build. */
+  say?: Text;
+};
+/** One check the editor runs on the rendered page. */
+export type Check = {
+  label: Text;
+  /** CSS selector. */
+  sel: string;
+  count?: number;
+  /** Case-insensitive text the element must contain. */
+  text?: string;
+  /** An attribute that must be present. */
+  attr?: string;
+  /** [property, computed value], e.g. ["color", "rgb(0, 255, 0)"]. */
+  style?: [string, string];
+};
+export type CodeTask = Common & {
+  type: "code";
+  task: Text;
+  /** html: the code is the page body. css: the code is a stylesheet applied to `page`. */
+  lang: "html" | "css";
+  starter: string;
+  page?: string;
+  file?: string;
+  tests: Check[];
+  hint: Text;
+  solution: string;
+};
+export type Exercise = Choice | Gap | Bug | Blocks | CodeTask;
+
+export const lessonQuestions: Record<string, Exercise[]> = {
   "lesson.html.firstTag": [
     {
       "q": {
@@ -35,6 +94,40 @@ export const lessonQuestions: Record<string, Question[]> = {
         "pl": "Myśl dużo. Dosłownie."
       },
       "code": "<!-- pick the right one -->\n<h1>Hello, trash!</h1>\n<p>Nobody asked.</p>"
+    },
+    {
+      "type": "blocks",
+      "q": {
+        "en": "Build the line of code",
+        "pl": "Ułóż linię kodu"
+      },
+      "hint": {
+        "en": "Tap the pieces in the right order.",
+        "pl": "Dotykaj kawałków we właściwej kolejności."
+      },
+      "pieces": [
+        "<h1>",
+        "Hello",
+        "</h1>"
+      ],
+      "extra": [
+        "</p>",
+        "<p>",
+        "<h2>",
+        "World"
+      ],
+      "ok": {
+        "en": "Built. You are basically an architect.",
+        "pl": "Zbudowane. Jesteś praktycznie architektem."
+      },
+      "no": {
+        "en": "Open the tag, add the text, close the tag.",
+        "pl": "Otwórz tag, dodaj tekst, zamknij tag."
+      },
+      "say": {
+        "en": "Make it shout. Okay, not shout.",
+        "pl": "Niech krzyczy. No, nie krzyczy."
+      }
     },
     {
       "q": {
@@ -90,6 +183,50 @@ export const lessonQuestions: Record<string, Question[]> = {
         "en": "It is HyperText Markup Language. Mega links sound better though.",
         "pl": "To HyperText Markup Language. Choć mega linki brzmią lepiej."
       }
+    },
+    {
+      "type": "code",
+      "q": {
+        "en": "Make a heading",
+        "pl": "Zrób nagłówek"
+      },
+      "task": {
+        "en": "Write an h1 heading that says Hello.",
+        "pl": "Napisz nagłówek h1 z napisem Hello."
+      },
+      "lang": "html",
+      "starter": "<!-- write your heading below -->\n",
+      "tests": [
+        {
+          "label": {
+            "en": "There is an h1 element",
+            "pl": "Jest element h1"
+          },
+          "sel": "h1"
+        },
+        {
+          "label": {
+            "en": "It says Hello",
+            "pl": "Pisze w nim Hello"
+          },
+          "sel": "h1",
+          "text": "Hello"
+        }
+      ],
+      "hint": {
+        "en": "Try: <h1>Hello</h1>",
+        "pl": "Spróbuj: <h1>Hello</h1>"
+      },
+      "solution": "<h1>Hello</h1>",
+      "ok": {
+        "en": "Your first heading. I am almost proud.",
+        "pl": "Twój pierwszy nagłówek. Prawie jestem dumny."
+      },
+      "no": {
+        "en": "Open <h1>, write Hello, close </h1>.",
+        "pl": "Otwórz <h1>, wpisz Hello, zamknij </h1>."
+      },
+      "file": "index.html"
     }
   ],
   "lesson.html.headings": [
@@ -115,6 +252,33 @@ export const lessonQuestions: Record<string, Question[]> = {
       }
     },
     {
+      "type": "gap",
+      "q": {
+        "en": "Fill in the gap",
+        "pl": "Uzupełnij lukę"
+      },
+      "hint": {
+        "en": "Pick the tag that makes the biggest heading.",
+        "pl": "Wybierz tag, który robi największy nagłówek."
+      },
+      "code": "<!-- the biggest heading -->\n<___>Main title</___>",
+      "options": [
+        "h6",
+        "h1",
+        "p",
+        "a"
+      ],
+      "answer": 1,
+      "ok": {
+        "en": "The gap is filled. So is my ego.",
+        "pl": "Luka wypełniona. Moje ego też."
+      },
+      "no": {
+        "en": "The biggest heading is h1.",
+        "pl": "Największy nagłówek to h1."
+      }
+    },
+    {
       "q": {
         "en": "How many heading levels does HTML have?",
         "pl": "Ile poziomów nagłówków ma HTML?"
@@ -133,6 +297,32 @@ export const lessonQuestions: Record<string, Question[]> = {
       "no": {
         "en": "From h1 to h6. That is six.",
         "pl": "Od h1 do h6. Czyli sześć."
+      }
+    },
+    {
+      "type": "bug",
+      "q": {
+        "en": "Tap the line with the bug",
+        "pl": "Dotknij linii z błędem"
+      },
+      "hint": {
+        "en": "Every tag needs its own closing twin.",
+        "pl": "Każdy tag potrzebuje swojego zamykającego bliźniaka."
+      },
+      "lines": [
+        "<h1>Welcome</h1>",
+        "<h2>Nobody asked</h3>",
+        "<h3>Still here</h3>"
+      ],
+      "bug": 1,
+      "fix": "<h2>Nobody asked</h2>",
+      "ok": {
+        "en": "Found it. You would make a fine exterminator.",
+        "pl": "Znalazłeś. Byłbyś niezłym deratyzatorem."
+      },
+      "no": {
+        "en": "h2 must close with </h2>.",
+        "pl": "h2 trzeba zamknąć przez </h2>."
       }
     },
     {
@@ -155,6 +345,49 @@ export const lessonQuestions: Record<string, Question[]> = {
         "en": "The page title is the h1. One is enough.",
         "pl": "Tytuł strony to h1. Jeden wystarczy."
       }
+    },
+    {
+      "type": "code",
+      "q": {
+        "en": "Two headings",
+        "pl": "Dwa nagłówki"
+      },
+      "task": {
+        "en": "Write an h1 and under it an h2.",
+        "pl": "Napisz h1, a pod nim h2."
+      },
+      "lang": "html",
+      "starter": "<!-- an h1 and an h2 -->\n",
+      "tests": [
+        {
+          "label": {
+            "en": "There is an h1",
+            "pl": "Jest h1"
+          },
+          "sel": "h1"
+        },
+        {
+          "label": {
+            "en": "There is an h2",
+            "pl": "Jest h2"
+          },
+          "sel": "h2"
+        }
+      ],
+      "hint": {
+        "en": "Try: <h1>Trash</h1> and <h2>More trash</h2>",
+        "pl": "Spróbuj: <h1>Trash</h1> i <h2>More trash</h2>"
+      },
+      "solution": "<h1>Trash</h1>\n<h2>More trash</h2>",
+      "ok": {
+        "en": "Two headings. Very organised of you.",
+        "pl": "Dwa nagłówki. Bardzo zorganizowanie."
+      },
+      "no": {
+        "en": "You need both an h1 and an h2.",
+        "pl": "Potrzebujesz i h1, i h2."
+      },
+      "file": "index.html"
     }
   ],
   "lesson.html.paragraphs": [
@@ -180,6 +413,35 @@ export const lessonQuestions: Record<string, Question[]> = {
       }
     },
     {
+      "type": "blocks",
+      "q": {
+        "en": "Build the line of code",
+        "pl": "Ułóż linię kodu"
+      },
+      "hint": {
+        "en": "Tap the pieces in the right order.",
+        "pl": "Dotykaj kawałków we właściwej kolejności."
+      },
+      "pieces": [
+        "<p>",
+        "Nobody asked.",
+        "</p>"
+      ],
+      "extra": [
+        "<br>",
+        "</br>",
+        "<para>"
+      ],
+      "ok": {
+        "en": "A paragraph, built by hand.",
+        "pl": "Akapit zbudowany ręcznie."
+      },
+      "no": {
+        "en": "A paragraph opens with <p> and closes with </p>.",
+        "pl": "Akapit otwiera <p> i zamyka </p>."
+      }
+    },
+    {
       "q": {
         "en": "Which tag breaks a line without a new paragraph?",
         "pl": "Który tag łamie linię bez nowego akapitu?"
@@ -198,6 +460,32 @@ export const lessonQuestions: Record<string, Question[]> = {
       "no": {
         "en": "<br> breaks the line. <hr> draws a line.",
         "pl": "<br> łamie linię. <hr> rysuje linię."
+      }
+    },
+    {
+      "type": "bug",
+      "q": {
+        "en": "Tap the line with the bug",
+        "pl": "Dotknij linii z błędem"
+      },
+      "hint": {
+        "en": "Look closely at the end of each line.",
+        "pl": "Przyjrzyj się końcowi każdej linii."
+      },
+      "lines": [
+        "<p>Hello, trash!</p>",
+        "<p>Nobody asked.<p>",
+        "<p>Still nobody.</p>"
+      ],
+      "bug": 1,
+      "fix": "<p>Nobody asked.</p>",
+      "ok": {
+        "en": "Caught it. The bug never stood a chance.",
+        "pl": "Złapane. Błąd nie miał szans."
+      },
+      "no": {
+        "en": "The second paragraph closes with <p> instead of </p>.",
+        "pl": "Drugi akapit zamyka się przez <p> zamiast </p>."
       }
     },
     {
@@ -221,6 +509,43 @@ export const lessonQuestions: Record<string, Question[]> = {
         "pl": "Właściwy to <strong>."
       },
       "code": "<!-- fill the gap -->\nThis is <___>very</___> important."
+    },
+    {
+      "type": "code",
+      "q": {
+        "en": "Two paragraphs",
+        "pl": "Dwa akapity"
+      },
+      "task": {
+        "en": "Write two paragraphs.",
+        "pl": "Napisz dwa akapity."
+      },
+      "lang": "html",
+      "starter": "<!-- two paragraphs below -->\n",
+      "tests": [
+        {
+          "label": {
+            "en": "There are two paragraphs",
+            "pl": "Są dwa akapity"
+          },
+          "sel": "p",
+          "count": 2
+        }
+      ],
+      "hint": {
+        "en": "Try: <p>One</p> and <p>Two</p>",
+        "pl": "Spróbuj: <p>One</p> i <p>Two</p>"
+      },
+      "solution": "<p>One</p>\n<p>Two</p>",
+      "ok": {
+        "en": "Two paragraphs. Nobody asked, yet here we are.",
+        "pl": "Dwa akapity. Nikt nie prosił, a jednak."
+      },
+      "no": {
+        "en": "Use exactly two <p> elements.",
+        "pl": "Użyj dokładnie dwóch elementów <p>."
+      },
+      "file": "index.html"
     }
   ],
   "lesson.html.lists": [
@@ -246,6 +571,33 @@ export const lessonQuestions: Record<string, Question[]> = {
       }
     },
     {
+      "type": "gap",
+      "q": {
+        "en": "Fill in the gap",
+        "pl": "Uzupełnij lukę"
+      },
+      "hint": {
+        "en": "Pick the tag that numbers the items.",
+        "pl": "Wybierz tag, który numeruje punkty."
+      },
+      "code": "<___>\n  <li>Learn HTML</li>\n  <li>Learn CSS</li>\n</___>",
+      "options": [
+        "ul",
+        "ol",
+        "li",
+        "dl"
+      ],
+      "answer": 1,
+      "ok": {
+        "en": "Numbered. Finally some order.",
+        "pl": "Ponumerowane. Wreszcie porządek."
+      },
+      "no": {
+        "en": "ol makes a numbered list.",
+        "pl": "ol robi listę numerowaną."
+      }
+    },
+    {
       "q": {
         "en": "Which tag is one item of a list?",
         "pl": "Który tag to jeden punkt listy?"
@@ -268,6 +620,33 @@ export const lessonQuestions: Record<string, Question[]> = {
       "code": "<ul>\n  <___>Trash</___>\n  <___>More trash</___>\n</ul>"
     },
     {
+      "type": "bug",
+      "q": {
+        "en": "Tap the line with the bug",
+        "pl": "Dotknij linii z błędem"
+      },
+      "hint": {
+        "en": "Every tag needs to be closed.",
+        "pl": "Każdy tag trzeba zamknąć."
+      },
+      "lines": [
+        "<ul>",
+        "  <li>Learn HTML<li>",
+        "  <li>Learn CSS</li>",
+        "</ul>"
+      ],
+      "bug": 1,
+      "fix": "  <li>Learn HTML</li>",
+      "ok": {
+        "en": "Bug squashed. The list is calmer now.",
+        "pl": "Błąd zgnieciony. Lista jest spokojniejsza."
+      },
+      "no": {
+        "en": "Line 2 opens a second <li> instead of closing the first.",
+        "pl": "Linia 2 otwiera drugie <li> zamiast zamknąć pierwsze."
+      }
+    },
+    {
       "q": {
         "en": "Which tag makes a numbered list?",
         "pl": "Który tag robi listę numerowaną?"
@@ -287,6 +666,50 @@ export const lessonQuestions: Record<string, Question[]> = {
         "en": "ol means ordered list.",
         "pl": "ol to lista uporządkowana."
       }
+    },
+    {
+      "type": "code",
+      "q": {
+        "en": "Make a list",
+        "pl": "Zrób listę"
+      },
+      "task": {
+        "en": "Write a bulleted list with three items.",
+        "pl": "Napisz listę z kropkami z trzema punktami."
+      },
+      "lang": "html",
+      "starter": "<!-- a list with three items -->\n",
+      "tests": [
+        {
+          "label": {
+            "en": "There is a ul",
+            "pl": "Jest ul"
+          },
+          "sel": "ul"
+        },
+        {
+          "label": {
+            "en": "It has three li",
+            "pl": "Ma trzy li"
+          },
+          "sel": "ul li",
+          "count": 3
+        }
+      ],
+      "hint": {
+        "en": "Try: <ul> with three <li> inside.",
+        "pl": "Spróbuj: <ul> z trzema <li> w środku."
+      },
+      "solution": "<ul>\n  <li>One</li>\n  <li>Two</li>\n  <li>Three</li>\n</ul>",
+      "ok": {
+        "en": "A proper list. I would applaud but I have paws.",
+        "pl": "Porządna lista. Klaskałbym, ale mam łapy."
+      },
+      "no": {
+        "en": "Put exactly three <li> inside one <ul>.",
+        "pl": "Wstaw dokładnie trzy <li> do jednego <ul>."
+      },
+      "file": "index.html"
     }
   ],
   "lesson.html.links": [
@@ -309,6 +732,34 @@ export const lessonQuestions: Record<string, Question[]> = {
       "no": {
         "en": "The link tag is <a>. <link> lives in the head.",
         "pl": "Tag linku to <a>. <link> mieszka w head."
+      }
+    },
+    {
+      "type": "blocks",
+      "q": {
+        "en": "Build the line of code",
+        "pl": "Ułóż linię kodu"
+      },
+      "hint": {
+        "en": "Tap the pieces in the right order.",
+        "pl": "Dotykaj kawałków we właściwej kolejności."
+      },
+      "pieces": [
+        "<a href=\"https://syntrash.pages.dev\">",
+        "Visit",
+        "</a>"
+      ],
+      "extra": [
+        "</link>",
+        "<link>"
+      ],
+      "ok": {
+        "en": "A link. Click-worthy, even.",
+        "pl": "Link. Wręcz godny kliknięcia."
+      },
+      "no": {
+        "en": "Open <a href=...>, add the text, close </a>.",
+        "pl": "Otwórz <a href=...>, dodaj tekst, zamknij </a>."
       }
     },
     {
@@ -353,6 +804,184 @@ export const lessonQuestions: Record<string, Question[]> = {
         "en": "Use target=\"_blank\".",
         "pl": "Użyj target=\"_blank\"."
       }
+    },
+    {
+      "type": "code",
+      "q": {
+        "en": "Make a link",
+        "pl": "Zrób link"
+      },
+      "task": {
+        "en": "Write a link that says Syntrash.",
+        "pl": "Napisz link z napisem Syntrash."
+      },
+      "lang": "html",
+      "starter": "<!-- your link below -->\n",
+      "tests": [
+        {
+          "label": {
+            "en": "There is an a tag",
+            "pl": "Jest tag a"
+          },
+          "sel": "a"
+        },
+        {
+          "label": {
+            "en": "It says Syntrash",
+            "pl": "Pisze w nim Syntrash"
+          },
+          "sel": "a",
+          "text": "Syntrash"
+        },
+        {
+          "label": {
+            "en": "It has an href",
+            "pl": "Ma href"
+          },
+          "sel": "a",
+          "attr": "href"
+        }
+      ],
+      "hint": {
+        "en": "Try: <a href=\"https://example.com\">Syntrash</a>",
+        "pl": "Spróbuj: <a href=\"https://example.com\">Syntrash</a>"
+      },
+      "solution": "<a href=\"https://example.com\">Syntrash</a>",
+      "ok": {
+        "en": "A real link. You are on the internet now.",
+        "pl": "Prawdziwy link. Jesteś już w internecie."
+      },
+      "no": {
+        "en": "You need <a href=\"...\">Syntrash</a>.",
+        "pl": "Potrzebujesz <a href=\"...\">Syntrash</a>."
+      },
+      "file": "index.html"
+    }
+  ],
+  "lesson.css.colors": [
+    {
+      "q": {
+        "en": "Which property changes the text colour?",
+        "pl": "Która właściwość zmienia kolor tekstu?"
+      },
+      "options": [
+        "font-color",
+        "color",
+        "text-color",
+        "paint"
+      ],
+      "answer": 1,
+      "ok": {
+        "en": "color. Not very creative, very reliable.",
+        "pl": "color. Mało kreatywne, bardzo niezawodne."
+      },
+      "no": {
+        "en": "The property is just color.",
+        "pl": "Ta właściwość to po prostu color."
+      },
+      "code": "h1 {\n  ___: lime;\n}"
+    },
+    {
+      "type": "gap",
+      "q": {
+        "en": "Fill in the gap",
+        "pl": "Uzupełnij lukę"
+      },
+      "hint": {
+        "en": "Pick the value that makes the text lime.",
+        "pl": "Wybierz wartość, która robi tekst limonkowy."
+      },
+      "code": "<!-- inline style -->\n<h1 style=\"color: ___;\">Hi</h1>",
+      "options": [
+        "red",
+        "lime",
+        "bold",
+        "20px"
+      ],
+      "answer": 1,
+      "ok": {
+        "en": "Lime. The only correct colour.",
+        "pl": "Limonkowy. Jedyny słuszny kolor."
+      },
+      "no": {
+        "en": "lime is the colour. bold and 20px are not colours.",
+        "pl": "lime to kolor. bold i 20px nie są kolorami."
+      }
+    },
+    {
+      "type": "bug",
+      "q": {
+        "en": "Tap the line with the bug",
+        "pl": "Dotknij linii z błędem"
+      },
+      "hint": {
+        "en": "A declaration ends with a semicolon.",
+        "pl": "Deklaracja kończy się średnikiem."
+      },
+      "lines": [
+        "h1 {",
+        "  color: lime",
+        "  font-size: 48px;",
+        "}"
+      ],
+      "bug": 1,
+      "fix": "  color: lime;",
+      "ok": {
+        "en": "Found the missing semicolon. Tiny, but it hurts.",
+        "pl": "Znalazłeś brakujący średnik. Mały, a boli."
+      },
+      "no": {
+        "en": "Line 2 has no semicolon at the end.",
+        "pl": "W linii 2 brakuje średnika na końcu."
+      }
+    },
+    {
+      "type": "code",
+      "q": {
+        "en": "Make the title lime",
+        "pl": "Zrób tytuł limonkowy"
+      },
+      "task": {
+        "en": "Add a style that turns the h1 text lime.",
+        "pl": "Dodaj styl, który robi tekst h1 limonkowym."
+      },
+      "lang": "css",
+      "starter": "h1 {\n  font-size: 48px;\n}\n\np {\n  color: black;\n}\n",
+      "tests": [
+        {
+          "label": {
+            "en": "Select the h1 element",
+            "pl": "Wybierz element h1"
+          },
+          "sel": "h1"
+        },
+        {
+          "label": {
+            "en": "Set its colour to lime",
+            "pl": "Ustaw jego kolor na lime"
+          },
+          "sel": "h1",
+          "style": [
+            "color",
+            "rgb(0, 255, 0)"
+          ]
+        }
+      ],
+      "hint": {
+        "en": "Try: color: lime;",
+        "pl": "Spróbuj: color: lime;"
+      },
+      "solution": "h1 {\n  font-size: 48px;\n  color: lime;\n}\n\np {\n  color: black;\n}\n",
+      "ok": {
+        "en": "Lime title. Obviously the right call.",
+        "pl": "Limonkowy tytuł. Oczywiście słuszny wybór."
+      },
+      "no": {
+        "en": "Add color: lime; inside the h1 block.",
+        "pl": "Dodaj color: lime; w bloku h1."
+      },
+      "page": "<h1>Hello, trash!</h1>\n<p>Nobody asked.</p>",
+      "file": "style.css"
     }
   ]
 };
