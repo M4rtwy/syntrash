@@ -1,4 +1,4 @@
-// Each PHP run must start clean: the exercise re-runs the script after every pause in typing.
+// Each PHP run must start clean: the exercise re-runs the script after every pause in typing, even after one that crashed the engine.
 // Run with: node --experimental-strip-types src/php/php.worker.test.ts
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
@@ -9,7 +9,17 @@ const stub = (source: string) => ({ url: `data:text/javascript,${encodeURICompon
 registerHooks({
   resolve(specifier, context, next) {
     if (specifier === "php-wasm/PhpWebBase")
-      return stub(`import { PhpNode } from "${node}"; export class PhpWebBase extends PhpNode { constructor(_web, args) { super(args); } }`);
+      return stub(`import { PhpNode } from "${node}";
+        export class PhpWebBase extends PhpNode {
+          constructor(_web, args) { super(args); }
+          // Like the real engine after running out of memory (without using gigabytes here): run() fails once, then prints nothing for good.
+          run(code) {
+            if (this.dead) return Promise.resolve();
+            if (!code.includes("OUT_OF_MEMORY")) return super.run(code);
+            this.dead = true;
+            return Promise.reject(new Error("Program terminated with exit(1)"));
+          }
+        }`);
     if (specifier === "php-wasm/php8.4-web.mjs") return stub("export default null;");
     return next(specifier, context);
   },
@@ -49,6 +59,12 @@ assert.equal(await run('<?php class A { function __destruct() { echo "Bye"; } } 
 assert.equal(await run('<?php register_shutdown_function(function () { echo "Bye"; }); echo "Hi ";'), "Hi Bye");
 assert.equal(await run('<?php ob_start(); echo "buffered";'), "buffered");
 assert.equal(await run('<?php echo "ok";'), "ok");
+
+// a script that crashes the engine does not break the runs after it
+assert.match(await run("<?php // OUT_OF_MEMORY"), /exit\(1\)/);
+assert.equal(await run('<?php echo "back";'), "back");
+assert.match(await run("<?php // OUT_OF_MEMORY"), /exit\(1\)/);
+assert.equal(await run('<?php echo "back again";'), "back again");
 
 console.log("php worker: all checks passed");
 process.exit(0);
