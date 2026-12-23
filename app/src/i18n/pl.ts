@@ -303,6 +303,7 @@ export const pl: Record<keyof typeof en, string> = {
   "streak.sub": "Dziś czegoś się nauczyłeś. Szop jest w szoku.",
   "streak.frozenTitle": "Zamrożenie serii ratuje sytuację",
   "streak.frozenSub": "Ominąłeś dzień, ale twoja seria ({n} dni) jest nadal zamrożona w czasie.",
+  "streak.frozenSub.one": "Ominąłeś dzień, ale twoja seria ({n} dzień) jest nadal zamrożona w czasie.",
   "streak.freezeUsed": "Użyto zamrożenia serii",
   "streak.freezesLeft": "Zamrożeń w ekwipunku: {n}",
   "streak.freezesLeft.one": "Zamrożeń w ekwipunku: {n}",

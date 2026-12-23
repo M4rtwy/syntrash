@@ -11,6 +11,7 @@ assert.equal(say(pl, "streak.title", { n: 2 }), "Seria: 2 dni!");
 assert.equal(say(pl, "lesson.streakUp", { n: 1 }), "Seria: 1 dzień!");
 assert.equal(say(pl, "streak.lostTitle", { n: 1 }), "Straciłeś serię: 1 dzień");
 assert.match(say(pl, "streak.riskText", { h: 3, n: 1 }), /\(1 dzień\)/);
+assert.match(say(pl, "streak.frozenSub", { n: 1 }), /\(1 dzień\)/);
 assert.equal(say(en, "streak.freezesLeft", { n: 1 }), "1 freeze left in your inventory");
 assert.equal(say(en, "streak.freezesLeft", { n: 0 }), "0 freezes left in your inventory");
 assert.doesNotMatch(say(en, "practice.mistakesText", { n: 1 }), /1 questions/);

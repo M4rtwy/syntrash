@@ -301,6 +301,7 @@ export const en = {
   "streak.sub": "You learned something today. The raccoon is shocked.",
   "streak.frozenTitle": "Streak freeze to the rescue",
   "streak.frozenSub": "You missed a day, but your {n} day streak is still frozen in time.",
+  "streak.frozenSub.one": "You missed a day, but your {n} day streak is still frozen in time.",
   "streak.freezeUsed": "Streak freeze used",
   "streak.freezesLeft": "{n} freezes left in your inventory",
   "streak.freezesLeft.one": "{n} freeze left in your inventory",
