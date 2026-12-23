@@ -52,6 +52,8 @@ export type Progress = {
   perfectLessons: number;
   daysLearned: number;
   freezes: number;
+  /** The `lastDay` of a streak that had already run out when a freeze was bought: newer freezes cannot bring it back. */
+  brokenAfter: string;
   doubleUntil: number;
   daily: { day: string; xp: number; lessons: number; perfect: number; claimed: string[]; goalDone: boolean };
   month: { id: string; lessons: number; claimed: boolean };
@@ -92,7 +94,7 @@ export function defaults(now: number): Progress {
   const day = dayOf(now);
   return {
     v: 4, streak: 0, longest: 0, lastDay: "", days: [], frozenDays: [], chests: [], bestSpeed: 0, gems: 0, hearts: MAX_HEARTS, heartsAt: 0, xp: 0, course: null, completed: {}, levels: {},
-    lessonsDone: 0, perfectLessons: 0, daysLearned: 0, freezes: 0, doubleUntil: 0,
+    lessonsDone: 0, perfectLessons: 0, daysLearned: 0, freezes: 0, brokenAfter: "", doubleUntil: 0,
     daily: { day, xp: 0, lessons: 0, perfect: 0, claimed: [], goalDone: false },
     month: { id: monthOf(day), lessons: 0, claimed: false },
     week: { start: weekStart(day), xp: 0 }, league: 0, leagueResult: null,
@@ -132,7 +134,7 @@ export function displayStreak(p: Progress, now: number): number {
   if (!p.lastDay) return 0;
   const gap = daysBetween(p.lastDay, dayOf(now));
   if (gap <= 1) return p.streak;
-  return p.freezes >= gap - 1 ? p.streak : 0;
+  return p.brokenAfter !== p.lastDay && p.freezes >= gap - 1 ? p.streak : 0;
 }
 export const practicedToday = (p: Progress, now: number) => p.lastDay === dayOf(now);
 /** Today is not done yet and the streak will end tonight. */
@@ -164,6 +166,9 @@ export function accountLevel(xp: number): { level: number; into: number; need: n
   return { level, into: xp - levelStart(level), need: levelStart(level + 1) - levelStart(level) };
 }
 
+/** Gems for the account levels passed by earning `xp` on top of `before`. */
+const levelGems = (before: number, xp: number) => LEVEL_BONUS * (accountLevel(before + xp).level - accountLevel(before).level);
+
 const keepLast = (list: string[], add: string[], n = 60) => [...new Set([...list, ...add])].sort().slice(-n);
 
 /** A lesson of the course is finished: XP, gems, the streak, quests and the league all move. */
@@ -186,7 +191,7 @@ export function completeLesson(p: Progress, r: Result & { course: string; lesson
     else {
       const gap = daysBetween(p.lastDay, day);
       if (gap === 1) streak++;
-      else if (freezes >= gap - 1) {
+      else if (p.brokenAfter !== p.lastDay && freezes >= gap - 1) {
         freezes -= gap - 1;
         frozen = gap - 1;
         for (let k = 1; k < gap; k++) covered.push(dayOf(utc(p.lastDay) + k * 86400000 + 12 * 3600000));
@@ -229,6 +234,7 @@ export function levelFromScore(correct: number, total: number): Level {
 export function completePractice(p: Progress, solved: number, now: number): { p: Progress; hearts: number } {
   const hearts = Math.max(1, Math.floor(solved / 3));
   const xp = solved * 5 * (doubleActive(p, now) ? 2 : 1);
+  p = { ...p, gems: p.gems + levelGems(p.xp, xp) };
   const next = addHearts({ ...p, xp: p.xp + xp, daily: { ...p.daily, xp: p.daily.xp + xp }, week: { ...p.week, xp: p.week.xp + xp } }, hearts);
   return { p: next, hearts: Math.min(hearts, MAX_HEARTS - p.hearts) };
 }
@@ -248,7 +254,11 @@ export function buy(p: Progress, item: ShopItem, now: number): BuyResult {
   if (item === "freeze" && p.freezes >= MAX_FREEZES) return { p, ok: false, reason: "max" };
   const paid = { ...p, gems: p.gems - price };
   if (item === "hearts") return { p: { ...paid, hearts: MAX_HEARTS, heartsAt: 0 }, ok: true };
-  if (item === "freeze") return { p: { ...paid, freezes: p.freezes + 1 }, ok: true };
+  if (item === "freeze") {
+    // days that were already missed stay missed: only the freezes owned back then could cover them
+    const late = p.lastDay !== "" && daysBetween(p.lastDay, dayOf(now)) - 1 > p.freezes;
+    return { p: { ...paid, freezes: p.freezes + 1, brokenAfter: late ? p.lastDay : p.brokenAfter }, ok: true };
+  }
   return { p: { ...paid, doubleUntil: Math.max(now, p.doubleUntil) + DOUBLE_XP_MS }, ok: true };
 }
 
@@ -336,7 +346,7 @@ export const claimChest = (p: Progress, course: string): Progress => (p.chests.i
 /** A speed round is over: XP and a few gems, and the best score is kept. */
 export function completeSpeed(p: Progress, correct: number, now: number): { p: Progress; xp: number; gems: number; record: boolean } {
   const xp = correct * 3 * (doubleActive(p, now) ? 2 : 1);
-  const gems = Math.floor(correct / 5);
+  const gems = Math.floor(correct / 5) + levelGems(p.xp, xp);
   const record = correct > p.bestSpeed;
   return {
     p: { ...p, xp: p.xp + xp, gems: p.gems + gems, bestSpeed: Math.max(p.bestSpeed, correct), daily: { ...p.daily, xp: p.daily.xp + xp }, week: { ...p.week, xp: p.week.xp + xp } },
