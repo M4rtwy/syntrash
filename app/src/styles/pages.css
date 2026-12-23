@@ -48,7 +48,10 @@ a.pill { text-decoration: none; }
 .lrow__rank { width: 1.4em; color: var(--muted); font: 700 18px var(--font-display); text-align: center; }
 .lrow--promo .lrow__rank { color: var(--yellow); }
 .lrow__avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); font: 700 18px var(--font-display); }
-.lrow__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+.lrow__name { display: flex; flex: 1; min-width: 0; white-space: nowrap; font-weight: 800; }
+/* only the name is clipped, the " (you)" after it stays whole */
+.lrow__nametext { overflow: hidden; text-overflow: ellipsis; }
+.lrow__suffix { flex-shrink: 0; white-space: pre; }
 .lrow__xp { color: var(--muted); font: 700 14px var(--font-code); }
 .lrow--you .lrow__xp { color: var(--lime); }
 .lrow__gap { color: var(--muted); text-align: center; letter-spacing: 0.4em; }

@@ -25,7 +25,10 @@ export default function Leagues() {
       <li className={`lrow${x.you ? " lrow--you" : ""}${x.rank <= 10 ? " lrow--promo" : ""}`}>
         <span className="lrow__rank">{x.rank}</span>
         <span className="lrow__avatar" style={{ background: x.you ? "var(--lime)" : COLORS[name.length % COLORS.length] }}>{name[0]?.toUpperCase()}</span>
-        <span className="lrow__name">{name}{x.you ? ` (${t("league.you")})` : ""}</span>
+        <span className="lrow__name">
+          <span className="lrow__nametext">{name}</span>
+          {x.you && <span className="lrow__suffix"> ({t("league.you")})</span>}
+        </span>
         <span className="lrow__xp">{x.xp} XP</span>
       </li>
     );
