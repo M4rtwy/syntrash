@@ -76,13 +76,18 @@ const utc = (day: string) => {
   const [y, m, d] = day.split("-").map(Number);
   return Date.UTC(y, m - 1, d);
 };
+/** The day of a timestamp made by `utc`: read in UTC, so no time zone can move it. */
+const fromUtc = (ms: number) => {
+  const d = new Date(ms);
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+};
 export const daysBetween = (a: string, b: string) => Math.round((utc(b) - utc(a)) / 86400000);
 /** The Monday of the week a day belongs to. */
 export const weekStart = (day: string): string => {
   const d = new Date(utc(day));
   const back = (d.getUTCDay() + 6) % 7;
   d.setUTCDate(d.getUTCDate() - back);
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+  return fromUtc(d.getTime());
 };
 const monthOf = (day: string) => day.slice(0, 7);
 
@@ -104,7 +109,11 @@ export function defaults(now: number): Progress {
 export function normalize(p: Progress, now: number): Progress {
   let n = p;
   if (n.settings.sound === undefined || n.settings.goalSet === undefined) n = { ...n, settings: { ...defaults(now).settings, ...n.settings } };
-  const day = dayOf(now);
+  // One moment can be two calendar days apart across time zones. A step back that small is a trip or a
+  // corrected clock, so the day, week and month stay until the calendar catches up.
+  const today = dayOf(now);
+  const back = daysBetween(today, n.daily.day);
+  const day = back === 1 || back === 2 ? n.daily.day : today;
   if (n.daily.day !== day) n = { ...n, daily: { day, xp: 0, lessons: 0, perfect: 0, claimed: [], goalDone: false } };
   if (n.month.id !== monthOf(day)) n = { ...n, month: { id: monthOf(day), lessons: 0, claimed: false } };
   const ws = weekStart(day);
@@ -189,7 +198,7 @@ export function completeLesson(p: Progress, r: Result & { course: string; lesson
       else if (freezes >= gap - 1) {
         freezes -= gap - 1;
         frozen = gap - 1;
-        for (let k = 1; k < gap; k++) covered.push(dayOf(utc(p.lastDay) + k * 86400000 + 12 * 3600000));
+        for (let k = 1; k < gap; k++) covered.push(fromUtc(utc(p.lastDay) + k * 86400000));
         streak++;
       } else streak = 1;
     }
@@ -296,7 +305,9 @@ export function weekProgress(now: number): number {
   return Math.min(1, (daysBetween(weekStart(day), day) + 1) / 7);
 }
 export function standings(p: Progress, now: number) {
-  const list = [...rivals(p.week.start, weekProgress(now)), { name: "", xp: p.week.xp, you: true }] as (Rival & { you?: boolean })[];
+  // after a step back over Monday the stored week has only just begun
+  const progress = dayOf(now) < p.week.start ? 1 / 7 : weekProgress(now);
+  const list = [...rivals(p.week.start, progress), { name: "", xp: p.week.xp, you: true }] as (Rival & { you?: boolean })[];
   list.sort((a, b) => b.xp - a.xp || (a.you ? -1 : 1));
   return list.map((x, i) => ({ ...x, rank: i + 1 }));
 }
@@ -309,7 +320,7 @@ export function weekDays(p: Progress, now: number): { day: string; letter: strin
   const today = dayOf(now);
   const start = utc(weekStart(today));
   return Array.from({ length: 7 }, (_, i) => {
-    const day = dayOf(start + i * 86400000 + 12 * 3600000);
+    const day = fromUtc(start + i * 86400000);
     const first = p.days[0] ?? today; // days before the first lesson are not "missed"
     const state: DayState = p.days.includes(day) ? "done" : p.frozenDays.includes(day) ? "frozen" : day === today ? "today" : day > today || day < first ? "future" : "missed";
     return { day, letter: "MTWTFSS"[i], state };
@@ -326,7 +337,7 @@ export function repairStreak(p: Progress, now: number): BuyResult {
   if (!days) return { p, ok: false };
   const cost = repairCost(days);
   if (p.gems < cost) return { p, ok: false, reason: "gems" };
-  return { p: { ...p, gems: p.gems - cost, lastDay: dayOf(now - 86400000) }, ok: true };
+  return { p: { ...p, gems: p.gems - cost, lastDay: fromUtc(utc(dayOf(now)) - 86400000) }, ok: true };
 }
 export const resetStreak = (p: Progress): Progress => ({ ...p, streak: 0 });
 
