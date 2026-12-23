@@ -106,7 +106,7 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
       setSolved((n) => n + 1);
       setRun((r) => r + 1);
       if (!test && run + 1 >= 3) setComboXp((c) => c + 2); // from the third in a row, every right answer adds a little XP
-      if (!test) commit(removeMistake(progress, refs[qi]));
+      if (practice) commit(removeMistake(progress, refs[qi])); // a miss made in a lesson stays until it is practised
     } else {
       setStatus("wrong");
       play("wrong");
