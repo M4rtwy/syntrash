@@ -44,11 +44,13 @@ const tell = (m: unknown) => (self as unknown as Worker).postMessage(m);
 );
 
 self.onmessage = async (ev: MessageEvent<{ id: number; code: string }>) => {
+  out = "";
   try {
-    // every run starts clean: no variables, functions or a finished exit() left over from the previous one
-    await php.refresh();
-    out = "";
     await php.run(ev.data.code);
+    // end the request right away: destructors and shutdown functions print into this run, and the next one starts clean,
+    // with no variables, functions or a finished exit() left over
+    await php.refresh();
+    php.flush();
   } catch (err) {
     out += `\n${String(err)}`;
   }

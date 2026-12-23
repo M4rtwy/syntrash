@@ -44,5 +44,11 @@ assert.equal(await run('<?php echo "still here";'), "still here");
 
 assert.equal((await run('<?php for ($i = 0; $i < 5000; $i++) echo "0123456789";')).length, 20000);
 
+// destructors, shutdown functions and unclosed output buffers belong to the run that made them
+assert.equal(await run('<?php class A { function __destruct() { echo "Bye"; } } $a = new A; echo "Hi ";'), "Hi Bye");
+assert.equal(await run('<?php register_shutdown_function(function () { echo "Bye"; }); echo "Hi ";'), "Hi Bye");
+assert.equal(await run('<?php ob_start(); echo "buffered";'), "buffered");
+assert.equal(await run('<?php echo "ok";'), "ok");
+
 console.log("php worker: all checks passed");
 process.exit(0);
