@@ -12,6 +12,8 @@ async function subscribe(request, env) {
   } catch {
     return json({ ok: false }, 400);
   }
+  // "null" or a bare number is valid JSON with no fields to read
+  if (!data || typeof data !== "object") return json({ ok: false }, 400);
   // the hidden field is filled only by bots: answer like a success and store nothing
   if (typeof data.website === "string" && data.website !== "") return json({ ok: true });
 
