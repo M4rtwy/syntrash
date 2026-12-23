@@ -68,6 +68,8 @@ assert.equal(g.weekStart("2026-12-20"), "2026-12-14"); // Sunday belongs to the 
 // mistakes and practice
 let m = g.addMistake(p, g.mistakeId("a", 1)); assert.deepEqual(g.removeMistake(g.addMistake(m, "a#1"), "a#1").mistakes, []);
 const pr = g.completePractice(g.loseHeart(g.loseHeart(p, day1), day1), 6, day1); assert.equal(pr.p.hearts, 5);
+// the finish screen shows what was really earned, double XP included
+assert.equal(pr.xp, 30); assert.equal(g.completePractice(dx.p, 6, day1).xp, 60);
 // courses and levels
 assert.equal(g.selectCourse(p, "css").course, "css");
 assert.equal(g.setLevel(p, "css", "some").levels.css, "some");

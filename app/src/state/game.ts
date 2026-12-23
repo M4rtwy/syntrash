@@ -226,11 +226,11 @@ export function levelFromScore(correct: number, total: number): Level {
 }
 
 /** Practice: a little XP and hearts back, no streak. */
-export function completePractice(p: Progress, solved: number, now: number): { p: Progress; hearts: number } {
+export function completePractice(p: Progress, solved: number, now: number): { p: Progress; xp: number; hearts: number } {
   const hearts = Math.max(1, Math.floor(solved / 3));
   const xp = solved * 5 * (doubleActive(p, now) ? 2 : 1);
   const next = addHearts({ ...p, xp: p.xp + xp, daily: { ...p.daily, xp: p.daily.xp + xp }, week: { ...p.week, xp: p.week.xp + xp } }, hearts);
-  return { p: next, hearts: Math.min(hearts, MAX_HEARTS - p.hearts) };
+  return { p: next, xp, hearts: Math.min(hearts, MAX_HEARTS - p.hearts) };
 }
 
 export const mistakeId = (key: string, i: number) => `${key}#${i}`;

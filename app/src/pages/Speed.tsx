@@ -41,9 +41,15 @@ export default function Speed() {
   const clock = useClock(100);
   const left = Math.max(0, SECONDS - (clock - startedAt) / 1000);
   const saved = useRef(false);
+  const [ranOut, setRanOut] = useState(false); // the clock keeps counting on the result screen, so note why the round ended
+  const nextTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    if (phase === "run" && left <= 0) setPhase("over");
+    if (phase === "run" && left <= 0) {
+      window.clearTimeout(nextTimer.current); // a late "next question" must not move a new round
+      setRanOut(true);
+      setPhase("over");
+    }
   }, [phase, left]);
 
   useEffect(() => {
@@ -57,7 +63,7 @@ export default function Speed() {
 
   const start = () => {
     saved.current = false;
-    setI(0); setCorrect(0); setPicked(null); setResult(null);
+    setI(0); setCorrect(0); setPicked(null); setResult(null); setRanOut(false);
     setStartedAt(Date.now());
     setPhase("run");
   };
@@ -68,7 +74,7 @@ export default function Speed() {
     setPicked(n);
     play(ok ? "correct" : "wrong");
     if (ok) setCorrect((c) => c + 1);
-    window.setTimeout(() => {
+    nextTimer.current = window.setTimeout(() => {
       if (i + 1 >= QUESTIONS) setPhase("over");
       else { setI(i + 1); setPicked(null); }
     }, 450);
@@ -81,7 +87,7 @@ export default function Speed() {
         <div className="end">
           <img className="end__pose" src={pose(over ? (correct >= 12 ? "pose-17-winner" : "pose-02-happy") : "pose-20-dance")} alt="" />
           <h1 className="end__title">{over ? t("speed.done") : t("speed.title")}</h1>
-          <p className="end__text">{over ? (left <= 0 ? t("speed.over") : "") : t("speed.ready", { n: QUESTIONS })}</p>
+          <p className="end__text">{over ? (ranOut ? t("speed.over") : "") : t("speed.ready", { n: QUESTIONS })}</p>
           {!over && progress.bestSpeed > 0 && <p className="end__text">{t("speed.best", { n: progress.bestSpeed })}</p>}
           {over && (
             <>

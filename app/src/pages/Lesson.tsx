@@ -146,7 +146,7 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
     } else if (practice) {
       const r = completePractice(progress, total, at);
       commit(r.p);
-      setReward({ xp: total * 5, gems: 0, streakUp: false, hearts: r.hearts, frozen: 0, combo: 0, goalReached: false, levelUp: null, unit: false });
+      setReward({ xp: r.xp, gems: 0, streakUp: false, hearts: r.hearts, frozen: 0, combo: 0, goalReached: false, levelUp: null, unit: false });
     } else {
       const r = completeLesson(progress, { total, mistakes, combo: comboXp, course, lessonIndex }, at);
       commit(r.p);
