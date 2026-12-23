@@ -8,7 +8,8 @@ assert.equal(p.hearts, 5);
 
 // first lesson: streak 1, gems and xp
 let r = g.completeLesson(p, { total: 3, mistakes: 0, course: "html", lessonIndex: 0 }, day1);
-assert.equal(r.p.streak, 1); assert.equal(r.reward.xp, 30); assert.equal(r.reward.gems, 5 + 5 + g.GOAL_BONUS); // perfect lesson, and the first 30 XP reach the default daily goal assert.equal(g.completedIn(r.p, "html"), 1); assert.equal(g.completedIn(r.p, "css"), 0);
+assert.equal(r.p.streak, 1); assert.equal(r.reward.xp, 30); assert.equal(r.reward.gems, 5 + 5 + g.GOAL_BONUS); // perfect lesson, and the first 30 XP reach the default daily goal
+assert.equal(g.completedIn(r.p, "html"), 1); assert.equal(g.completedIn(r.p, "css"), 0);
 // a second lesson the same day does not move the streak
 let r2 = g.completeLesson(r.p, { total: 3, mistakes: 1, course: "html", lessonIndex: 1 }, day1 + 3600e3);
 assert.equal(r2.p.streak, 1); assert.equal(r2.p.daysLearned, 1); assert.equal(r2.reward.gems, 5);
@@ -99,4 +100,14 @@ assert.ok(g.unitComplete(r.p, "html", 1)); assert.ok(!g.unitComplete(r.p, "css",
 const opened = g.claimChest(r.p, "html"); assert.equal(opened.gems, r.p.gems + g.CHEST_GEMS); assert.equal(g.claimChest(opened, "html").gems, opened.gems); assert.ok(!g.unitComplete(opened, "html", 1));
 // speed round
 const sp = g.completeSpeed(p, 12, day1); assert.equal(sp.xp, 36); assert.equal(sp.gems, 2); assert.ok(sp.record); assert.ok(!g.completeSpeed(sp.p, 5, day1).record);
+// the calendar going back (another time zone, a corrected clock) earns nothing
+const at = (day: string) => T(day + "T10:00:00");
+const flew = { ...r3.p, freezes: 1 }; // last lesson on the 15th
+const west = g.completeLesson(flew, { total: 3, mistakes: 0, course: "html", lessonIndex: 3 }, at("2026-12-14"));
+assert.equal(west.p.streak, 2); assert.equal(west.p.freezes, 1); assert.equal(west.reward.frozen, 0); assert.ok(!west.reward.streakUp);
+assert.equal(west.p.lastDay, "2026-12-15"); assert.equal(west.p.daysLearned, flew.daysLearned);
+// a clock that was far ahead does not leave the streak stuck until that date
+const fixedClock = g.completeLesson({ ...flew, lastDay: "2027-12-15" }, { total: 3, mistakes: 0, course: "html", lessonIndex: 3 }, at("2026-12-16"));
+assert.equal(fixedClock.p.streak, 2); assert.equal(fixedClock.p.freezes, 1); assert.equal(fixedClock.p.lastDay, "2026-12-16");
+assert.equal(g.completeLesson(fixedClock.p, { total: 3, mistakes: 0, course: "html", lessonIndex: 3 }, at("2026-12-17")).p.streak, 3);
 console.log("game logic: all checks passed");

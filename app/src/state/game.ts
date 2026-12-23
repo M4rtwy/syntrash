@@ -179,12 +179,14 @@ export function completeLesson(p: Progress, r: Result & { course: string; lesson
   let streakUp = false;
   let frozen = 0;
   const covered: string[] = [];
-  if (p.lastDay !== day) {
+  // Below zero the calendar went back. One day is flying west: that day already counted.
+  // More means the clock was wrong before: carry on from today, with nothing earned or spent.
+  const gap = p.lastDay ? daysBetween(p.lastDay, day) : null;
+  if (gap === null || gap > 0) {
     daysLearned++;
     streakUp = true;
-    if (!p.lastDay) streak = 1;
+    if (gap === null) streak = 1;
     else {
-      const gap = daysBetween(p.lastDay, day);
       if (gap === 1) streak++;
       else if (freezes >= gap - 1) {
         freezes -= gap - 1;
@@ -203,7 +205,7 @@ export function completeLesson(p: Progress, r: Result & { course: string; lesson
   if (levelUp) gems += LEVEL_BONUS * (after - before);
 
   const next: Progress = {
-    ...p, streak, freezes, daysLearned, lastDay: day, longest: Math.max(p.longest, streak),
+    ...p, streak, freezes, daysLearned, lastDay: gap === -1 ? p.lastDay : day, longest: Math.max(p.longest, streak),
     days: keepLast(p.days, [day]), frozenDays: keepLast(p.frozenDays, covered),
     xp: p.xp + xp, gems: p.gems + gems,
     completed: { ...p.completed, [r.course]: Math.max(p.completed[r.course] ?? 0, r.lessonIndex + 1) },
