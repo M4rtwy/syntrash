@@ -254,10 +254,11 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
     );
   }
 
+  let outOfHearts: ReactNode = null;
   if (screen === "out") {
     const next = heartsNextIn(progress, tick);
     const canRefill = progress.gems >= SHOP.hearts.price;
-    return (
+    outOfHearts = (
       <div className="lesson lesson--end">
         <div className="end end--card">
           <img className="end__pose end__pose--small" src={icon("heart-broken")} alt="" />
@@ -274,6 +275,14 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
                 if (r.ok) {
                   commit(r.p);
                   setScreen("quiz");
+                  // what Continue still owed for the wrong answer that used up the last heart
+                  if (status === "wrong") {
+                    if (!isCode) {
+                      setPos((p) => p + 1);
+                      setReport(null);
+                    }
+                    setStatus("idle");
+                  }
                 }
               }}
             >
@@ -285,6 +294,7 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
         <img className="end__sad" src={pose("pose-05-sad")} alt="" />
       </div>
     );
+    if (status === "idle") return outOfHearts; // no hearts on the way in: there is no quiz to keep yet
   }
 
   const wrongDetail = (): ReactNode => {
@@ -302,8 +312,8 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
     }
   };
 
-  return (
-    <div className={`lesson lesson--${status} lesson--${q.type ?? "choice"}`}>
+  const quiz = (
+    <div className={`lesson lesson--${status} lesson--${q.type ?? "choice"}`} style={outOfHearts ? { display: "none" } : undefined}>
       <header className="lesson__top">
         <button className="lesson__close" onClick={leave} aria-label={t("lesson.close")}>
           <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5l16 16M21 5L5 21" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" /></svg>
@@ -348,4 +358,6 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
       )}
     </div>
   );
+  // the quiz stays mounted under the out-of-hearts screen, so a refill finds the typed code still there
+  return <>{outOfHearts}{quiz}</>;
 }
