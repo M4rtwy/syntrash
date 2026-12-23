@@ -277,3 +277,7 @@
 
 /* the language switch moves from the sidebar to the top of the page when the right rail is hidden */
 @media (max-width: 1180px) { .sidebar__user .lang { display: none; } }
+
+/* a phone has no sidebar and no room for a sixth tab: More (settings, log out) is reached from the profile */
+.profile__more { display: none; }
+@media (max-width: 760px) { .profile__more { display: flex; gap: 8px; margin-bottom: 20px; } }

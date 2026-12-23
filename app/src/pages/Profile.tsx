@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
 import { icon } from "../assets";
 import { useI18n } from "../i18n/i18n";
@@ -49,6 +50,10 @@ export default function Profile() {
             {course && level && <p className="phead__learning">{t("profile.learning", { course: t(course.nameKey), level: t(`level.label.${level}`) })}</p>}
           </div>
         </header>
+        <Link className="btn btn--secondary btn--small profile__more" to="/settings">
+          <img src={icon("gear")} alt="" width={24} height={24} />
+          {t("nav.more")}
+        </Link>
         <ul className="pstats">
           {stats.map((s) => (
             <li key={s.label} className="pstat">
