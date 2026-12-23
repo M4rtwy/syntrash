@@ -16,7 +16,8 @@ async function subscribe(request, env) {
   if (typeof data.website === "string" && data.website !== "") return json({ ok: true });
 
   const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "email" }, 400);
+  // counted in UTF-8 bytes, as the KV key limit (512) is: a non-ASCII letter takes two or more
+  if (new TextEncoder().encode(email).length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "email" }, 400);
   const lang = data.lang === "pl" ? "pl" : "en";
 
   if (!(await env.WAITLIST.get(email))) {
