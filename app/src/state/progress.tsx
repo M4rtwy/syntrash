@@ -50,6 +50,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(KEY, JSON.stringify(state.p));
   }, [state.p]);
 
+  // another tab saved: take its progress over, or this tab would later write its older copy back over it
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== KEY || event.newValue === null) return;
+      const now = Date.now();
+      setState({ p: load(now), now });
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
   useEffect(() => {
     document.documentElement.dataset.ligatures = state.p.settings.ligatures ? "on" : "off";
   }, [state.p.settings.ligatures]);
