@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { icon, pose } from "../assets";
-import type { Blocks, Bug, Check, Choice, CodeTask, Gap, Text } from "../data/lessons";
+import type { Blocks, Bug, Choice, CodeTask, Gap, Text } from "../data/lessons";
 import { useI18n, type Lang } from "../i18n/i18n";
 import { runPhp, stopPhp } from "../php/runner";
+import { runChecks, runPhpChecks } from "./checks";
 
 /** What an exercise tells the lesson screen: can it be checked, and is the answer right. */
 export type Report = { ready: boolean; correct: boolean; detail?: string } | null;
@@ -219,31 +220,6 @@ function buildDoc(q: CodeTask, code: string) {
   return { id: String(hashStr(doc)), html: doc.replace("<head>", `<head><meta name="sid" content="${hashStr(doc)}">`) };
 }
 
-export function runChecks(doc: Document, tests: Check[]): boolean[] {
-  const view = doc.defaultView;
-  return tests.map((t) => {
-    if (!t.sel) return false;
-    const els = [...doc.querySelectorAll(t.sel)];
-    if (!els.length) return false;
-    if (t.count !== undefined && els.length !== t.count) return false;
-    if (t.text && !els.some((e) => (e.textContent ?? "").toLowerCase().includes(t.text!.toLowerCase()))) return false;
-    if (t.attr && !els.some((e) => (e.getAttribute(t.attr!) ?? "").trim() !== "")) return false;
-    if (t.style && !els.some((e) => view?.getComputedStyle(e).getPropertyValue(t.style![0]) === t.style![1])) return false;
-    return true;
-  });
-}
-
-/** Tests for a PHP task: they look at what the script printed and at the code itself. */
-export function runPhpChecks(code: string, output: string, tests: Check[]): boolean[] {
-  const printed = output.trim();
-  return tests.map((t) => {
-    if (t.out !== undefined && printed !== t.out) return false;
-    if (t.outRe && !new RegExp(t.outRe).test(printed)) return false;
-    if (t.src && !new RegExp(t.src).test(code)) return false;
-    return true;
-  });
-}
-
 export function CodeExercise({ q, locked, verdict, onReport }: Props<CodeTask>) {
   const { lang, t } = useI18n();
   const [code, setCode] = useState(q.starter);
@@ -276,7 +252,7 @@ export function CodeExercise({ q, locked, verdict, onReport }: Props<CodeTask>) 
   const onLoad = () => {
     const d = frame.current?.contentDocument;
     const id = d?.querySelector('meta[name="sid"]')?.getAttribute("content");
-    if (d && id) setRes({ id, list: runChecks(d, q.tests) });
+    if (d && id) setRes({ id, list: runChecks(d, q.tests, code) });
   };
 
   const fresh = isPhp ? php?.id === built.id : res?.id === built.id;

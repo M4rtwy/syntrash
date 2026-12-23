@@ -54,6 +54,8 @@ export type Check = {
   text?: string;
   /** An attribute that must be present. */
   attr?: string;
+  /** HTML only: these tags must be written with their closing tags. */
+  closed?: string[];
   /** [property, computed value], e.g. ["color", "rgb(0, 255, 0)"]. */
   style?: [string, string];
   /** PHP only: the printed output, trimmed, must equal this. */
@@ -217,6 +219,15 @@ export const lessonQuestions: Record<string, Exercise[]> = {
           },
           "sel": "h1",
           "text": "Hello"
+        },
+        {
+          "label": {
+            "en": "The h1 is closed",
+            "pl": "Tag h1 jest zamknięty"
+          },
+          "closed": [
+            "h1"
+          ]
         }
       ],
       "hint": {
@@ -378,6 +389,16 @@ export const lessonQuestions: Record<string, Exercise[]> = {
             "pl": "Jest h2"
           },
           "sel": "h2"
+        },
+        {
+          "label": {
+            "en": "Both headings are closed",
+            "pl": "Oba nagłówki są zamknięte"
+          },
+          "closed": [
+            "h1",
+            "h2"
+          ]
         }
       ],
       "hint": {
@@ -700,6 +721,15 @@ export const lessonQuestions: Record<string, Exercise[]> = {
           },
           "sel": "ul li",
           "count": 3
+        },
+        {
+          "label": {
+            "en": "The ul is closed",
+            "pl": "Tag ul jest zamknięty"
+          },
+          "closed": [
+            "ul"
+          ]
         }
       ],
       "hint": {
@@ -846,6 +876,15 @@ export const lessonQuestions: Record<string, Exercise[]> = {
           },
           "sel": "a",
           "attr": "href"
+        },
+        {
+          "label": {
+            "en": "The a tag is closed",
+            "pl": "Tag a jest zamknięty"
+          },
+          "closed": [
+            "a"
+          ]
         }
       ],
       "hint": {
@@ -1138,7 +1177,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
             "en": "It uses echo",
             "pl": "Używa echo"
           },
-          "src": "\\becho\\b|\\bprint\\b"
+          "src": "\\becho\\b|\\bprintf?\\b|<\\?="
         },
         {
           "label": {
@@ -1188,7 +1227,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
             "en": "It prints Hi, and the name",
             "pl": "Wypisuje Hi, i imię"
           },
-          "outRe": "^Hi, .+!$"
+          "outRe": "^Hi, [^$\\n]+!$"
         }
       ],
       "hint": {
