@@ -20,7 +20,8 @@ export default function AuthPage({ mode }: Props) {
   const isSignup = mode === "signup";
   const to = (location.state as { from?: string } | null)?.from ?? "/learn";
 
-  if (user) return <Navigate to="/learn" replace />;
+  // logging in can re-render this page before navigate() below takes effect, so both must go to the same place
+  if (user) return <Navigate to={to} replace />;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
