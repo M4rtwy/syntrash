@@ -204,7 +204,7 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  min-width: 64px;
+  min-width: min(64px, 18vw); /* five of them fit a 320 px phone too */
   border: 0;
   background: none;
   color: var(--muted);
