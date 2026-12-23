@@ -2,9 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { icon, pose } from "../assets";
 import { Code, pickText } from "../components/exercises";
-import { courseLessons, courses } from "../data/course";
-import { lessonQuestions, type Choice } from "../data/lessons";
-import { placement } from "../data/placement";
+import { speedPool } from "../data/speed";
 import { useI18n } from "../i18n/i18n";
 import { completeSpeed } from "../state/game";
 import { useClock, useProgress } from "../state/progress";
@@ -13,25 +11,13 @@ import { play } from "../state/sound";
 const QUESTIONS = 20;
 const SECONDS = 60;
 
-/** Every multiple choice question of the courses, in a random order. */
-function pool(): Choice[] {
-  const fromLessons = courses.flatMap((c) => courseLessons(c).flatMap((k) => lessonQuestions[k] ?? []));
-  const fromTests = Object.values(placement).flat();
-  const all = [...fromLessons, ...fromTests].filter((q): q is Choice => !q.type || q.type === "choice");
-  for (let i = all.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [all[i], all[j]] = [all[j], all[i]];
-  }
-  return all;
-}
-
 /** 20 quick questions against the clock: no hearts, no second chances. */
 export default function Speed() {
   const { t, lang } = useI18n();
   const navigate = useNavigate();
   const { progress, commit } = useProgress();
   const [round, setRound] = useState(0); // bumps on "again"
-  const questions = useMemo(() => pool().slice(0, QUESTIONS), [round]); // eslint-disable-line react-hooks/exhaustive-deps
+  const questions = useMemo(() => speedPool().slice(0, QUESTIONS), [round]); // eslint-disable-line react-hooks/exhaustive-deps
   const [phase, setPhase] = useState<"ready" | "run" | "over">("ready");
   const [startedAt, setStartedAt] = useState(0);
   const [i, setI] = useState(0);
