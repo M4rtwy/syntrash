@@ -1,6 +1,6 @@
 /* ---------- pages inside the app shell ---------- */
 .page { max-width: 640px; margin: 0 auto; }
-.page--center { display: grid; justify-items: center; text-align: center; }
+.page--center { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
 .page__title { margin: 0; font: 700 clamp(30px, 5vw, 40px) var(--font-display); }
 .page__sub { margin: 6px 0 24px; color: var(--muted); font-weight: 700; }
 .page__h2 { margin: 30px 0 14px; font: 700 24px var(--font-display); }
@@ -42,13 +42,13 @@ a.pill { text-decoration: none; }
 
 /* leagues */
 .promo { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 6px; color: var(--lime); font: 800 13px var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; }
-.llist { display: grid; gap: 6px; width: 100%; max-width: 520px; margin: 0; padding: 0; list-style: none; text-align: left; }
+.llist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: 100%; max-width: 520px; margin: 0; padding: 0; list-style: none; text-align: left; }
 .lrow { display: flex; align-items: center; gap: 14px; padding: 8px 16px; border: 2px solid transparent; border-radius: 16px; }
 .lrow--you { border-color: var(--lime); background: rgb(166 244 52 / 0.12); color: var(--lime); }
 .lrow__rank { width: 1.4em; color: var(--muted); font: 700 18px var(--font-display); text-align: center; }
 .lrow--promo .lrow__rank { color: var(--yellow); }
 .lrow__avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); font: 700 18px var(--font-display); }
-.lrow__name { flex: 1; font-weight: 800; }
+.lrow__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
 .lrow__xp { color: var(--muted); font: 700 14px var(--font-code); }
 .lrow--you .lrow__xp { color: var(--lime); }
 .lrow__gap { color: var(--muted); text-align: center; letter-spacing: 0.4em; }
@@ -59,7 +59,9 @@ a.pill { text-decoration: none; }
 
 /* profile */
 .phead { display: flex; align-items: center; gap: 22px; margin-bottom: 26px; }
-.phead__avatar { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; background: var(--lime); }
+/* a long name (or an e-mail used to log in) wraps instead of pushing the page sideways */
+.phead > div { min-width: 0; overflow-wrap: anywhere; }
+.phead__avatar { flex-shrink: 0; display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; background: var(--lime); }
 .pstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .pstat { display: grid; gap: 2px; padding: 14px 16px; border: 2px solid var(--line); border-radius: 18px; background: var(--card); }
 .pstat strong { font: 700 24px var(--font-display); }
