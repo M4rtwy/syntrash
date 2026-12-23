@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { en } from "./en";
 import { pl } from "./pl";
+import { format } from "./text";
 
 export type Lang = "en" | "pl";
 export const languages: { code: Lang; label: string }[] = [
@@ -39,10 +40,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const t = useCallback(
-    (key: string, vars?: Vars) => {
-      const text = dictionaries[lang][key] ?? en[key as keyof typeof en] ?? key;
-      return text.replace(/\{(\w+)\}/g, (_, name: string) => String(vars?.[name] ?? ""));
-    },
+    (key: string, vars?: Vars) => format(dictionaries[lang], en, key, vars),
     [lang],
   );
 
