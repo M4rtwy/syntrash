@@ -68,7 +68,11 @@ export function ChoiceExercise({ q, locked, verdict, onReport }: Props<Choice>) 
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       const k = e.key.toLowerCase();
       const slot = "abcd".indexOf(k) >= 0 ? "abcd".indexOf(k) : "1234".indexOf(k);
-      if (k.length === 1 && slot >= 0 && slot < q.options.length) setSelected(slot);
+      if (k.length === 1 && slot >= 0 && slot < q.options.length) {
+        setSelected(slot);
+        // an option or Skip clicked before still has the focus: Enter must not press it again
+        (document.activeElement as HTMLElement | null)?.blur();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
