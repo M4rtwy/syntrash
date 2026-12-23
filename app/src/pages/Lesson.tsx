@@ -162,8 +162,16 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       const el = e.target as HTMLElement | null;
       if (el && (el.tagName === "TEXTAREA" || el.tagName === "INPUT")) return;
-      if (e.key === "Enter") (status === "idle" ? check : next)();
-      else if (e.key === "Escape") leave();
+      if (e.key === "Enter") {
+        // Enter on a button does what that button does: it must not check the answer picked before.
+        // The one exception is the answer that is already picked, where Enter means "check".
+        const button = el?.closest("button:enabled, a");
+        if (button) {
+          if (!button.matches('[aria-checked="true"], [aria-pressed="true"]')) return;
+          e.preventDefault();
+        }
+        (status === "idle" ? check : next)();
+      } else if (e.key === "Escape") leave();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

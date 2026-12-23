@@ -108,7 +108,7 @@ export function GapExercise({ q, locked, verdict, onReport }: Props<Gap>) {
       <Code text={q.code} slot={sel === null ? null : q.options[sel]} slotState={locked ? verdict : ""} />
       <div className="bank">
         {q.options.map((o, i) => (
-          <button key={i} className={`chip ${sel === i ? "chip--used" : ""}`} disabled={locked} onClick={() => setSel(sel === i ? null : i)}>
+          <button key={i} className={`chip ${sel === i ? "chip--used" : ""}`} aria-pressed={sel === i} disabled={locked} onClick={() => setSel(sel === i ? null : i)}>
             {o}
           </button>
         ))}
