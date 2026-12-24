@@ -8,7 +8,7 @@ import { placement } from "../data/placement";
 import { lessonQuestions, type Exercise } from "../data/lessons";
 import { useI18n } from "../i18n/i18n";
 import {
-  addMistake, buy, claimChest, completedIn, completeLesson, completePractice, displayStreak, heartsNextIn, levelFromScore, loseHeart, mistakeId, removeMistake, setLevel, SHOP, unitComplete,
+  addMistake, buy, claimChest, completedIn, completeLesson, completePractice, displayStreak, heartsNextIn, levelFromScore, loseHeart, mistakeId, normalize, removeMistake, setLevel, SHOP, unitComplete,
 } from "../state/game";
 import { clock, useClock, useProgress } from "../state/progress";
 import { play } from "../state/sound";
@@ -133,6 +133,18 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
     setQueue((qq) => [...qq, qi]);
     setPos((p) => p + 1);
     setReport(null);
+  };
+
+  // a heart came back on the out-of-hearts screen: do what Continue still owed for the wrong answer that used up the last one
+  const resume = () => {
+    commit(progress); // takes the heart in
+    setScreen("quiz");
+    if (status !== "wrong") return;
+    if (!isCode) {
+      setPos((p) => p + 1);
+      setReport(null);
+    }
+    setStatus("idle");
   };
 
   // finishing: XP, gems, streak and the next lesson (once)
@@ -265,6 +277,7 @@ function Quiz({ mode, course = "", lessonIndex = 0, questions, refs }: { mode: M
           <p className="end__text">{t("lesson.out.text")}</p>
           {next > 0 && <p className="end__timer">{t("lesson.out.timer", { time: clock(next) })}</p>}
           <div className="end__buttons">
+            {normalize(progress, tick).hearts > 0 && <button className="btn btn--block" onClick={resume}>{t("lesson.continue")}</button>}
             <Link className="btn btn--block" to="/practice">{t("lesson.out.practice")}</Link>
             <button
               className="btn btn--block btn--secondary"
