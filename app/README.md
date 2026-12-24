@@ -9,6 +9,8 @@ npm run dev
 
 Open http://localhost:5173.
 
+`npm test` runs every `*.test.ts` under `src/`.
+
 - `src/pages/Landing.tsx`: the public home page that tells people what Syntrash is
 - `src/pages/AuthPage.tsx`: log in and sign up
 - `src/pages/Home.tsx`: the lesson path (`/learn`), only for logged in users
