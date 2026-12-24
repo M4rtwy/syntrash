@@ -97,7 +97,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       },
       "no": {
         "en": "Think big. Literally.",
-        "pl": "Myśl dużo. Dosłownie."
+        "pl": "Myśl z rozmachem. Dosłownie."
       },
       "code": "<!-- pick the right one -->\n<h1>Hello, trash!</h1>\n<p>Nobody asked.</p>"
     },
@@ -132,7 +132,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       },
       "say": {
         "en": "Make it shout. Okay, not shout.",
-        "pl": "Niech krzyczy. No, nie krzyczy."
+        "pl": "Niech krzyczy. No, niech nie krzyczy."
       }
     },
     {
@@ -213,7 +213,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
         {
           "label": {
             "en": "It says Hello",
-            "pl": "Pisze w nim Hello"
+            "pl": "Ma napis Hello"
           },
           "sel": "h1",
           "text": "Hello"
@@ -324,17 +324,17 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       "fix": "<h2>Nobody asked</h2>",
       "ok": {
         "en": "Found it. You would make a fine exterminator.",
-        "pl": "Znalazłeś. Byłbyś niezłym deratyzatorem."
+        "pl": "Znalazłeś. Byłbyś niezłym dezynsektorem."
       },
       "no": {
         "en": "h2 must close with </h2>.",
-        "pl": "h2 trzeba zamknąć przez </h2>."
+        "pl": "h2 trzeba zamknąć tagiem </h2>."
       }
     },
     {
       "q": {
         "en": "Which heading should a page usually have just one of?",
-        "pl": "Którego nagłówka strona zwykle ma tylko jeden?"
+        "pl": "Który nagłówek zwykle występuje na stronie tylko raz?"
       },
       "options": [
         "<p>",
@@ -387,7 +387,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       "solution": "<h1>Trash</h1>\n<h2>More trash</h2>",
       "ok": {
         "en": "Two headings. Very organised of you.",
-        "pl": "Dwa nagłówki. Bardzo zorganizowanie."
+        "pl": "Dwa nagłówki. Bardzo porządnie."
       },
       "no": {
         "en": "You need both an h1 and an h2.",
@@ -491,7 +491,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       },
       "no": {
         "en": "The second paragraph closes with <p> instead of </p>.",
-        "pl": "Drugi akapit zamyka się przez <p> zamiast </p>."
+        "pl": "Na końcu drugiego akapitu jest <p> zamiast </p>."
       }
     },
     {
@@ -786,7 +786,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       },
       "no": {
         "en": "The address goes in the href attribute.",
-        "pl": "Adres idzie w atrybut href."
+        "pl": "Adres trafia do atrybutu href."
       },
       "code": "<a ___=\"https://syntrash.pages.dev\">\n  Trash\n</a>"
     },
@@ -834,7 +834,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
         {
           "label": {
             "en": "It says Syntrash",
-            "pl": "Pisze w nim Syntrash"
+            "pl": "Ma napis Syntrash"
           },
           "sel": "a",
           "text": "Syntrash"
@@ -895,7 +895,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       },
       "hint": {
         "en": "Pick the value that makes the text lime.",
-        "pl": "Wybierz wartość, która robi tekst limonkowy."
+        "pl": "Wybierz wartość, która zmienia kolor tekstu na limonkowy."
       },
       "code": "<!-- inline style -->\n<h1 style=\"color: ___;\">Hi</h1>",
       "options": [
@@ -984,7 +984,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       },
       "no": {
         "en": "Add color: lime; inside the h1 block.",
-        "pl": "Dodaj color: lime; w bloku h1."
+        "pl": "Dodaj color: lime; do bloku h1."
       },
       "page": "<h1>Hello, trash!</h1>\n<p>Nobody asked.</p>",
       "file": "style.css"
@@ -1186,7 +1186,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
         {
           "label": {
             "en": "It prints Hi, and the name",
-            "pl": "Wypisuje Hi, i imię"
+            "pl": "Wypisuje „Hi,” i imię"
           },
           "outRe": "^Hi, .+!$"
         }
@@ -1203,7 +1203,7 @@ export const lessonQuestions: Record<string, Exercise[]> = {
       },
       "no": {
         "en": "Make $name, then print Hi, then the name, then !",
-        "pl": "Zrób $name, potem wypisz Hi, imię i !"
+        "pl": "Utwórz $name, a potem wypisz „Hi, <imię>!”."
       }
     }
   ]

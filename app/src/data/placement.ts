@@ -70,7 +70,7 @@ export const placement: Record<string, Exercise[]> = {
     {
       "q": {
         "en": "Which element holds the main navigation links?",
-        "pl": "Który element trzyma główne linki nawigacji?"
+        "pl": "Który element zawiera główne linki nawigacji?"
       },
       "options": [
         "<menu>",
@@ -330,7 +330,7 @@ export const placement: Record<string, Exercise[]> = {
     {
       "q": {
         "en": "What does $_GET hold?",
-        "pl": "Co trzyma $_GET?"
+        "pl": "Co przechowuje $_GET?"
       },
       "options": [
         {
