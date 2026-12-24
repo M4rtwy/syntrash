@@ -14,6 +14,9 @@ function start(): Worker_ {
         window.clearTimeout(t);
         worker.removeEventListener("message", on);
         resolve();
+      } else if (e.data?.type === "failed") {
+        window.clearTimeout(t); // the worker knows already: say so now, not after the time limit
+        reject(new Error("PHP did not load"));
       }
     };
     worker.addEventListener("message", on);
