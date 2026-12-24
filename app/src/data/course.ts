@@ -16,9 +16,9 @@ export type Course = {
   units: Unit[];
 };
 
-/** For now every course has a single lesson; the rest of each course is still to be written. */
+/** HTML has five lessons, CSS and PHP one each for now; the rest of those courses is still to be written. */
 export const courses: Course[] = [
-  { id: "html", sym: "</>", color: "var(--orange)", nameKey: "course.html", units: [{ id: 1, accent: "lime", titleKey: "unit.html", lessons: ["lesson.html.firstTag"] }] },
+  { id: "html", sym: "</>", color: "var(--orange)", nameKey: "course.html", units: [{ id: 1, accent: "lime", titleKey: "unit.html", lessons: ["lesson.html.firstTag", "lesson.html.headings", "lesson.html.paragraphs", "lesson.html.lists", "lesson.html.links"] }] },
   { id: "css", sym: "{ }", color: "var(--blue)", nameKey: "course.css", units: [{ id: 2, accent: "blue", titleKey: "unit.css", lessons: ["lesson.css.colors"] }] },
   { id: "php", sym: "php", color: "var(--pink)", nameKey: "course.php", units: [{ id: 3, accent: "pink", titleKey: "unit.php", lessons: ["lesson.php.hello"] }] },
 ];

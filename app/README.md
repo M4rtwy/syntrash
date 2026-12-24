@@ -26,7 +26,7 @@ Auth is demo-only for now: there is no server, so nothing is verified. Lessons t
 
 Landing page, then sign up or log in (a demo for now: the "account" lives only in this browser), then "What do you want to learn?",
 "How much do you know?" (three honest answers, or "Test me" for a five-question placement quiz that sets the level), then the lesson path.
-Each course (HTML, CSS, PHP) has one lesson for now. The other lessons already written live in `src/data/lessons.ts`, ready for later.
+The HTML course has five lessons (first tag, headings, paragraphs, lists, links); CSS and PHP have one each for now. The lesson content lives in `src/data/lessons.ts`.
 
 ## Waitlist build and hosting
 

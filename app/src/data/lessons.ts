@@ -500,10 +500,10 @@ export const lessonQuestions: Record<string, Exercise[]> = {
         "pl": "Który tag robi tekst ważnym i pogrubionym?"
       },
       "options": [
-        "<big>",
-        "<bold>",
-        "<strong>",
-        "<heavy>"
+        "big",
+        "bold",
+        "strong",
+        "heavy"
       ],
       "answer": 2,
       "ok": {
@@ -609,10 +609,10 @@ export const lessonQuestions: Record<string, Exercise[]> = {
         "pl": "Który tag to jeden punkt listy?"
       },
       "options": [
-        "<item>",
-        "<il>",
-        "<li>",
-        "<dd>"
+        "item",
+        "il",
+        "li",
+        "dd"
       ],
       "answer": 2,
       "ok": {
